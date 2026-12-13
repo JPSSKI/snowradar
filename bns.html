@@ -94,6 +94,7 @@ table.grid{min-width:0;width:auto;border-spacing:2px}
 .card{padding:14px}.card h3{font-size:17px}
 .dt{font-size:13px;min-width:640px}.dt th,.dt td{padding:6px 4px;white-space:nowrap}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
 .spons{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:10px 0 12px}.spons .sp-t{color:var(--mute);font-size:10px;font-weight:700;letter-spacing:.12em;margin-right:4px}.spons a{display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:32px;border-radius:4px;overflow:hidden;opacity:.9;transition:opacity .15s,transform .15s}.spons a:hover,.spons a:focus-visible{opacity:1;transform:translateY(-1px)}.spons img{height:24px;width:auto;max-width:64px;object-fit:contain;display:block}
+@media(max-width:600px){.spons{flex-wrap:nowrap;gap:5px;justify-content:space-between}.spons .sp-t{display:none}.spons a{min-width:24px}.spons img{height:20px;max-width:50px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
