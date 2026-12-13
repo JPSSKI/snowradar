@@ -230,7 +230,7 @@ function drawGrid(k){
   const cell=(r,x)=>{const v=k==='kr'?x.h2:x.sn;const max=k==='kr'?24:20;const dk=k==='kr'?x.h2<10:x.sn<7;const rain=x.pr>=2&&x.btmax>2&&x.sn<x.pr*0.5;
     const small=k==='kr'?`제설 ${esc(x.h2)}h${x.sn>=0.5?' · 눈 '+esc(x.sn)+'cm':''}`:`${x.sn>=0.5?'눈 '+esc(x.sn)+'cm':'눈 없음'}${x.wind>=15?' · 강풍':''}`;
     return `<td class="cell${dk?' dk':''}" style="background:${col(v,max)}" title="${esc(r.name)} ${esc(dlab(x.d))}"><span class="num">${esc(Math.round(x.tmin))}°<small>/${esc(Math.round(x.tmax))}°</small></span><span class="sn">${small}</span>${rain?'<span class="rain">비 '+esc(x.pr)+'mm</span>':''}</td>`};
-  g.innerHTML=`<thead><tr><th class="r">스키장</th><th class="nowh">지금 ${esc(nt)}<br><span style="font-weight:400">정상 기온</span></th>${days.map(d=>`<th>${esc(dlab(d))}</th>`).join('')}</tr></thead><tbody>${S.list.map(r=>`<tr data-id="${esc(r.id)}" class="${r.id===S.sel?'sel':''}"><td class="r"><b>${esc(r.name)}</b><span>${sub(r)}</span></td>${nowCell(r)}${r.days.map(x=>cell(r,x)).join('')}</tr>`).join('')}</tbody>`;
+  g.innerHTML=`<thead><tr><th class="r">스키장</th><th class="nowh">최근 ${esc(nt)}<br><span style="font-weight:400">(${LIVE?'15분마다':'매일 6시'})<br>정상 기온</span></th>${days.map(d=>`<th>${esc(dlab(d))}</th>`).join('')}</tr></thead><tbody>${S.list.map(r=>`<tr data-id="${esc(r.id)}" class="${r.id===S.sel?'sel':''}"><td class="r"><b>${esc(r.name)}</b><span>${sub(r)}</span></td>${nowCell(r)}${r.days.map(x=>cell(r,x)).join('')}</tr>`).join('')}</tbody>`;
 }
 function drawDetail(k){
   const S=R[k],box=document.getElementById(S.d);const r=S.list.find(x=>x.id===S.sel);
@@ -265,7 +265,7 @@ function drawCards(k){
     const tag=k==='kr'?`서울 약 ${esc(KM[i])}km`:esc(r?r.area:'');
     return `<article class="card"><h3><span>${esc(L.name||i)} <small style="font-size:12px;color:var(--mute);font-weight:400">${tag}</small></span><span class="st ${stc(s.status)}">${esc(s.status||'확인 전')}</span></h3>
     <p><span class="k">${k==='kr'?'운영 슬로프':'운영 코스'}</span> ${esc(s.slopes||'-')}</p><p><span class="k">야간</span> ${esc(s.night||'-')}</p><p><span class="k">개장</span> ${esc(s.opened||'-')}</p>${s.memo?`<p>${esc(s.memo)}</p>`:''}
-    ${r&&r.now?`<p><span style="font:800 28px/1 'Red Hat Display',sans-serif">${esc(Math.round(r.now.t))}°</span> <span class="k">지금 ${esc(r.now.time)} 정상 · 최저 ${esc(Math.round(r.days[0].tmin))}° 최고 ${esc(Math.round(r.days[0].tmax))}°</span></p>`:''}
+    ${r&&r.now?`<p><span style="font:800 28px/1 'Red Hat Display',sans-serif">${esc(Math.round(r.now.t))}°</span> <span class="k">최근 ${esc(r.now.time)} (${LIVE?'15분마다':'매일 6시'}) 정상 ·최저 ${esc(Math.round(r.days[0].tmin))}° 최고 ${esc(Math.round(r.days[0].tmax))}°</span></p>`:''}
     ${r?`<p class="snow7">${k==='kr'?`이번 주 제설 가능 ${esc(h)}시간 · `:''}새 눈 ${esc(sn)}cm</p>`:''}
     <p class="k" style="font-size:12px">${esc(s.asof?s.asof+' 기준':'')}${s.src?' · '+esc(s.src):''}</p>
     <div class="row">${L.cam?`<a class="btn cam" href="${esc(L.cam)}" target="_blank" rel="noopener">웹캠 보기${L.hint?`<small class="camhint">${esc(L.hint)}</small>`:''}</a>`:''}${L.home?`<a class="btn" href="${esc(L.home)}" target="_blank" rel="noopener">공식 홈페이지</a>`:''}<button class="btn" data-fc="${esc(i)}">예보 보기</button></div></article>`}).join('');
@@ -306,6 +306,7 @@ async function liveRefresh(){
   const res=await fetch(u);if(!res.ok)return;
   const arr=await res.json();if(!Array.isArray(arr)||arr.length!==all.length*2)return;
   all.forEach((r,i)=>{const top=arr[2*i],base=arr[2*i+1];r.days=digest(top,base);r.now={time:top.current.time.slice(11,16),t:r1(top.current.temperature_2m),bt:r1(base.current.temperature_2m),wind:r1(top.current.wind_speed_10m)}});
+  window.lastLive=Date.now();
   const n=new Date(),p=v=>String(v).padStart(2,'0');
   fc.updated=`${n.getFullYear()}-${p(n.getMonth()+1)}-${p(n.getDate())} ${p(n.getHours())}:${p(n.getMinutes())} (실시간)`;
   drawLead();for(const k of ['kr','jp']){drawGrid(k);drawDetail(k)}
@@ -318,7 +319,7 @@ async function liveRefresh(){
   try{R.jp.sl=JSON.parse(document.getElementById('sl-jp-data').textContent)}catch(e){}
   if(fc)drawLead();
   for(const k of ['kr','jp']){drawGrid(k);drawDetail(k);drawCards(k)}
-  if(LIVE&&fc)liveRefresh().catch(()=>{});
+  if(LIVE&&fc){liveRefresh().catch(()=>{});setInterval(()=>{if(!document.hidden)liveRefresh().catch(()=>{})},15*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-(window.lastLive||0)>15*60*1000)liveRefresh().catch(()=>{})})}
 }
 }
 </script>
