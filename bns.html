@@ -68,7 +68,7 @@ table.grid{border-collapse:separate;border-spacing:2px;width:100%;min-width:640p
 .grid td.r b{display:block;font-size:15px;line-height:1.25;word-break:keep-all}.grid td.r span{display:block;font-size:12px;color:var(--mute);white-space:nowrap;margin-top:1px}
 .grid tr.sel td.r{background:var(--panel);outline:2px solid var(--c3)}
 .star{flex:none;background:none;border:0;padding:0;width:26px;height:26px;margin-top:-2px;font-size:20px;line-height:26px;color:#56628f;cursor:pointer;border-radius:50%}
-.star.on{color:var(--c3)}.star:hover{color:var(--c3)}
+.star.on{color:var(--c3)}.card h3 .star{margin:0 4px 0 -4px;vertical-align:-2px}.sfbar{margin:0 0 12px}.cards>.empty{grid-column:1/-1}.star:hover{color:var(--c3)}
 .fbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 8px}
 .ch{font:700 13px "Noto Sans KR",sans-serif;min-height:34px;padding:0 14px;border-radius:17px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 .ch[aria-pressed=true]{background:var(--ink);color:#0b1433;border-color:var(--ink)}
@@ -89,7 +89,7 @@ tr.dtr .detail{margin:2px 0 8px;position:sticky;left:0;width:var(--sw,100%)}
 .cell.dk .rain{color:#ff9a87}
 .detail{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
 .detail h2{margin:0 0 4px;font-size:26px}
-.detail .sub{color:var(--mute);font-size:14px;margin:0 0 12px}
+.detail .sub{color:var(--mute);font-size:14px;margin:0 0 12px}.dsl{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 12px;display:flex;flex-direction:column;gap:6px}.dsl-t{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.dsl-t>b{font-size:15px;margin-right:2px}.dsl .st{font-size:12px;padding:2px 9px}.dsl-h{margin:0;font-size:14px}.dsl-h .k{color:var(--mute);margin-right:4px}.dbtn{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.dbtn a.btn{display:inline-grid;place-items:center;text-decoration:none}.dsl-s{margin:0;font-size:12px;color:var(--mute)}
 .dt{border-collapse:collapse;width:100%;font-size:14px}
 .dt th,.dt td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:center}
 .dt th{color:var(--mute);font-weight:700}
@@ -97,14 +97,14 @@ tr.dtr .detail{margin:2px 0 8px;position:sticky;left:0;width:var(--sw,100%)}
 .tag{display:inline-block;white-space:nowrap;border-radius:4px;padding:1px 7px;font-size:12px;font-weight:700}
 .g{background:var(--c3);color:#0b1433}.m{background:var(--c2);color:#0b1433}.n{background:var(--c0);color:var(--ink)}.w{background:var(--hot);color:#fff}
 .note{color:var(--mute);font-size:13px;margin-top:14px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:14px}
+.cards{display:flex;flex-direction:column;gap:4px}.cards>.empty{grid-column:auto}.sli{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}.sli.open{border-color:var(--c3)}.slrow{display:grid;grid-template-columns:24px 92px minmax(0,1fr) auto 12px;align-items:center;gap:6px 8px;padding:9px 10px 9px 6px;cursor:pointer}@media(min-width:601px){.slrow{grid-template-columns:26px 130px minmax(0,1fr) auto 14px}}.slrow:hover{background:rgba(255,255,255,.03)}.sln{display:flex;flex-direction:column;line-height:1.2;min-width:0}.sln b{font-size:15px}.sln small{font-size:11px;color:var(--mute);margin-top:1px}.slo{display:flex;flex-direction:column;gap:3px;min-width:0}.slo b{font:800 20px/1 "Red Hat Display","Noto Sans KR",sans-serif}.slo b small{font-size:12px;font-weight:600;color:var(--mute);margin-left:1px}.slo b.zero{color:var(--mute)}.slo .scb{height:5px;margin:0}.sls{display:flex;flex-direction:column;align-items:flex-end;gap:3px}.sls .st{font-size:12px;padding:2px 8px}.sls .nt{font-size:11px}.chev{color:var(--mute);font-size:12px;text-align:center}.slh{grid-column:2/5;font-size:12.5px;color:var(--mute);margin-top:-2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.slh b{color:var(--ink,#dfe6ff);font-weight:700}.sld{border-top:1px solid var(--line);padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px}@media(min-width:900px){.cards{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;align-items:start}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
 .card h3{margin:0;font-size:19px;display:flex;justify-content:space-between;gap:8px;align-items:center}
 .card .st{font-size:13px;font-weight:700;border-radius:14px;padding:3px 10px;white-space:nowrap}
 .s-run{background:var(--c3);color:#0b1433}.s-part{background:var(--c2);color:#0b1433}.s-shut{background:var(--hot);color:#fff}.s-pre{background:var(--c0);color:var(--ink)}
-.card p{margin:0;font-size:14px}.card .k{color:var(--mute)}
-.card .row{display:flex;gap:8px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
-.card a.btn{display:inline-grid;place-items:center;text-decoration:none}
+.card p,.sld p{margin:0;font-size:14px}.card .k,.sld .k{color:var(--mute)}
+.card .row,.sld .row{display:flex;gap:8px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.card a.btn,.sld a.btn{display:inline-grid;place-items:center;text-decoration:none}
 .btn.cam{background:var(--c2);color:#0b1433;border-color:var(--c2)}
 .snow7{font-size:13px;color:var(--c2)}
 dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:20px;width:min(480px,94vw)}
@@ -227,6 +227,7 @@ table.grid{min-width:0;width:auto;border-spacing:2px}
 </section>
 <section id="v-sl" hidden>
   <p class="lead" id="sl-lead" style="margin-bottom:14px"></p>
+  <div class="fbar sfbar" data-sk="kr"><button class="ch" data-f="all" aria-pressed="true">전체</button><button class="ch" data-f="fav" aria-pressed="false">★ 내 스키장 <span class="favn"></span></button><button class="ch" data-f="s" aria-pressed="false">수도권</button><button class="ch" data-f="g" aria-pressed="false">강원</button><button class="ch" data-f="n" aria-pressed="false">남부</button><span class="fhint">☆을 누르면 내 스키장에 담겨요 (예보 표와 같이 저장돼요)</span></div>
   <div class="cards" id="cards"></div>
 </section>
 <section id="v-jp" hidden>
@@ -237,6 +238,7 @@ table.grid{min-width:0;width:auto;border-spacing:2px}
   <div class="sqkey"><span>설질</span><span class="sq q-pow">파우더</span><span class="sq q-new">신설</span><span class="sq q-dry">건설</span><span class="sq q-pack">압설</span><span class="sq q-corn">콘스노우</span><span class="sq q-hard">강설</span><span class="sq q-wet">습설</span><span class="sq q-ice">아이스반</span><span class="sq q-slush">슬러시</span><span>(좋은 순)</span></div>
   <h2 style="margin:28px 0 8px;font-size:24px">운영 현황</h2>
   <p class="lead" id="jp-lead" style="margin-bottom:14px"></p>
+  <div class="fbar sfbar" data-sk="jp"><button class="ch" data-f="all" aria-pressed="true">전체</button><button class="ch" data-f="fav" aria-pressed="false">★ 내 스키장 <span class="favn"></span></button><span class="fhint">☆을 누르면 내 스키장에 담겨요 (예보 표와 같이 저장돼요)</span></div>
   <div class="cards" id="cards-jp"></div>
 </section>
 <section id="v-bns" hidden>
@@ -416,196 +418,214 @@ table.grid{min-width:0;width:auto;border-spacing:2px}
              }
 }</script>
 <script type="application/json" id="sl-jp-data">{
-    "niseko":  {
-                   "status":  "일부 운영",
-                   "total":  30,
-                   "slopes":  "리프트 6기 (Ace·King 곤돌라 등), Ace Family Quad 12/15 운행",
-                   "night":  "에이스·킹 곤돌라, 킹 홀리데이 페어",
-                   "opened":  "11/28 개장 예정이었음",
-                   "memo":  "",
-                   "asof":  "2026-12-14",
-                   "src":  "공식 홈페이지",
-                   "home":  "https://www.grand-hirafu.jp/",
-                   "cam":  "https://www.grand-hirafu.jp/livecam/",
-                   "day":  "08:30~15:30",
-                   "nightHours":  "16:00~19:00",
-                   "nightLabel":  "야간 운영",
-                   "nightCls":  "on"
-               },
-    "rusutsu":  {
-                    "status":  "일부 운영",
-                    "total":  37,
-                    "slopes":  "West·East·Isola 일부, Heaven 구역 일부",
-                    "night":  "",
-                    "opened":  "12/1 개장",
-                    "memo":  "",
-                    "asof":  "2026-12-14",
-                    "src":  "공식 홈페이지",
-                    "home":  "https://rusutsu.com/",
-                    "cam":  "https://rusutsu.com/live-mountain-cams/",
-                    "day":  "08:50~16:30",
-                    "nightLabel":  "오늘 야간 없음",
-                    "nightCls":  "off"
-                },
-    "kiroro":  {
-                   "status":  "임시 휴장",
-                   "open":  0,
-                   "total":  24,
-                   "slopes":  "12/13 오후 리프트 0/9, 코스 0/24",
-                   "night":  "12/12부터 운영",
-                   "opened":  "11/28 개장",
-                   "memo":  "12/13 전면 운휴(사유 미기재, 일부 코스 적설 부족) — 당일 다시 확인",
-                   "asof":  "2026-12-13",
-                   "src":  "공식 홈페이지",
-                   "home":  "https://www.kiroro.co.jp/",
-                   "cam":  "https://www.kiroro.co.jp/livecamera"
-               },
-    "kokusai":  {
-                    "status":  "운영 중",
-                    "open":  7,
-                    "total":  7,
-                    "slopes":  "곤돌라·쿼드 2기, 7개 코스",
-                    "night":  "",
-                    "opened":  "11/20 개장 예정이었음",
-                    "memo":  "",
-                    "asof":  "2026-12-13",
-                    "src":  "공식 홈페이지",
-                    "home":  "https://www.sapporo-kokusai.jp/",
-                    "cam":  "https://www.sapporo-kokusai.jp/live.php",
-                    "day":  "09:00~17:00",
-                    "nightLabel":  "야간 없음",
-                    "nightCls":  "off"
-                },
-    "teine":  {
-                  "status":  "운영 중",
-                  "open":  10,
-                  "total":  15,
-                  "slopes":  "하이랜드 4개 + 올림피아 6개 코스, 리프트 7기",
-                  "night":  "올림피아 시라카바 제1리프트",
-                  "opened":  "하이랜드 11/22, 올림피아 12/10",
-                  "memo":  "",
-                  "asof":  "2026-12-14",
-                  "src":  "공식 홈페이지",
-                  "home":  "https://sapporo-teine.com/snow/",
-                  "cam":  "https://sapporo-teine.com/snow/gelande-report",
-                  "day":  "09:00~16:00",
-                  "nightHours":  "16:00~20:00",
-                  "nightLabel":  "야간 운영",
-                  "nightCls":  "on"
-              },
-    "furano":  {
-                   "status":  "일부 운영",
-                   "open":  5,
-                   "total":  28,
-                   "slopes":  "코스 5/28, 리프트 4/11",
-                   "night":  "프린스 로맨스 리프트",
-                   "opened":  "11/28 개장",
-                   "memo":  "",
-                   "asof":  "2026-12-14",
-                   "src":  "공식 홈페이지",
-                   "home":  "https://www.princehotels.co.jp/ski/furano/",
-                   "cam":  "https://www.princehotels.co.jp/ski/furano/livecamera/",
-                   "day":  "08:30~15:10",
-                   "nightHours":  "~19:30",
-                   "nightLabel":  "야간 운영",
-                   "nightCls":  "on"
-               },
-    "tomamu":  {
-                   "status":  "운영 중",
-                   "open":  22,
-                   "total":  29,
-                   "slopes":  "코스 22/29 (파크 닫힘)",
-                   "night":  "타워 익스프레스 ~18:00",
-                   "opened":  "12/1 개장",
-                   "memo":  "공식 웹캠은 찾지 못함",
-                   "asof":  "2026-12-14",
-                   "src":  "공식 홈페이지",
-                   "home":  "https://www.snowtomamu.jp/winter/",
-                   "day":  "08:45~16:00",
-                   "nightLabel":  "12/26부터",
-                   "nightCls":  "q"
-               },
-    "appi":  {
-                 "status":  "일부 운영",
-                 "total":  21,
-                 "slopes":  "시라카바 겔렌데 (센트럴 쿼드)",
-                 "night":  "",
-                 "opened":  "12/12 개장",
-                 "memo":  "",
-                 "asof":  "2026-12-14",
-                 "src":  "공식 홈페이지",
-                 "home":  "https://www.appi.co.jp/",
-                 "cam":  "https://www.appi.co.jp/live-camera/",
-                 "open":  1,
-                 "day":  "08:30~16:00",
-                 "nightLabel":  "야간 없음",
-                 "nightCls":  "off"
-             },
-    "zao":  {
-                "status":  "개장 전",
-                "open":  0,
-                "total":  26,
-                "slopes":  "전 코스 활주 불가",
-                "night":  "-",
-                "opened":  "미정",
-                "memo":  "적설 부족으로 아직 미개장",
-                "asof":  "2026-12-13",
-                "src":  "공식 홈페이지",
-                "home":  "https://zaomountainresort.com/ski/",
-                "cam":  "https://zaomountainresort.com/livecamera/"
-            },
-    "gala":  {
-                 "status":  "개장 전",
-                 "open":  0,
-                 "total":  17,
-                 "slopes":  "스키 없음 (관광 곤돌라만)",
-                 "night":  "-",
-                 "opened":  "12/19 개장 예정",
-                 "memo":  "적설 0cm",
-                 "asof":  "2026-12-13",
-                 "src":  "공식 홈페이지",
-                 "home":  "https://gala.co.jp/winter/",
-                 "cam":  "https://gala.co.jp/livecam/"
-             },
-    "naeba":  {
-                  "status":  "개장 전",
-                  "open":  0,
-                  "total":  23,
-                  "slopes":  "리프트 0/12",
-                  "night":  "12/18부터 예정",
-                  "opened":  "12/18 개장 예정 (드래곤도라 12/26)",
-                  "memo":  "공식 정보가 오래됨(11/8) — 확인 필요",
-                  "asof":  "2026-11-08",
-                  "src":  "공식 홈페이지",
-                  "home":  "https://www.princehotels.co.jp/ski/naeba/",
-                  "cam":  "https://www.princehotels.co.jp/ski/naeba/livecamera/"
-              },
-    "nozawa":  {
-                   "status":  "개장 전",
-                   "open":  0,
-                   "total":  36,
-                   "slopes":  "스키 없음 (관광 곤돌라만)",
-                   "night":  "-",
-                   "opened":  "적설 부족으로 연기, 확정일 미정",
-                   "memo":  "12/19 오픈 페스티벌 일정 있음",
-                   "asof":  "2026-12-13",
-                   "src":  "공식 홈페이지",
-                   "home":  "https://nozawaski.com/",
-                   "cam":  "https://nozawaski.com/winter/course/livecam_map/"
-               },
-    "hakuba":  {
-                   "status":  "임시 휴장",
-                   "open":  0,
-                   "total":  13,
-                   "slopes":  "스키 없음 (곤돌라·알펜쿼드 관광용만)",
-                   "night":  "-",
-                   "opened":  "12/1 개장 예정이었음",
-                   "memo":  "적설 부족으로 12/12부터 스키 운영 보류, 재개일 미정",
-                   "asof":  "2026-12-11",
-                   "src":  "공식 홈페이지",
-                   "home":  "https://www.happo-one.jp/",
-                   "cam":  "https://www.happo-one.jp/gelande/livecamera"
-               }
+  "niseko": {
+    "status": "일부 운영",
+    "total": 22,
+    "slopes": "히라후 코스 14/22 · 리프트 7/9 (에이스 패밀리 쿼드 12/15 운행 시작)",
+    "night": "",
+    "opened": "",
+    "memo": "정상 적설 160cm · 24시간 신설 10cm",
+    "asof": "2026-12-15",
+    "src": "홈페이지 코스 현황",
+    "home": "https://www.grand-hirafu.jp/",
+    "cam": "https://www.grand-hirafu.jp/livecam/",
+    "day": "08:30~15:15",
+    "nightHours": "~19:00 (에이스·킹 곤돌라, 킹 홀리데이 페어)",
+    "nightLabel": "야간 운영",
+    "nightCls": "on",
+    "open": 14,
+    "course": "https://www.grand-hirafu.jp/snow/status/"
+  },
+  "rusutsu": {
+    "status": "일부 운영",
+    "total": 37,
+    "slopes": "리프트 3/11 운행 (웨스트 제2쿼드, 이졸라 제1·제3쿼드) · 세 산 모두 일부 코스 활주 가능",
+    "night": "",
+    "opened": "12/1 개장",
+    "memo": "적설 웨스트 58cm · 이졸라 118cm, 코스 순차 추가 중",
+    "asof": "2026-12-15",
+    "src": "홈페이지 코스 현황",
+    "home": "https://rusutsu.com/",
+    "cam": "https://rusutsu.com/live-mountain-cams/",
+    "day": "08:50~16:30",
+    "nightLabel": "오늘 야간 없음",
+    "nightCls": "off",
+    "course": "https://rusutsu.com/lift-and-trail-status/"
+  },
+  "kiroro": {
+    "status": "일부 운영",
+    "open": 19,
+    "total": 24,
+    "slopes": "리프트 8/9 (나가미네 제2 익스프레스 운휴) · 아사리·요이치·센터 구역 중심",
+    "night": "",
+    "opened": "11/28 개장",
+    "memo": "정상 적설 210cm",
+    "asof": "2026-12-15",
+    "src": "홈페이지 코스 현황",
+    "home": "https://www.kiroro.co.jp/",
+    "cam": "https://www.kiroro.co.jp/livecamera",
+    "day": "09:00~15:30",
+    "nightHours": "~19:00 (센터 익스프레스)",
+    "nightLabel": "야간 운영",
+    "nightCls": "on",
+    "course": "https://www.kiroro.co.jp/dashboard/"
+  },
+  "kokusai": {
+    "status": "운영 중",
+    "open": 7,
+    "total": 7,
+    "slopes": "리프트 3/5 (스카이캐빈8·메르헨 쿼드·에코 쿼드)",
+    "night": "",
+    "opened": "11/20 개장",
+    "memo": "정상 적설 180cm · 밤새 신설 30cm",
+    "asof": "2026-12-15",
+    "src": "홈페이지 코스 현황",
+    "home": "https://www.sapporo-kokusai.jp/",
+    "cam": "https://www.sapporo-kokusai.jp/live.php",
+    "day": "09:00~17:00",
+    "nightLabel": "야간 없음",
+    "nightCls": "off",
+    "course": "https://www.sapporo-kokusai.jp/slopes/"
+  },
+  "teine": {
+    "status": "운영 중",
+    "open": 9,
+    "total": 15,
+    "slopes": "하이랜드·올림피아 두 구역 영업 · 리프트 7/10",
+    "night": "",
+    "opened": "올림피아 12/10 개장",
+    "memo": "",
+    "asof": "2026-12-15",
+    "src": "홈페이지 코스 현황",
+    "home": "https://sapporo-teine.com/snow/",
+    "cam": "https://sapporo-teine.com/snow/gelande-report",
+    "day": "09:00~16:00",
+    "nightHours": "16:00~20:00 (올림피아)",
+    "nightLabel": "야간 운영",
+    "nightCls": "on",
+    "course": "https://sapporo-teine.com/snow/gelande-report"
+  },
+  "furano": {
+    "status": "일부 운영",
+    "open": 5,
+    "total": 28,
+    "slopes": "리프트 4/11 · 파크 0/1",
+    "night": "프린스 로맨스 리프트",
+    "opened": "11/28 개장",
+    "memo": "정상 적설 90cm · 압설",
+    "asof": "2026-12-15",
+    "src": "홈페이지 코스 현황",
+    "home": "https://www.princehotels.co.jp/ski/furano/",
+    "cam": "https://www.princehotels.co.jp/ski/furano/livecamera/",
+    "day": "08:30~15:10",
+    "nightHours": "~19:30",
+    "nightLabel": "야간 운영",
+    "nightCls": "on",
+    "course": "https://www.princehotels.co.jp/ski/furano/winter/coursemap/"
+  },
+  "tomamu": {
+    "status": "운영 중",
+    "open": 22,
+    "total": 29,
+    "slopes": "닫힌 코스 7개: 노스스타·내추럴 테레인·파노라마 릿지·숲의 미로·제미니·비너스·프리웨이",
+    "night": "타워 익스프레스 ~18:00",
+    "opened": "12/1 개장",
+    "memo": "",
+    "asof": "2026-12-15",
+    "src": "홈페이지 코스 현황",
+    "home": "https://www.snowtomamu.jp/winter/",
+    "day": "08:45~16:00",
+    "nightLabel": "12/26부터",
+    "nightCls": "q",
+    "course": "https://www.snowtomamu.jp/winter/ski/ski-slope/condition/"
+  },
+  "appi": {
+    "status": "일부 운영",
+    "total": 21,
+    "slopes": "시라카바 겔렌데(약 1,000m)만 · 센트럴 쿼드 리프트 1기 운행",
+    "night": "",
+    "opened": "12/12 개장",
+    "memo": "",
+    "asof": "2026-12-15",
+    "src": "홈페이지 코스 현황",
+    "home": "https://www.appi.co.jp/",
+    "cam": "https://www.appi.co.jp/live_camera/",
+    "open": 1,
+    "day": "08:30~16:00",
+    "nightLabel": "야간 없음",
+    "nightCls": "off",
+    "course": "https://www.appi.co.jp/snow-mountain-resort/info/"
+  },
+  "zao": {
+    "status": "개장 전",
+    "open": 0,
+    "total": 24,
+    "slopes": "로프웨이 3기만 관광 운행 · 전 코스 활주 불가 (12/11 공지)",
+    "night": "-",
+    "opened": "",
+    "memo": "개장일 공식 발표 전",
+    "asof": "2026-12-15",
+    "src": "홈페이지 코스 현황",
+    "home": "https://zaomountainresort.com/ski/",
+    "cam": "https://zaomountainresort.com/livecamera/",
+    "course": "https://zaomountainresort.com/course-gelande-infomation/"
+  },
+  "gala": {
+    "status": "개장 전",
+    "open": 0,
+    "total": 16,
+    "slopes": "관광 영업만 (곤돌라 등 2기 운행) · 활주 불가",
+    "night": "-",
+    "opened": "12/19(토) 개장 예정",
+    "memo": "남쪽 에어리어는 이번 시즌 휴업",
+    "asof": "2026-12-15",
+    "src": "홈페이지 코스 현황",
+    "home": "https://gala.co.jp/winter/",
+    "cam": "https://gala.co.jp/livecam/",
+    "course": "https://gala.co.jp/winter/gelande/"
+  },
+  "naeba": {
+    "status": "개장 전",
+    "open": 0,
+    "total": 24,
+    "slopes": "리프트 0/12",
+    "night": "12/18부터 예정",
+    "opened": "12/18(금) 개장 예정 · 야간도 12/18부터 예정",
+    "memo": "",
+    "asof": "2026-12-15",
+    "src": "홈페이지 코스 현황",
+    "home": "https://www.princehotels.co.jp/ski/naeba/",
+    "cam": "https://www.princehotels.co.jp/ski/naeba/livecamera/",
+    "course": "https://www.princehotels.co.jp/ski/naeba/winter/coursemap/"
+  },
+  "nozawa": {
+    "status": "개장 전",
+    "open": 0,
+    "total": 43,
+    "slopes": "관광용 나가사카 곤돌라만 운행 (09:00~15:30)",
+    "night": "-",
+    "opened": "",
+    "memo": "12/19(토) 오프닝 행사 예정 — 개장일 공식 발표 전",
+    "asof": "2026-12-15",
+    "src": "홈페이지 코스 현황",
+    "home": "https://nozawaski.com/",
+    "cam": "https://nozawaski.com/winter/course/livecam_map/",
+    "course": "https://nozawaski.com/winter/course/"
+  },
+  "hakuba": {
+    "status": "임시 휴장",
+    "open": 0,
+    "total": 33,
+    "slopes": "곤돌라 아담만 관광 운행 · 리프트 1/19",
+    "night": "-",
+    "opened": "11/22 개장",
+    "memo": "눈 부족으로 12/12부터 영업 중단, 재개일 미정",
+    "asof": "2026-12-15",
+    "src": "홈페이지 코스 현황",
+    "home": "https://www.happo-one.jp/",
+    "cam": "https://www.happo-one.jp/gelande/livecamera",
+    "course": "https://www.happo-one.jp/gelande/condition"
+  }
 }</script>
 <script>
 {
@@ -627,7 +647,7 @@ const FAV={};for(const k of ['kr','jp']){FAV[k]=new Set();try{FAV[k]=new Set(JSO
 // 국내 지역 분류: 경기 = 수도권, 강원 = 강원, 나머지(전북·경남) = 남부
 const regionOf=r=>/^경기/.test(r.area||'')?'s':/^강원/.test(r.area||'')?'g':'n';
 const saveFav=k=>{try{localStorage.setItem('snowradar.fav.'+k,JSON.stringify([...FAV[k]]))}catch(e){}};
-const links=(k,id)=>k==='kr'?{home:RES[id]&&RES[id][1],cam:RES[id]&&RES[id][2],hint:RES[id]&&RES[id][3],name:RES[id]&&RES[id][0]}:{home:okUrl(R.jp.sl[id]&&R.jp.sl[id].home),cam:okUrl(R.jp.sl[id]&&R.jp.sl[id].cam),name:(R.jp.list.find(x=>x.id===id)||{}).name};
+const links=(k,id)=>k==='kr'?{home:RES[id]&&RES[id][1],cam:RES[id]&&RES[id][2],hint:RES[id]&&RES[id][3],name:RES[id]&&RES[id][0]}:{home:okUrl(R.jp.sl[id]&&R.jp.sl[id].home),cam:okUrl(R.jp.sl[id]&&R.jp.sl[id].cam),course:okUrl(R.jp.sl[id]&&R.jp.sl[id].course),name:(R.jp.list.find(x=>x.id===id)||{}).name};
 function col(v,max){const s=['#2a3566','#3b4fd8','#4fc1c6','#f7e463'];const t=Math.min(v,max)/max*3;const i=Math.min(2,Math.floor(t)),f=t-i;const a=s[i],b=s[i+1];const p=k=>parseInt(a.substr(k,2),16)*(1-f)+parseInt(b.substr(k,2),16)*f;return `rgb(${p(1)|0},${p(3)|0},${p(5)|0})`}
 function verdict(x){if(x.pr>=2&&x.btmax>2&&x.sn<x.pr*0.5)return['비·녹음','w'];if(x.h5>=6||x.h2>=18)return['제설 좋음','g'];if(x.h2>=6)return['야간 제설','m'];return['어려움','n']}
 // 날씨 그림 (Open-Meteo WMO 날씨 코드)
@@ -683,6 +703,10 @@ function drawGrid(k){
 // 펼친 상세는 표가 옆으로 길어도 화면 폭에 맞춤
 function fitDetail(k){const g=document.getElementById(R[k].g),sc=g.parentElement;if(sc.clientWidth)g.style.setProperty('--sw',sc.clientWidth-4+'px')}
 addEventListener('resize',()=>{for(const k of ['kr','jp'])fitDetail(k)});
+// 상세 안 운영 현황(일본): 상태·야간·오픈 코스 수·운영시간
+function slInfo(k,id){const s=(R[k].sl||{})[id];if(!s)return '';const cl=/개장 전|휴장/.test(s.status||'');
+  const hrs=s.day?`<b>주간</b> ${esc(s.day)}${s.nightHours?` · <b>야간</b> ${esc(s.nightHours)}`:''}`:cl?'-':'홈페이지 확인';
+  return `<div class="dsl"><div class="dsl-t"><b>운영 현황</b><span class="st ${stc(s.status)}">${esc(s.status||'확인 전')}</span>${cl?'':nightTag(s)}</div>${slopeBox(s,k)}<p class="dsl-h"><span class="k">운영시간</span> ${hrs}</p>${s.opened||s.memo?`<p class="dsl-h">${s.opened?esc(s.opened):''}${s.opened&&s.memo?' · ':''}${esc(s.memo||'')}</p>`:''}${s.asof?`<p class="dsl-s">${esc(s.asof)} 기준${s.src?' · '+esc(s.src.replace(/공식\s*/g,'')):''}</p>`:''}</div>`}
 function detailHtml(k,r){
   const qs=r.days.map((x,i)=>sqDay(x,r.days[i-1]));
   const best=r.days.filter((x,i)=>k==='kr'?verdict(x)[1]==='g':qs[i]==='pow').map(x=>dlab(x.d));
@@ -696,9 +720,9 @@ function detailHtml(k,r){
       return `<div class="hr${tdk(tm)?' dk':''}${i<ch?' past':''}${i===ch?' cur':''}${hr===0&&i>st?' nd':''}" style="background:${tcol(tm)}"><b class="hh">${esc(lab)}</b>${icon(wKey(h[2],h[1],isNight(hr)),wn)}<span class="wn">${esc(wn)}</span><span class="ht">${esc(Math.round(h[1]))}°</span><span class="hb">정상 ${esc(Math.round(h[0]))}°</span>${sqTag(hq[i])}<span class="hp">${esc(amt)}</span><span class="hw">바람 ${esc(Math.round(h[5]))}m/s</span></div>`};
     hrsHtml=`<h3 class="hrs-t">시간대별 날씨·설질 <small>3시간 전 ~ 내일 밤 · 큰 숫자 = 베이스(입구) 기온 · 옆으로 넘겨 보세요</small></h3><div class="hrs">${r.hrs.map((h,i)=>i>=st?slot(h,i):'').join('')}</div>`}
   const L=links(k,r.id);
-  const cam=L.cam?`<a class="btn cam" style="display:inline-grid;place-items:center;text-decoration:none;margin-bottom:12px" href="${esc(L.cam)}" target="_blank" rel="noopener">${esc(r.name)} 웹캠 보기</a>${L.hint?`<small class="camhint">${esc(L.hint)}</small>`:''}`:'';
+  const cam=k==='jp'?((L.cam||L.home)?`<div class="dbtn">${L.cam?`<a class="btn cam" href="${esc(L.cam)}" target="_blank" rel="noopener">웹캠 보기</a>`:''}${L.home?`<a class="btn" href="${esc(L.home)}" target="_blank" rel="noopener">홈페이지</a>`:''}${L.course?`<a class="btn" href="${esc(L.course)}" target="_blank" rel="noopener">코스 현황</a>`:''}</div>`:''):L.cam?`<a class="btn cam" style="display:inline-grid;place-items:center;text-decoration:none;margin-bottom:12px" href="${esc(L.cam)}" target="_blank" rel="noopener">${esc(r.name)} 웹캠 보기</a>${L.hint?`<small class="camhint">${esc(L.hint)}</small>`:''}`:'';
   const head=k==='kr'?'<th>제설</th><th>제설 가능</th><th>고품질(≤-5°)</th>':'';
-  return `<h2>${esc(r.name)}</h2><p class="sub">${esc(r.area)} · 베이스 ${esc(r.base)}m / 정상 ${esc(r.top)}m · ${best.length?(k==='kr'?'제설 좋은 날: ':'파우더 기대: ')+esc(best.join(', ')):(k==='kr'?'이번 주는 제설 좋은 날이 적어요':'이번 주는 큰 눈 소식이 없어요')}</p>${cam}${hrsHtml}
+  return `<h2>${esc(r.name)}</h2><p class="sub">${esc(r.area)} · 베이스 ${esc(r.base)}m / 정상 ${esc(r.top)}m · ${best.length?(k==='kr'?'제설 좋은 날: ':'파우더 기대: ')+esc(best.join(', ')):(k==='kr'?'이번 주는 제설 좋은 날이 적어요':'이번 주는 큰 눈 소식이 없어요')}</p>${k==='jp'?slInfo(k,r.id):''}${cam}${hrsHtml}
   <h3 class="hrs-t">일주일 예보</h3>
   <div class="scroll"><table class="dt"><thead><tr><th>날짜</th><th>날씨</th><th>설질</th>${head}<th>베이스 최저/최고</th><th>정상 최저/최고</th><th>비·눈(베이스)</th><th>새 눈(정상)</th><th>자연 적설</th><th>최대 바람</th></tr></thead><tbody>${r.days.map((x,i)=>{const wn=x.wc!=null?wName(x.wc,x.tmax):'-';return `<tr><td>${esc(dlab(x.d))}</td><td style="text-align:left">${x.wc!=null?icon(wKey(x.wc,x.tmax,false),wn):''}${esc(wn)}</td><td>${sqTag(qs[i])}</td>${k==='kr'?`<td>${SX(x)}</td><td>${esc(x.h2)}시간</td><td>${esc(x.h5)}시간</td>`:''}<td>${esc(x.btmin)}° / ${esc(x.btmax)}°</td><td>${esc(x.tmin)}° / ${esc(x.tmax)}°</td><td>${esc(x.pr)}mm</td><td>${esc(x.sn)}cm</td><td>${esc(x.depth)}cm</td><td>${esc(x.wind)}m/s${x.wind>=15?' <span class="tag w">강풍</span>':''}</td></tr>`}).join('')}</tbody></table></div>`;
 }
@@ -723,17 +747,22 @@ function nightTag(s){const n=s.night||'';if(/개장 전|휴장/.test(s.status||'
   if(!n||n==='-')return '<span class="nt off">야간 없음</span>';if(/확인/.test(n))return '<span class="nt q">확인 필요</span>';return '<span class="nt on">야간 운영</span>'}
 function drawCards(k){
   const S=R[k];const ids=k==='kr'?Object.keys(RES).sort(byKm):S.list.map(x=>x.id);
+  const F=FAV[k],sf=S.sf||'all',rOf=i=>regionOf(S.list.find(x=>x.id===i)||{});let show=ids;
+  if(sf==='fav')show=ids.filter(i=>F.has(i));else{if(sf!=='all')show=ids.filter(i=>rOf(i)===sf);if(F.size)show=[...show.filter(i=>F.has(i)),...show.filter(i=>!F.has(i))]}
+  const bar=document.querySelector(`.sfbar[data-sk="${k}"]`);if(bar){bar.querySelector('.favn').textContent=F.size?`(${F.size})`:'';for(const b of bar.querySelectorAll('[data-f]'))b.setAttribute('aria-pressed',b.dataset.f===sf)}
   const n=ids.filter(i=>S.sl[i]&&(S.sl[i].status==='운영 중'||S.sl[i].status==='일부 운영')).length;
   const dates=ids.map(i=>S.sl[i]&&S.sl[i].asof).filter(Boolean).sort();
-  document.getElementById(S.l).textContent=Object.keys(S.sl).length?`${ids.length}곳 중 ${n}곳이 운영 중이에요. 가장 최근 확인 ${dates[dates.length-1]||''}. 가시기 전에 공식 홈페이지 공지를 꼭 확인하세요.`:'아직 운영 현황이 없어요.';
-  document.getElementById(S.c).innerHTML=ids.map(i=>{const s=S.sl[i]||{};const r=S.list.find(x=>x.id===i);const L=links(k,i);const sn=r?Math.round(sum(r,'sn')):null;const h=r?sum(r,'h2'):null;
+  document.getElementById(S.l).textContent=Object.keys(S.sl).length?`${ids.length}곳 중 ${n}곳이 운영 중이에요. 가장 최근 확인 ${dates[dates.length-1]||''}. 가시기 전에 홈페이지 공지를 꼭 확인하세요.`:'아직 운영 현황이 없어요.';
+  document.getElementById(S.c).innerHTML=(sf==='fav'&&!show.length?'<div class="empty">아직 내 스키장이 없어요.<br>‘전체’에서 스키장 이름 왼쪽의 ☆을 누르면 여기에 모여요.</div>':'')+show.map(i=>{const s=S.sl[i]||{};const r=S.list.find(x=>x.id===i);const L=links(k,i);const sn=r?Math.round(sum(r,'sn')):null;const h=r?sum(r,'h2'):null;
     const tag=k==='kr'?`서울 약 ${esc(KM[i])}km`:esc(r?r.area:'');
-    return `<article class="card"><h3><span>${esc(L.name||i)} <small style="font-size:12px;color:var(--mute);font-weight:400">${tag}</small></span><span class="st ${stc(s.status)}">${esc(s.status||'확인 전')}</span></h3>
-    ${slopeBox(s,k)}<p><span class="k">운영시간</span> ${s.day?`주간 ${esc(s.day)}`:/개장 전|휴장/.test(s.status||'')?'-':'<span class="k">공식 확인 필요</span>'}${s.nightHours?` · 야간 ${esc(s.nightHours)}`:''}</p><p><span class="k">야간</span> ${nightTag(s)} ${esc(s.night&&s.night!=='-'?s.night:'')}</p><p><span class="k">개장</span> ${esc(s.opened||'-')}</p>${s.memo?`<p>${esc(s.memo)}</p>`:''}
+    const on=F.has(i);
+    const op=S.ssel===i;const cl=/개장 전|휴장/.test(s.status||'');const o=Number.isFinite(s.open)?s.open:cl?0:null,t=Number.isFinite(s.total)?s.total:null,pc=t&&o!=null?Math.min(100,Math.round(o/t*100)):0;
+    return `<div class="sli${op?' open':''}"><div class="slrow" data-row="${esc(i)}" role="button" tabindex="0" aria-expanded="${op}"><button class="star${on?' on':''}" data-star="${esc(i)}" aria-pressed="${on}" aria-label="${esc(L.name||i)} 내 스키장 ${on?'빼기':'담기'}">${on?'★':'☆'}</button><span class="sln"><b>${nm2({id:i,name:L.name||i})}</b><small>${k==='kr'?`서울 ${esc(KM[i])}km`:tag}</small></span><span class="slo"><b class="${o===0?'zero':''}">${o!=null?esc(o):'-'}<small>/${t!=null?esc(t):'-'}${k==='kr'?'면':'코스'}</small></b><span class="scb"><i style="width:${pc}%"></i></span></span><span class="sls"><span class="st ${stc(s.status)}">${esc(s.status||'확인 전')}</span>${cl?'':nightTag(s)}</span><span class="chev" aria-hidden="true">${op?'▴':'▾'}</span><span class="slh">${s.day?`<b>주간</b> ${esc(s.day)}${s.nightHours?` · <b>야간</b> ${esc(s.nightHours)}`:''}`:cl?'운영시간 -':'운영시간 홈페이지 확인'}</span></div>${op?`<div class="sld">
+    ${slopeBox(s,k)}<p><span class="k">운영시간</span> ${s.day?`주간 ${esc(s.day)}`:/개장 전|휴장/.test(s.status||'')?'-':'<span class="k">홈페이지 확인 필요</span>'}${s.nightHours?` · 야간 ${esc(s.nightHours)}`:''}</p><p><span class="k">야간</span> ${nightTag(s)} ${esc(s.night&&s.night!=='-'?s.night:'')}</p><p><span class="k">개장</span> ${esc(s.opened||'-')}</p>${s.memo?`<p>${esc(s.memo)}</p>`:''}
     ${r&&r.now?`<p><span style="font:800 28px/1 'Red Hat Display',sans-serif">${esc(Math.round(r.now.bt))}°</span> <span class="k">현재 ${esc(r.now.time)} (${LIVE?'15분':'매일 6시'}) 베이스 ·최저 ${esc(Math.round(r.days[0].btmin))}° 최고 ${esc(Math.round(r.days[0].btmax))}° · 정상 ${esc(Math.round(r.now.t))}°</span></p>`:''}
     ${r?`<p class="snow7">${k==='kr'?`이번 주 제설 가능 ${esc(h)}시간 · `:''}새 눈 ${esc(sn)}cm</p>`:''}
-    <p class="k" style="font-size:12px">${esc(s.asof?s.asof+' 기준':'')}${s.src?' · '+esc(s.src):''}</p>
-    <div class="row">${L.cam?`<a class="btn cam" href="${esc(L.cam)}" target="_blank" rel="noopener">웹캠 보기${L.hint?`<small class="camhint">${esc(L.hint)}</small>`:''}</a>`:''}${L.home?`<a class="btn" href="${esc(L.home)}" target="_blank" rel="noopener">공식 홈페이지</a>`:''}<button class="btn" data-fc="${esc(i)}">예보 보기</button></div></article>`}).join('');
+    <p class="k" style="font-size:12px">${esc(s.asof?s.asof+' 기준':'')}${s.src?' · '+esc(s.src.replace(/공식\s*/g,'')):''}</p>
+    <div class="row">${L.cam?`<a class="btn cam" href="${esc(L.cam)}" target="_blank" rel="noopener">웹캠 보기${L.hint?`<small class="camhint">${esc(L.hint)}</small>`:''}</a>`:''}${L.home?`<a class="btn" href="${esc(L.home)}" target="_blank" rel="noopener">홈페이지</a>`:''}<button class="btn" data-fc="${esc(i)}">예보 보기</button></div></div>`:''}</div>`}).join('');
 }
 const VIEWS=['fc','sl','jp'].concat(document.getElementById('v-bns')?['bns']:[]);
 function view(v){for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.dataset.v===v);for(const x of VIEWS)document.getElementById('v-'+x).hidden=v!==x;for(const k of ['kr','jp'])fitDetail(k);try{localStorage.setItem('skiv',v)}catch(e){}}
@@ -741,8 +770,11 @@ const smooth=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'s
 function pick(k,id,toggle){const S=R[k];S.sel=toggle&&S.sel===id?null:id;if(S.sel&&((S.f==='fav'&&!FAV[k].has(id))||(/^[sgn]$/.test(S.f)&&regionOf(S.list.find(x=>x.id===id)||{})!==S.f)))S.f='all';drawGrid(k);
   const tr=document.getElementById(S.g).querySelector(`tr[data-id="${CSS.escape(id)}"]`);if(tr)tr.scrollIntoView({behavior:smooth(),block:toggle?'nearest':'start'})}
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)view(b.dataset.v)});
-for(const k of ['kr','jp']){document.getElementById(R[k].g).addEventListener('click',e=>{const s=e.target.closest('[data-star]');if(s){const F=FAV[k],id=s.dataset.star;F.has(id)?F.delete(id):F.add(id);saveFav(k);drawGrid(k);return}const tr=e.target.closest('tr[data-id]');if(tr)pick(k,tr.dataset.id,true)});
-  document.querySelector(`.fbar[data-k="${k}"]`).addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){R[k].f=b.dataset.f;drawGrid(k)}})}
+for(const k of ['kr','jp']){document.getElementById(R[k].g).addEventListener('click',e=>{const s=e.target.closest('[data-star]');if(s){const F=FAV[k],id=s.dataset.star;F.has(id)?F.delete(id):F.add(id);saveFav(k);drawGrid(k);drawCards(k);return}const tr=e.target.closest('tr[data-id]');if(tr)pick(k,tr.dataset.id,true)});
+  document.querySelector(`.fbar[data-k="${k}"]`).addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){R[k].f=b.dataset.f;drawGrid(k)}});
+  document.querySelector(`.sfbar[data-sk="${k}"]`).addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){R[k].sf=b.dataset.f;drawCards(k)}});
+  document.getElementById(R[k].c).addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-row]')){e.preventDefault();e.target.click()}});
+  document.getElementById(R[k].c).addEventListener('click',e=>{const s=e.target.closest('[data-star]');if(!s){const rw=e.target.closest('[data-row]');if(rw&&!e.target.closest('a,.btn')){const S=R[k];S.ssel=S.ssel===rw.dataset.row?null:rw.dataset.row;drawCards(k);const el=document.querySelector(`#${S.c} [data-row="${rw.dataset.row}"]`);if(el&&S.ssel){const y=el.getBoundingClientRect().top;if(y<60||y>innerHeight-120)el.scrollIntoView({block:'start',behavior:smooth()})}}return}const F=FAV[k],id=s.dataset.star;F.has(id)?F.delete(id):F.add(id);saveFav(k);drawCards(k);drawGrid(k)})}
 document.getElementById('cards').addEventListener('click',e=>{const f=e.target.closest('[data-fc]');if(f){view('fc');pick('kr',f.dataset.fc)}});
 document.getElementById('cards-jp').addEventListener('click',e=>{const f=e.target.closest('[data-fc]');if(f)pick('jp',f.dataset.fc)});
 try{const v=localStorage.getItem('skiv');if(VIEWS.includes(v))view(v)}catch(e){}
