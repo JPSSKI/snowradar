@@ -1,0 +1,17 @@
+{
+  "id": "/snowradar/",
+  "name": "JPS 스노우레이더",
+  "short_name": "스노우레이더",
+  "description": "국내·일본 스키장 일주일 예보·설질·슬로프 현황 — JPS 스키스쿨",
+  "lang": "ko",
+  "start_url": "/snowradar/",
+  "scope": "/snowradar/",
+  "display": "standalone",
+  "background_color": "#0b1433",
+  "theme_color": "#0b1433",
+  "icons": [
+    { "src": "app_icon_192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "app_icon_512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "app_icon_512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
