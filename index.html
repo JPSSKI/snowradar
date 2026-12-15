@@ -845,5 +845,30 @@ async function liveRefresh(){
 }
 }
 </script>
+<script>
+/* 새 버전 자동 반영: 코드가 바뀌면(예보 데이터만 바뀐 건 제외) 페이지를 저절로 새로고침 */
+(()=>{
+  const SK='snowradar.au.y',url=location.href.split('#')[0].split('?')[0];
+  const sig=t=>{t=t.replace(/<script type="application\/json"[^>]*>[\s\S]*?<\/script>/g,'');let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h};
+  try{const y=sessionStorage.getItem(SK);if(y!==null){sessionStorage.removeItem(SK);addEventListener('load',()=>scrollTo(0,+y))}}catch(e){}
+  let base=null,pending=false,last=0;
+  const get=()=>fetch(url+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():null);
+  const go=()=>{try{sessionStorage.setItem(SK,String(scrollY))}catch(e){}location.reload()};
+  const check=async()=>{
+    if(pending||Date.now()-last<60*1000)return;last=Date.now();
+    try{const t=await get();if(!t)return;const s=sig(t);
+      if(base===null){base=s;return}
+      if(s!==base){pending=true;if(document.hidden)go()}
+    }catch(e){}
+  };
+  check();
+  setInterval(check,5*60*1000);
+  document.addEventListener('visibilitychange',()=>{if(pending)go();else check()});
+  addEventListener('focus',()=>{if(pending)go()});
+  /* 화면을 보고 있는 중이면 30초 동안 손대지 않을 때 새로고침 */
+  let idle=0;['pointerdown','keydown','wheel','touchstart','scroll'].forEach(e=>addEventListener(e,()=>idle=0,{passive:true}));
+  setInterval(()=>{idle+=5;if(pending&&idle>=30)go()},5000);
+})();
+</script>
 </body>
 </html>
