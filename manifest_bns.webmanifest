@@ -10,7 +10,8 @@
   "background_color": "#0b1433",
   "theme_color": "#0b1433",
   "icons": [
-    { "src": "bns_app_icon_192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "bns_app_icon_512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    { "src": "app_icon_192.png?v=2", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "app_icon_512.png?v=2", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "app_icon_512.png?v=2", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
