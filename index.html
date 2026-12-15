@@ -792,7 +792,7 @@ const LIVE=true;
 // 누적 사용자: 손님용(GitHub)판에서만. 기기마다 처음 한 번만 +1 (abacus 무료 카운터, 숫자만 주고받음)
 (function(){if(!LIVE)return;const els=document.querySelectorAll('.vc');if(!els.length)return;const key=/bns/.test(location.pathname)?'bns-users':'users',K='snowradar.counted.'+key;let seen=false;try{seen=localStorage.getItem(K)==='1'}catch(e){}
   fetch('https://abacus.jasoncameron.dev/'+(seen?'get':'hit')+'/jpsski-snowradar/'+key).then(r=>r.json()).then(d=>{if(typeof d.value!=='number')return;try{localStorage.setItem(K,'1')}catch(e){}for(const el of els){el.querySelector('b').textContent=(d.value+100).toLocaleString('ko-KR');el.classList.add('on')}}).catch(()=>{})})();
-(function(){const bs=document.querySelectorAll('.shr'),tt=document.getElementById('toast');if(!bs.length)return;
+(function(){const bs=document.querySelectorAll('.shr:not(.ins)'),tt=document.getElementById('toast');if(!bs.length)return;
  const bns=/봄내스포츠/.test(document.title);
  const url=location.hostname==='jpsski.github.io'?location.origin+location.pathname:'https://jpsski.github.io/snowradar/'+(bns?'bns.html':'');
  const title=bns?'JPS 스노우레이더 × 봄내스포츠':'JPS 스노우레이더';
