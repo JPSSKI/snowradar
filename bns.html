@@ -121,7 +121,7 @@ nav button{font-size:14px;padding:0 4px;white-space:nowrap;letter-spacing:-.02em
 main{padding:0 10px 32px}footer{padding:0 14px 28px}
 .legend{font-size:12px;gap:6px;margin:4px 0 8px}.bar{width:110px;height:8px}
 table.grid{min-width:0;width:auto;border-spacing:2px}
-.grid th.r,.grid td.r{position:sticky;left:0;z-index:2;background:var(--bg);min-width:96px;max-width:100px;padding:3px 4px 3px 2px}.star{width:22px;height:22px;font-size:18px;line-height:22px;margin-top:-1px}.fhint{display:none}.fbar{gap:4px;flex-wrap:nowrap}.fbar .ch{flex:1 1 0;padding:0 2px;font-size:12.5px;letter-spacing:-.02em;white-space:nowrap;min-height:36px}.fbar .ch[data-f=fav]{flex-grow:1.5}
+.grid th.r,.grid td.r{position:sticky;left:0;z-index:2;background:var(--bg);min-width:96px;max-width:100px;padding:3px 4px 3px 2px}.star{width:22px;height:22px;font-size:18px;line-height:22px;margin-top:-1px}.fhint{display:none}.fbar{gap:4px;flex-wrap:nowrap}.fbar .ch{flex:1 1 0;padding:0 2px;font-size:12.5px;letter-spacing:-.02em;white-space:nowrap;min-height:36px}.fbar .ch[data-f=fav]{flex-grow:1.5}.fbar .ch[data-f=c]{flex-grow:1.6}.fbar .ch[data-f=h]{flex-grow:1.15}
 .grid td.r b{font-size:13px;line-height:1.25;word-break:keep-all}.grid td.r span{font-size:10px}
 .grid>thead th{font-size:11px;padding:2px}
 .now{min-width:66px;max-width:70px;padding:4px 3px}.now .big{font-size:26px}.now .mm{font-size:10px;white-space:normal;line-height:1.3;word-break:keep-all}.now .bs{display:none}
@@ -139,7 +139,7 @@ table.grid{min-width:0;width:auto;border-spacing:2px}
 .nt{display:inline-block;border-radius:4px;padding:0 7px;font-size:12px;font-weight:800;white-space:nowrap}.nt.on{background:#3b4fd8;color:#fff}.nt.off{background:var(--c0);color:var(--mute)}.nt.q{background:transparent;color:var(--mute);box-shadow:inset 0 0 0 1px var(--line)}
 .gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:6px 16px;margin:14px 0 0;padding:0;list-style:none;font-size:13px;color:var(--mute)}.gl li{display:flex;gap:8px;align-items:baseline}.gl .sq{flex:none;min-width:64px;text-align:center}.q-ice{background:#0b1433;color:#7dd3fc;box-shadow:inset 0 0 0 1.5px #7dd3fc}.q-wet{background:#f59e0b;color:#0b1433}.q-slush{background:#e8452c;color:#fff}
 .cell .sn{font-size:11px;font-weight:500;opacity:.9}
-.sqkey{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;color:var(--mute);font-size:12px;margin:2px 0 4px}.legend.lg-b{margin:14px 0 6px}
+.sqkey{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;color:var(--mute);font-size:12px;margin:2px 0 4px}.legend.lg-b{margin:14px 0 6px}.lead.sl-note{font-size:13px;color:var(--mute);margin:12px 0 0}.lead.jp-note{font-size:13px;color:var(--mute);margin:8px 0 0}
 .hrs-t{margin:4px 0 6px;font-size:17px}.hrs-t small{font-size:12px;color:var(--mute);font-weight:400}
 .hrs{display:flex;gap:4px;overflow-x:auto;padding:3px 3px 6px;margin-bottom:10px}
 .hr{flex:0 0 68px;border-radius:8px;text-align:center;padding:3px 2px;color:#0b1433;font-size:11px;line-height:1.15;display:flex;flex-direction:column;align-items:center;gap:0}
@@ -226,20 +226,20 @@ table.grid{min-width:0;width:auto;border-spacing:2px}
   <p class="note">기온은 스키장 좌표의 베이스(입구) 높이 예보예요. 정상은 보통 몇 도 더 낮아요. 설질은 정상·베이스 기온, 새 눈, 비, 전날 기온으로 추정한 값이에요(정설·인공설 상태는 스키장마다 달라요). 제설 가능 시간 = 정상 습구온도가 -2°C 이하인 시간(-5°C 이하면 고품질 눈). 새 눈·적설은 예보 모델의 자연설 값이라 인공설은 포함되지 않아요. 바람 15m/s 이상이면 곤돌라·상단 리프트가 멈출 수 있어요.</p>
 </section>
 <section id="v-sl" hidden>
-  <p class="lead" id="sl-lead" style="margin-bottom:14px"></p>
   <div class="fbar sfbar" data-sk="kr"><button class="ch" data-f="all" aria-pressed="true">전체</button><button class="ch" data-f="fav" aria-pressed="false">★ 내 스키장 <span class="favn"></span></button><button class="ch" data-f="s" aria-pressed="false">수도권</button><button class="ch" data-f="g" aria-pressed="false">강원</button><button class="ch" data-f="n" aria-pressed="false">남부</button><span class="fhint">☆을 누르면 내 스키장에 담겨요 (예보 표와 같이 저장돼요)</span></div>
   <div class="cards" id="cards"></div>
+  <p class="lead sl-note" id="sl-lead"></p>
 </section>
 <section id="v-jp" hidden>
-  <p class="lead" style="margin-bottom:6px">한국 스키어가 많이 찾는 일본 스키장 13곳의 일주일 날씨와 운영 현황이에요. 칸 색은 기온(추울수록 파랑), 아래는 예상 설질과 새 눈이에요.</p>
-  <div class="fbar" data-k="jp"><button class="ch" data-f="all" aria-pressed="true">전체</button><button class="ch" data-f="fav" aria-pressed="false">★ 내 스키장 <span class="favn"></span></button><span class="fhint">☆을 누르면 내 스키장에 담겨요 · 스키장 이름이나 칸을 누르면 바로 아래에 자세한 예보가 펼쳐져요</span></div>
+  <div class="fbar" data-k="jp"><button class="ch" data-f="all" aria-pressed="true">전체</button><button class="ch" data-f="fav" aria-pressed="false">★ 내 스키장 <span class="favn"></span></button><button class="ch" data-f="h" aria-pressed="false">홋카이도</button><button class="ch" data-f="t" aria-pressed="false">도호쿠</button><button class="ch" data-f="c" aria-pressed="false">니가타·나가노</button><span class="fhint">☆을 누르면 내 스키장에 담겨요 · 스키장 이름이나 칸을 누르면 바로 아래에 자세한 예보가 펼쳐져요</span></div>
   <div class="scroll"><table class="grid" id="grid-jp"><tbody><tr><td>불러오는 중…</td></tr></tbody></table></div>
   <div class="legend lg-b"><span>칸 색 = 기온</span><span>-15°</span><div class="bar tbar"></div><span>10°+</span><span>· 큰 숫자 = 베이스(스키장 입구) 최저/최고</span></div>
   <div class="sqkey"><span>설질</span><span class="sq q-pow">파우더</span><span class="sq q-new">신설</span><span class="sq q-dry">건설</span><span class="sq q-pack">압설</span><span class="sq q-corn">콘스노우</span><span class="sq q-hard">강설</span><span class="sq q-wet">습설</span><span class="sq q-ice">아이스반</span><span class="sq q-slush">슬러시</span><span>(좋은 순)</span></div>
+  <p class="lead jp-note">한국 스키어가 많이 찾는 일본 스키장 13곳의 일주일 날씨와 운영 현황이에요. 칸 색은 기온(추울수록 파랑), 아래는 예상 설질과 새 눈이에요.</p>
   <h2 style="margin:28px 0 8px;font-size:24px">운영 현황</h2>
-  <p class="lead" id="jp-lead" style="margin-bottom:14px"></p>
-  <div class="fbar sfbar" data-sk="jp"><button class="ch" data-f="all" aria-pressed="true">전체</button><button class="ch" data-f="fav" aria-pressed="false">★ 내 스키장 <span class="favn"></span></button><span class="fhint">☆을 누르면 내 스키장에 담겨요 (예보 표와 같이 저장돼요)</span></div>
+  <div class="fbar sfbar" data-sk="jp"><button class="ch" data-f="all" aria-pressed="true">전체</button><button class="ch" data-f="fav" aria-pressed="false">★ 내 스키장 <span class="favn"></span></button><button class="ch" data-f="h" aria-pressed="false">홋카이도</button><button class="ch" data-f="t" aria-pressed="false">도호쿠</button><button class="ch" data-f="c" aria-pressed="false">니가타·나가노</button><span class="fhint">☆을 누르면 내 스키장에 담겨요 (예보 표와 같이 저장돼요)</span></div>
   <div class="cards" id="cards-jp"></div>
+  <p class="lead sl-note" id="jp-lead"></p>
 </section>
 <section id="v-bns" hidden>
   <div style="background:#fff;border-radius:16px;padding:22px 18px;text-align:center;max-width:520px;margin:0 auto">
@@ -645,7 +645,7 @@ const R={kr:{list:[],sl:{},sel:null,f:'all',g:'grid',c:'cards',l:'sl-lead'},jp:{
 // 내 스키장(즐겨찾기): 이 기기 브라우저에만 저장
 const FAV={};for(const k of ['kr','jp']){FAV[k]=new Set();try{FAV[k]=new Set(JSON.parse(localStorage.getItem('snowradar.fav.'+k)||'[]'))}catch(e){}}
 // 국내 지역 분류: 경기 = 수도권, 강원 = 강원, 나머지(전북·경남) = 남부
-const regionOf=r=>/^경기/.test(r.area||'')?'s':/^강원/.test(r.area||'')?'g':'n';
+const regionOf=r=>{const a=r.area||'';return /^홋카이도/.test(a)?'h':/^(이와테|야마가타)/.test(a)?'t':/^(니가타|나가노)/.test(a)?'c':/^경기/.test(a)?'s':/^강원/.test(a)?'g':'n'};
 const saveFav=k=>{try{localStorage.setItem('snowradar.fav.'+k,JSON.stringify([...FAV[k]]))}catch(e){}};
 const links=(k,id)=>k==='kr'?{home:RES[id]&&RES[id][1],cam:RES[id]&&RES[id][2],hint:RES[id]&&RES[id][3],name:RES[id]&&RES[id][0]}:{home:okUrl(R.jp.sl[id]&&R.jp.sl[id].home),cam:okUrl(R.jp.sl[id]&&R.jp.sl[id].cam),course:okUrl(R.jp.sl[id]&&R.jp.sl[id].course),name:(R.jp.list.find(x=>x.id===id)||{}).name};
 function col(v,max){const s=['#2a3566','#3b4fd8','#4fc1c6','#f7e463'];const t=Math.min(v,max)/max*3;const i=Math.min(2,Math.floor(t)),f=t-i;const a=s[i],b=s[i+1];const p=k=>parseInt(a.substr(k,2),16)*(1-f)+parseInt(b.substr(k,2),16)*f;return `rgb(${p(1)|0},${p(3)|0},${p(5)|0})`}
@@ -767,7 +767,7 @@ function drawCards(k){
 const VIEWS=['fc','sl','jp'].concat(document.getElementById('v-bns')?['bns']:[]);
 function view(v){for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.dataset.v===v);for(const x of VIEWS)document.getElementById('v-'+x).hidden=v!==x;for(const k of ['kr','jp'])fitDetail(k);try{localStorage.setItem('skiv',v)}catch(e){}}
 const smooth=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
-function pick(k,id,toggle){const S=R[k];S.sel=toggle&&S.sel===id?null:id;if(S.sel&&((S.f==='fav'&&!FAV[k].has(id))||(/^[sgn]$/.test(S.f)&&regionOf(S.list.find(x=>x.id===id)||{})!==S.f)))S.f='all';drawGrid(k);
+function pick(k,id,toggle){const S=R[k];S.sel=toggle&&S.sel===id?null:id;if(S.sel&&((S.f==='fav'&&!FAV[k].has(id))||(/^[sgnhtc]$/.test(S.f)&&regionOf(S.list.find(x=>x.id===id)||{})!==S.f)))S.f='all';drawGrid(k);
   const tr=document.getElementById(S.g).querySelector(`tr[data-id="${CSS.escape(id)}"]`);if(tr)tr.scrollIntoView({behavior:smooth(),block:toggle?'nearest':'start'})}
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)view(b.dataset.v)});
 for(const k of ['kr','jp']){document.getElementById(R[k].g).addEventListener('click',e=>{const s=e.target.closest('[data-star]');if(s){const F=FAV[k],id=s.dataset.star;F.has(id)?F.delete(id):F.add(id);saveFav(k);drawGrid(k);drawCards(k);return}const tr=e.target.closest('tr[data-id]');if(tr)pick(k,tr.dataset.id,true)});
