@@ -705,7 +705,7 @@ function drawGrid(k){
   const sub=r=>k==='kr'?`서울 ${esc(KM[r.id]??'-')}km`:esc(r.area);
   const cell=(r,x,i)=>{const t=(x.btmin+x.btmax)/2;const q=sqDay(x,r.days[i-1]);const wn=x.wc!=null?wName(x.wc,x.btmax):'';
     const amt=isRain(x)?`비 ${x.pr}mm`:x.sn>=0.5?`눈 ${x.sn}cm`:'';
-    const lines=[k==='kr'?`제설${SX(x)}`:'',amt,x.wind>=15?'강풍':''].filter(Boolean);
+    const lines=[x.rh!=null?`습도 ${x.rh}%`:'',amt,x.wind>=15?'강풍':''].filter(Boolean);
     return `<td class="cell${tdk(t)?' dk':''}" style="background:${tcol(t)}" title="${esc(r.name)} ${esc(dlab(x.d))} ${esc(wn)} · 설질 ${esc(SQ[q][0])}">${x.wc!=null?icon(wKey(x.wc,x.btmax,false),wn):''}<span class="num">${esc(Math.round(x.btmin))}°<small>/${esc(Math.round(x.btmax))}°</small></span>${sqTag(q)}${lines.map(s=>`<span class="sn">${esc(s)}</span>`).join('')}</td>`};
   const F=FAV[k];let list=S.list;
   if(S.f==='fav')list=list.filter(r=>F.has(r.id));else{if(S.f!=='all')list=list.filter(r=>regionOf(r)===S.f);if(F.size)list=[...list.filter(r=>F.has(r.id)),...list.filter(r=>!F.has(r.id))]}
@@ -826,17 +826,17 @@ function digest(top,base){
   const h=top.hourly,b=base.hourly,m=new Map();
   for(let i=0;i<h.time.length;i++){
     const d=h.time[i].slice(0,10);
-    if(!m.has(d))m.set(d,{tmax:-99,tmin:99,btmax:-99,btmin:99,pr:0,sn:0,h2:0,h5:0,wind:0,depth:0});
+    if(!m.has(d))m.set(d,{tmax:-99,tmin:99,btmax:-99,btmin:99,pr:0,sn:0,h2:0,h5:0,wind:0,depth:0,rs:0,rn:0});
     const x=m.get(d),t=h.temperature_2m[i],bt=b.temperature_2m[i],w=h.wet_bulb_temperature_2m[i];
     if(t!=null){x.tmax=Math.max(x.tmax,t);x.tmin=Math.min(x.tmin,t)}
     if(bt!=null){x.btmax=Math.max(x.btmax,bt);x.btmin=Math.min(x.btmin,bt)}
-    x.pr+=b.precipitation[i]||0;x.sn+=h.snowfall[i]||0;
+    x.pr+=b.precipitation[i]||0;if(b.relative_humidity_2m&&b.relative_humidity_2m[i]!=null){x.rs+=b.relative_humidity_2m[i];x.rn++}x.sn+=h.snowfall[i]||0;
     if(w!=null&&w<=-2)x.h2++;if(w!=null&&w<=-5)x.h5++;
     x.wind=Math.max(x.wind,h.wind_speed_10m[i]||0);
     if(h.snow_depth[i]!=null)x.depth=Math.max(x.depth,h.snow_depth[i]);
   }
   const wc={};if(top.daily)top.daily.time.forEach((d,j)=>wc[d]=top.daily.weather_code[j]);
-  return [...m].map(([d,x])=>({d,wc:wc[d],tmax:r1(x.tmax),tmin:r1(x.tmin),btmax:r1(x.btmax),btmin:r1(x.btmin),pr:r1(x.pr),sn:r1(x.sn),h2:x.h2,h5:x.h5,wind:r1(x.wind),depth:Math.round(x.depth*100)}));
+  return [...m].map(([d,x])=>({d,wc:wc[d],tmax:r1(x.tmax),tmin:r1(x.tmin),btmax:r1(x.btmax),btmin:r1(x.btmin),pr:r1(x.pr),sn:r1(x.sn),h2:x.h2,h5:x.h5,wind:r1(x.wind),depth:Math.round(x.depth*100),rh:x.rn?Math.round(x.rs/x.rn):null}));
 }
 async function liveRefresh(){
   const all=[...(fc.resorts||[]),...(fc.jp||[])].filter(r=>PT[r.id]);
