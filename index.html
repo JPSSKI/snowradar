@@ -118,7 +118,7 @@ tr.dtr .detail{margin:2px 0 8px;position:sticky;left:0;width:var(--sw,100%)}
 .card p,.sld p{margin:0;font-size:14px}.card .k,.sld .k{color:var(--mute)}
 .card .row,.sld .row{display:flex;gap:8px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
 .card a.btn,.sld a.btn{display:inline-grid;place-items:center;text-decoration:none}
-.btn.cam{background:var(--c2);color:#0b1433;border-color:var(--c2)}
+.btn.cam{background:var(--c2);color:#0b1433;border-color:var(--c2)}.btn.map{background:#dff3ff;color:#0b1433;border-color:#dff3ff}@media(max-width:600px){.sld .row{display:grid;grid-template-columns:1fr 1fr}.sld .row .btn{width:100%;padding-left:6px;padding-right:6px}}
 .snow7{font-size:13px;color:var(--c2)}
 dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:20px;width:min(480px,94vw)}
 dialog::backdrop{background:rgba(0,0,10,.7)}
@@ -648,6 +648,8 @@ const NM2={konjiam:'곤지암|리조트',jisan:'지산|포레스트',elysian:'�
 const nm2=r=>{const n=NM2[r.id]||(String(r.name).length>4?String(r.name).replace(' ','|'):r.name);return n.split('|').map(esc).join('<br>')};
 const byKm=(a,b)=>(KM[a]??999)-(KM[b]??999)||(a<b?-1:1);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// 슬로프맵(코스맵) 페이지: 스키장별 공식 홈페이지 (2026-12-17 대표님 지시) [주소, 안내]
+const MAPS={yongpyong:['https://www.yongpyong.co.kr/kor/skiNboard/slope/slopeMap.do'],phoenix:['https://phoenixhnr.co.kr/static/pyeongchang/snowpark/slope-lift'],alpensia:['https://www.alpensia.com/ski/introduction-slope.do'],high1:['https://www.high1.com/ski/slopeView.do?key=748&mode=p'],o2:['https://www.o2resort.com/SKI/slope.jsp'],welli:['https://www.wellihillipark.com/snowpark/snowpark/slope-guide'],oak:['https://oakvalley.co.kr/ski/introduction/slope'],vivaldi:['https://www.sonohotelsresorts.com/skiboard/guidemap'],elysian:['https://www.elysian.co.kr/about-gangchon/ski#guide-to-using-slopes','열린 뒤 ‘슬로프 맵’ 누르기'],konjiam:['https://www.konjiamresort.co.kr/ski/sloPe.dev'],jisan:['https://www.jisanresort.co.kr/m/ski/slopes/map.asp'],muju:['https://www.mdysresort.com/ski/slope.asp'],eden:['https://golf.edenvalley.co.kr/Club/view.asp?location=01'],niseko:['https://www.grand-hirafu.jp/snow/maps/'],rusutsu:['https://rusutsu.com/trail-map/'],kiroro:['https://www.kiroro.co.jp/guide_map/'],kokusai:['https://www.sapporo-kokusai.jp/slopes/'],teine:['https://sapporo-teine.com/snow/course?id=Map'],furano:['https://www.princehotels.co.jp/ski/furano/winter/coursemap/'],tomamu:['https://www.snowtomamu.jp/winter/ski/ski-slope/'],appi:['https://www.appi.co.jp/snow-mountain-resort/course/'],zao:['https://zaomountainresort.com/gerende/'],gala:['https://gala.co.jp/winter/gelande/#section03'],naeba:['https://www.princehotels.co.jp/ski/naeba/winter/coursemap/'],nozawa:['https://nozawaski.com/winter/course/map/'],hakuba:['https://www.happo-one.jp/gelande/','‘コースガイド’ 누르면 지도(PDF)']};
 const okUrl=u=>typeof u==='string'&&u.startsWith('https://')?u:'';
 const WD='일월화수목금토';
 const dlab=d=>{const [y,m,dd]=d.split('-').map(Number);const w=new Date(y,m-1,dd).getDay();return `${m}/${dd}(${WD[w]})`};
@@ -659,7 +661,7 @@ const FAV={};for(const k of ['kr','jp']){FAV[k]=new Set();try{FAV[k]=new Set(JSO
 // 국내 지역 분류: 경기 = 수도권, 강원 = 강원, 나머지(전북·경남) = 남부
 const regionOf=r=>{const a=r.area||'';return /^홋카이도/.test(a)?'h':/^(이와테|야마가타)/.test(a)?'t':/^(니가타|나가노)/.test(a)?'c':/^경기/.test(a)?'s':/^강원/.test(a)?'g':'n'};
 const saveFav=k=>{try{localStorage.setItem('snowradar.fav.'+k,JSON.stringify([...FAV[k]]))}catch(e){}};
-const links=(k,id)=>k==='kr'?{home:RES[id]&&RES[id][1],cam:RES[id]&&RES[id][2],hint:RES[id]&&RES[id][3],name:RES[id]&&RES[id][0]}:{home:okUrl(R.jp.sl[id]&&R.jp.sl[id].home),cam:okUrl(R.jp.sl[id]&&R.jp.sl[id].cam),course:okUrl(R.jp.sl[id]&&R.jp.sl[id].course),name:(R.jp.list.find(x=>x.id===id)||{}).name};
+const links=(k,id)=>Object.assign({map:MAPS[id]&&okUrl(MAPS[id][0]),mhint:MAPS[id]&&MAPS[id][1]},linksBase(k,id));const linksBase=(k,id)=>k==='kr'?{home:RES[id]&&RES[id][1],cam:RES[id]&&RES[id][2],hint:RES[id]&&RES[id][3],name:RES[id]&&RES[id][0]}:{home:okUrl(R.jp.sl[id]&&R.jp.sl[id].home),cam:okUrl(R.jp.sl[id]&&R.jp.sl[id].cam),course:okUrl(R.jp.sl[id]&&R.jp.sl[id].course),name:(R.jp.list.find(x=>x.id===id)||{}).name};
 function col(v,max){const s=['#2a3566','#3b4fd8','#4fc1c6','#f7e463'];const t=Math.min(v,max)/max*3;const i=Math.min(2,Math.floor(t)),f=t-i;const a=s[i],b=s[i+1];const p=k=>parseInt(a.substr(k,2),16)*(1-f)+parseInt(b.substr(k,2),16)*f;return `rgb(${p(1)|0},${p(3)|0},${p(5)|0})`}
 function verdict(x){if(x.pr>=2&&x.btmax>2&&x.sn<x.pr*0.5)return['비·녹음','w'];if(x.h5>=6||x.h2>=18)return['제설 좋음','g'];if(x.h2>=6)return['야간 제설','m'];return['어려움','n']}
 // 날씨 그림 (Open-Meteo WMO 날씨 코드)
@@ -771,7 +773,7 @@ function drawCards(k){
     ${r&&r.now?`<p><span style="font:800 28px/1 'Red Hat Display',sans-serif">${esc(Math.round(r.now.bt))}°</span> <span class="k">현재 ${esc(r.now.time)} (${LIVE?'15분':'매일 6시'}) 베이스 ·최저 ${esc(Math.round(r.days[0].btmin))}° 최고 ${esc(Math.round(r.days[0].btmax))}° · 정상 ${esc(Math.round(r.now.t))}°${r.now.rh!=null?` · 습도 ${esc(Math.round(r.now.rh))}%`:''}</span></p>`:''}
     ${r?`<p class="snow7">${k==='kr'?`이번 주 제설 가능 ${esc(h)}시간 · `:''}새 눈 ${esc(sn)}cm</p>`:''}
     <p class="k" style="font-size:12px">${esc(s.asof?s.asof+' 기준':'')}${s.src?' · '+esc(s.src.replace(/공식\s*/g,'')):''}</p>
-    <div class="row">${L.cam?`<a class="btn cam" href="${esc(L.cam)}" target="_blank" rel="noopener">웹캠 보기${L.hint?`<small class="camhint">${esc(L.hint)}</small>`:''}</a>`:''}${L.home?`<a class="btn" href="${esc(L.home)}" target="_blank" rel="noopener">홈페이지</a>`:''}<button class="btn" data-fc="${esc(i)}">예보 보기</button></div></div>`:''}</div>`}).join('');
+    <div class="row">${L.cam?`<a class="btn cam" href="${esc(L.cam)}" target="_blank" rel="noopener">웹캠 보기${L.hint?`<small class="camhint">${esc(L.hint)}</small>`:''}</a>`:''}${L.map?`<a class="btn map" href="${esc(L.map)}" target="_blank" rel="noopener">슬로프맵${L.mhint?`<small class="camhint">${esc(L.mhint)}</small>`:''}</a>`:''}${L.home?`<a class="btn" href="${esc(L.home)}" target="_blank" rel="noopener">홈페이지</a>`:''}<button class="btn" data-fc="${esc(i)}">예보 보기</button></div></div>`:''}</div>`}).join('');
 }
 const VIEWS=['fc','sl','jp'].concat(document.getElementById('v-bns')?['bns']:[]);
 function view(v){for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.dataset.v===v);for(const x of VIEWS)document.getElementById('v-'+x).hidden=v!==x;for(const k of ['kr','jp'])fitDetail(k);try{localStorage.setItem('skiv',v)}catch(e){}}
