@@ -189,6 +189,13 @@ table.grid{min-width:0;width:auto;border-spacing:2px}
 .wcc[aria-pressed=true]{background:var(--ink);color:#0b1433;border-color:var(--ink)}
 .wcc.ext::after{content:"↗";margin-left:4px;opacity:.7}
 .wchint{color:var(--mute);font-size:13px;margin:8px 0 0}
+.wclist{display:grid;gap:12px}
+@media(min-width:800px){.wclist{grid-template-columns:1fr 1fr}}
+.wccard{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+.wcct{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 8px 8px 14px;font:700 15px "Noto Sans KR",sans-serif}
+.wcfs{width:36px;height:36px;border-radius:10px;border:0;background:transparent;color:var(--mute);font-size:20px;cursor:pointer}
+.wccard .wcst{border:0;border-radius:0}
+.wccard .wcmsg .pl{width:52px;height:52px;font-size:20px}
 @media(max-width:480px){.wcgrid{grid-template-columns:1fr 1fr;gap:6px}.wcr{font-size:14px;min-height:44px}.wch h2{font-size:18px}.wcc{font-size:13px;padding:0 13px;min-height:38px}nav:has(button:nth-child(5)) button{font-size:12.5px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -822,13 +829,14 @@ elysian:[['엘리시안 공식 웹캠','f','https://www.elysian.co.kr/about-gang
 high1:['제우스2번 슬로프 입구','헤라2번 슬로프 입구','하이원 탑','아테나1번 슬로프','마운틴 허브 베이스','아테나2번 슬로프','마운틴 베이스','아테나2번 슬로프 하단','빅토리아 상단','제우스 2번','밸리 허브 베이스','빅토리아1번 슬로프','제우스3번 슬로프','제우스3번 중단부','아폴로4번 중단부','아폴로 베이스','제우스3번 하단','밸리 베이스'].map((n,i)=>[n,'l','http://www.high1.com/webcam/pop_webcam.do?ch='+(i+1)])
 };
 const WCT={jisan:30};
+
 const WCN={jisan:'지산 홈페이지와 똑같이 한 번에 30초씩 보여 줘요. 멈추면 ▶를 다시 누르세요.',elysian:'엘리시안 공식 플레이어의 영상 부분만 잘라 보여 줘요. 영상은 15초씩 나오니 끝나면 화면의 ‘영상 보기’를 누르세요. 다른 카메라는 영상 아래 ‘카메라 목록’에서 이름을 누르면 바뀌어요.'};
 const wcLive=id=>(WC[id]||[]).some(c=>c[1]!=='l');
 const W={id:null,cam:-1,hls:null,drawn:false};
 try{const s=localStorage.getItem('skiwc');if(RES[s])W.id=s}catch(e){}
 let hlsP=null;
 function loadHls(){return hlsP||(hlsP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='hls.light.min.js?v=1.7.5';s.onload=()=>ok(window.Hls);s.onerror=()=>{hlsP=null;no()};document.head.appendChild(s)}))}
-function wcStop(){clearTimeout(W.tm);if(W.hls){W.hls.destroy();W.hls=null}const st=document.getElementById('wc-st');if(st){const v=st.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}}W.cam=-1}
+function wcStop(){wcStopAll();clearTimeout(W.tm);if(W.hls){W.hls.destroy();W.hls=null}const st=document.getElementById('wc-st');if(st){const v=st.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}}W.cam=-1}
 function wcMsg(html){const st=document.getElementById('wc-st');if(st)st.classList.remove('fr','open');if(st)st.innerHTML=`<div class="wcmsg">${html}</div>`}
 function wcFail(){const L=RES[W.id];wcStop();wcMsg(`<p>지금은 영상을 불러오지 못했어요.<br>스키장 사정으로 잠시 꺼져 있을 수 있어요.</p><a class="btn" href="${esc(L[2])}" target="_blank" rel="noopener">공식 웹캠에서 보기 ↗</a>`);wcChips()}
 async function wcPlay(i){const c=(WC[W.id]||[])[i];if(!c||c[1]==='l')return;wcStop();W.cam=i;wcChips();const st=document.getElementById('wc-st');const live='<span class="wclive">LIVE</span>';
@@ -853,15 +861,38 @@ function wcDraw(auto){const g=document.getElementById('wc-grid');if(!g)return;co
   else if(!wcLive(W.id))msg=`<p>아래 카메라 이름을 누르면<br>${esc(L[0])} 공식 웹캠 창이 열려요.</p>${WCN[W.id]?`<p class="wchint">${esc(WCN[W.id])}</p>`:''}`;
   else msg=`<button class="pl" data-cam="0" aria-label="${esc(cams[0][0])} 웹캠 보기">▶</button><p>${esc(cams[0][0])}</p>`;
   document.getElementById('wc-view').innerHTML=`<div class="wch"><h2>${esc(L[0])}</h2>${r&&r.area?`<span class="ar">${esc(r.area)}</span>`:''}${tp}<a href="${esc(L[2])}" target="_blank" rel="noopener">공식 페이지</a></div><div class="wcst" id="wc-st"><div class="wcmsg">${msg}</div></div><div class="wccams" id="wc-cams"></div>${L[3]&&wcLive(W.id)?`<p class="wchint">${esc(L[3])}</p>`:''}${WCN[W.id]&&wcLive(W.id)?`<p class="wchint">${esc(WCN[W.id])}</p>`:''}`;
+  if(wcMulti(W.id)){const hd=document.querySelector('#wc-view .wch').outerHTML;document.getElementById('wc-view').innerHTML=hd+`<div class="wclist">${cams.map((c,i)=>`<div class="wccard" data-i="${i}"><div class="wcct"><span>${esc(c[0])}</span><button class="wcfs" data-fs="${i}" aria-label="${esc(c[0])} 크게 보기">⤢</button></div><div class="wcst"></div></div>`).join('')}</div>${L[3]?`<p class="wchint">${esc(L[3])}</p>`:''}${WCN[W.id]?`<p class="wchint">${esc(WCN[W.id])}</p>`:''}`;cams.forEach((c,i)=>cardIdle(i));W.cam=-1;W.drawn=true;wcObserve();return}
   W.cam=-1;wcChips();W.drawn=true;if(auto&&wcLive(W.id))wcPlay(0)}
+const wcMulti=id=>{const c=WC[id]||[];return c.length>0&&c.every(x=>'hyi'.includes(x[1]))};
+const CS={};let wcIO=null;
+const wcCard=i=>document.querySelector(`#wc-view .wccard[data-i="${i}"]`);
+function cardIdle(i,note){const el=wcCard(i);if(!el)return;const c=WC[W.id][i];el.querySelector('.wcst').innerHTML=`<div class="wcmsg"><button class="pl" data-cp="${i}" aria-label="${esc(c[0])} 웹캠 보기">▶</button>${note?`<p><small>${note}</small></p>`:''}</div>`}
+function cardStop(i,note){const s=CS[i];if(s){clearTimeout(s.tm);if(s.hls)s.hls.destroy();const el=wcCard(i);const v=el&&el.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}delete CS[i]}cardIdle(i,note)}
+function cardFail(i){const L=RES[W.id];cardStop(i);const el=wcCard(i);if(el)el.querySelector('.wcst').innerHTML=`<div class="wcmsg"><p>지금은 영상을 불러오지 못했어요.</p><a class="btn" href="${esc(L[2])}" target="_blank" rel="noopener">공식 웹캠에서 보기 ↗</a></div>`}
+async function cardPlay(i){const el=wcCard(i),c=(WC[W.id]||[])[i];if(!el||!c)return;if(CS[i])cardStop(i);delete el.dataset.done;const s=CS[i]={tok:++W.tok};const st=el.querySelector('.wcst');
+  if(c[1]==='y'){st.innerHTML=`<iframe src="https://www.youtube.com/embed/${esc(c[2])}?autoplay=1&mute=1&playsinline=1&rel=0" title="${esc(c[0])}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;return}
+  if(c[1]==='i'){st.innerHTML=`<iframe src="${esc(c[2])}" title="${esc(c[0])}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;return}
+  st.innerHTML=`<video muted playsinline autoplay controls aria-label="${esc(c[0])} 실시간 웹캠"></video><span class="wclive">LIVE</span>`;const v=st.querySelector('video'),ok=()=>CS[i]===s;
+  if(WCT[W.id])s.tm=setTimeout(()=>{if(!ok())return;cardStop(i,`${WCT[W.id]}초가 지나 멈췄어요. 다시 보려면 누르세요.`);el.dataset.done=1},WCT[W.id]*1000);
+  v.addEventListener('error',()=>{if(ok())cardFail(i)});
+  if(window.MediaSource||window.ManagedMediaSource){try{const Hls=await loadHls();if(!ok())return;if(Hls&&Hls.isSupported()){const h=new Hls({lowLatencyMode:false,maxBufferLength:10});s.hls=h;h.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal&&ok())cardFail(i)});h.loadSource(c[2]);h.attachMedia(v);return}}catch(e){}}
+  if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=c[2];return}
+  if(ok())cardFail(i)}
+function wcStopAll(){for(const k of Object.keys(CS))cardStop(+k);if(wcIO){wcIO.disconnect();wcIO=null}}
+function wcObserve(){if(wcIO)wcIO.disconnect();const els=document.querySelectorAll('#wc-view .wccard');if(!els.length)return;
+  if(!('IntersectionObserver' in window)){cardPlay(0);return}
+  wcIO=new IntersectionObserver(es=>{for(const e of es){const i=+e.target.dataset.i;if(e.isIntersecting){if(!e.target.dataset.done&&!CS[i])cardPlay(i)}else if(CS[i])cardStop(i)}},{threshold:.6});els.forEach(el=>wcIO.observe(el))}
+function wcFull(i){const el=wcCard(i);if(!el)return;const m=el.querySelector('video,iframe');if(!m)return;if(m.requestFullscreen)m.requestFullscreen().catch(()=>{});else if(m.webkitEnterFullscreen)m.webkitEnterFullscreen();else if(m.webkitRequestFullscreen)m.webkitRequestFullscreen()}
 function wcOpen(){if(!W.drawn)wcDraw(false)}
 document.getElementById('v-wc').addEventListener('click',e=>{const b=e.target.closest('[data-wc]');if(b){if(b.dataset.wc===W.id&&W.cam>=0)return;wcStop();W.id=b.dataset.wc;try{localStorage.setItem('skiwc',W.id)}catch(e){}wcDraw(true);document.getElementById('wc-view').scrollIntoView({behavior:smooth(),block:'start'});return}
+  const cp=e.target.closest('[data-cp]');if(cp){cardPlay(+cp.dataset.cp);return}
+  const fs=e.target.closest('[data-fs]');if(fs){const i=+fs.dataset.fs;if(!CS[i])cardPlay(i);setTimeout(()=>wcFull(i),CS[i]?0:400);return}
   const x=e.target.closest('[data-fx]');if(x){if(x.dataset.fx==='list'){document.getElementById('wc-st').classList.toggle('open');wcChips()}else wcPlay(0);return}
   const c=e.target.closest('[data-cam]');if(c)wcPlay(+c.dataset.cam)});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&W.cam>=0){const i=W.cam;wcStop();wcChips();wcMsg(`<button class="pl" data-cam="${i}" aria-label="다시 보기">▶</button><p>${esc(WC[W.id][i][0])}</p>`)}});
-function wcRef(){if(W.cam<0){W.drawn=false;if(!document.getElementById('v-wc').hidden)wcDraw(false)}}
+document.addEventListener('visibilitychange',()=>{if(wcMulti(W.id)&&W.drawn&&!document.getElementById('v-wc').hidden){if(document.hidden)wcStopAll();else wcObserve();return}if(document.hidden&&W.cam>=0){const i=W.cam;wcStop();wcChips();wcMsg(`<button class="pl" data-cam="${i}" aria-label="다시 보기">▶</button><p>${esc(WC[W.id][i][0])}</p>`)}});
+function wcRef(){if(W.cam<0&&!Object.keys(CS).length){W.drawn=false;if(!document.getElementById('v-wc').hidden)wcDraw(false)}}
 const VIEWS=['fc','sl','wc','jp'].concat(document.getElementById('v-bns')?['bns']:[]);
-function view(v){for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.dataset.v===v);for(const x of VIEWS)document.getElementById('v-'+x).hidden=v!==x;if(v==='wc')wcOpen();else if(W.cam>=0){wcStop();W.drawn=false;const st=document.getElementById('wc-st');if(st)st.innerHTML=''}for(const k of ['kr','jp'])fitDetail(k);try{localStorage.setItem('skiv',v)}catch(e){}}
+function view(v){for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.dataset.v===v);for(const x of VIEWS)document.getElementById('v-'+x).hidden=v!==x;if(v==='wc')wcOpen();else if(W.cam>=0||Object.keys(CS).length||wcIO){wcStop();W.drawn=false;const st=document.getElementById('wc-st');if(st)st.innerHTML=''}for(const k of ['kr','jp'])fitDetail(k);try{localStorage.setItem('skiv',v)}catch(e){}}
 const smooth=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
 function pick(k,id,toggle){const S=R[k];S.sel=toggle&&S.sel===id?null:id;if(S.sel&&((S.f==='fav'&&!FAV[k].has(id))||(/^[sgnhtc]$/.test(S.f)&&regionOf(S.list.find(x=>x.id===id)||{})!==S.f)))S.f='all';drawGrid(k);
   const tr=document.getElementById(S.g).querySelector(`tr[data-id="${CSS.escape(id)}"]`);if(tr)tr.scrollIntoView({behavior:smooth(),block:toggle?'nearest':'start'})}
