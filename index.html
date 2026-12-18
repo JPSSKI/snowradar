@@ -164,6 +164,29 @@ table.grid{min-width:0;width:auto;border-spacing:2px}
 @media(max-width:600px){.wi{width:20px;height:20px}.sq{font-size:11px;padding:0 4px}.cell .sn{font-size:10px;word-break:keep-all}.hr{flex-basis:62px}}
 @media(max-width:600px){.shr-t{display:none}.spons{flex-wrap:nowrap;gap:5px;justify-content:space-between}.spons .sp-t{display:none}.spons a{min-width:24px}.spons img{height:20px;max-width:50px}}
 .about{max-width:1240px;margin:28px auto 0;padding:0 max(4vw,16px);color:var(--mute);font-size:13.5px;line-height:1.7;word-break:keep-all}.about h2{font-size:16px;color:var(--ink);margin:0 0 6px}.about p{margin:0 0 6px}.about a{color:var(--c3)}
+.wcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin:2px 0 20px}
+.wcr{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 10px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:700 14.5px "Noto Sans KR",sans-serif;cursor:pointer;letter-spacing:-.02em}
+.wcr i{width:7px;height:7px;border-radius:50%;border:2px solid var(--mute);flex:none}
+.wcr i.on{border-color:var(--c2);background:var(--c2)}
+.wcr[aria-pressed=true]{background:var(--ink);color:#0b1433;border-color:var(--ink)}
+.wcr[aria-pressed=true] i{border-color:#0b1433}.wcr[aria-pressed=true] i.on{background:#0b1433}
+.wch{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin:0 0 10px}
+.wch h2{margin:0;font:800 20px "Noto Sans KR",sans-serif}
+.wch .ar{color:var(--mute);font-size:14px}
+.wch .tp{padding:3px 10px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font:700 14px "Red Hat Display",sans-serif}
+.wch a{margin-left:auto;color:var(--mute);font-size:14px}
+.wcst{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.wcst video,.wcst iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;object-fit:contain}
+.wcmsg{position:absolute;inset:0;word-break:keep-all;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:16px;font-size:15px;line-height:1.5;background:linear-gradient(160deg,#16224f,#0b1433)}
+.wcmsg .btn{width:auto;padding:0 20px}
+.wcmsg .pl{width:64px;height:64px;border-radius:50%;border:0;background:var(--c3);color:#0b1433;font-size:24px;cursor:pointer}
+.wclive{position:absolute;left:10px;top:10px;padding:2px 8px;border-radius:6px;background:var(--hot);color:#fff;font:800 11px "Red Hat Display",sans-serif;letter-spacing:.06em;pointer-events:none}
+.wccams{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.wcc{font:700 14px "Noto Sans KR",sans-serif;min-height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.wcc[aria-pressed=true]{background:var(--ink);color:#0b1433;border-color:var(--ink)}
+.wcc.ext::after{content:"↗";margin-left:4px;opacity:.7}
+.wchint{color:var(--mute);font-size:13px;margin:8px 0 0}
+@media(max-width:480px){.wcgrid{grid-template-columns:1fr 1fr;gap:6px}.wcr{font-size:14px;min-height:44px}.wch h2{font-size:18px}.wcc{font-size:13px;padding:0 13px;min-height:38px}nav:has(button:nth-child(5)) button{font-size:12.5px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -227,6 +250,7 @@ table.grid{min-width:0;width:auto;border-spacing:2px}
 <nav aria-label="보기">
   <button data-v="fc" aria-pressed="true"><span class="tl">일주일 </span>예보·제설</button>
   <button data-v="sl" aria-pressed="false">슬로프<span class="tl"> 운영 현황</span></button>
+  <button data-v="wc" aria-pressed="false">웹캠<span class="tl"> 실시간</span></button>
   <button data-v="jp" aria-pressed="false">일본<span class="tl"> 주요 스키장</span></button>
   
 </nav>
@@ -243,6 +267,11 @@ table.grid{min-width:0;width:auto;border-spacing:2px}
   <div class="fbar sfbar" data-sk="kr"><button class="ch" data-f="all" aria-pressed="true">전체</button><button class="ch" data-f="fav" aria-pressed="false">★ 내 스키장 <span class="favn"></span></button><button class="ch" data-f="s" aria-pressed="false">수도권</button><button class="ch" data-f="g" aria-pressed="false">강원</button><button class="ch" data-f="n" aria-pressed="false">남부</button><span class="fhint">☆을 누르면 내 스키장에 담겨요 (예보 표와 같이 저장돼요)</span></div>
   <div class="cards" id="cards"></div>
   <p class="lead sl-note" id="sl-lead"></p>
+</section>
+<section id="v-wc" hidden>
+  <div class="wcgrid" id="wc-grid"></div>
+  <div id="wc-view"></div>
+  <p class="note">영상은 각 스키장이 공개한 공식 웹캠을 그대로 보여 줘요. 점(●)이 채워진 스키장은 여기서 바로 볼 수 있고, 빈 점은 공식 홈페이지에서 열려요. 스키장 사정으로 영상이 꺼져 있을 수 있어요.</p>
 </section>
 <section id="v-jp" hidden>
   <div class="fbar" data-k="jp"><button class="ch" data-f="all" aria-pressed="true">전체</button><button class="ch" data-f="fav" aria-pressed="false">★ 내 스키장 <span class="favn"></span></button><button class="ch" data-f="h" aria-pressed="false">홋카이도</button><button class="ch" data-f="t" aria-pressed="false">도호쿠</button><button class="ch" data-f="c" aria-pressed="false">니가타·나가노</button><span class="fhint">☆을 누르면 내 스키장에 담겨요 · 스키장 이름이나 칸을 누르면 바로 아래에 자세한 예보가 펼쳐져요</span></div>
@@ -776,8 +805,49 @@ function drawCards(k){
     <p class="k" style="font-size:12px">${esc(s.asof?s.asof+' 기준':'')}${s.src?' · '+esc(s.src.replace(/공식\s*/g,'')):''}</p>
     <div class="row">${L.cam?`<a class="btn cam" href="${esc(L.cam)}" target="_blank" rel="noopener">웹캠 보기${L.hint?`<small class="camhint">${esc(L.hint)}</small>`:''}</a>`:''}${L.map?`<a class="btn map" href="${esc(L.map)}" target="_blank" rel="noopener">슬로프맵${L.mhint?`<small class="camhint">${esc(L.mhint)}</small>`:''}</a>`:''}${L.home?`<a class="btn" href="${esc(L.home)}" target="_blank" rel="noopener">홈페이지</a>`:''}<button class="btn" data-fc="${esc(i)}">예보 보기</button></div></div>`:''}</div>`}).join('');
 }
-const VIEWS=['fc','sl','jp'].concat(document.getElementById('v-bns')?['bns']:[]);
-function view(v){for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.dataset.v===v);for(const x of VIEWS)document.getElementById('v-'+x).hidden=v!==x;for(const k of ['kr','jp'])fitDetail(k);try{localStorage.setItem('skiv',v)}catch(e){}}
+const YP='https://live.yongpyong.co.kr/',WH='https://live.wellihillipark.com/wellihillipark/_definst_/',OK='https://cctv-oak9.ktcdn.co.kr/';
+const WC={
+yongpyong:[['베이스전경 / 레드','h',YP+'cam08/index.m3u8'],['핑크 슬로프','h',YP+'cam10/index.m3u8'],['옐로우 슬로프','h',YP+'cam11/index.m3u8'],['메가그린 슬로프','h',YP+'cam04/index.m3u8'],['발왕산 氣 스카이워크','h',YP+'cam01/index.m3u8'],['발왕산 천년주목숲길','h',YP+'cam02/index.m3u8'],['모나용평 진입로','h',YP+'cam05/index.m3u8']],
+alpensia:[['현장 웹캠','y','mNElgJ0XYTU']],
+welli:[['A2, B1','h',WH+'cam02.stream/playlist.m3u8'],['베이스 광장','h',WH+'cam03.stream/playlist.m3u8'],['B2, D1','h',WH+'cam04.stream/playlist.m3u8'],['정상 광장','h',WH+'cam05.stream/playlist.m3u8'],['D+, S2','h',WH+'cam06.stream/playlist.m3u8']],
+oak:[['스키광장','h',OK+'ch1.stream/playlist.m3u8'],['플라워 정상','h',OK+'ch2.stream/playlist.m3u8'],['I 슬로프 전경','h',OK+'ch5.stream/playlist.m3u8'],['F 슬로프 전경','h',OK+'ch3.stream/playlist.m3u8'],['G 슬로프 전경','h',OK+'ch4.stream/playlist.m3u8']],
+eden:[['LIVE CAM 1','i','https://rtsp.ru/embed/nKGZGiRD/'],['LIVE CAM 2','i','https://rtsp.ru/embed/dh6R7d4k']],
+high1:['제우스2번 슬로프 입구','헤라2번 슬로프 입구','하이원 탑','아테나1번 슬로프','마운틴 허브 베이스','아테나2번 슬로프','마운틴 베이스','아테나2번 슬로프 하단','빅토리아 상단','제우스 2번','밸리 허브 베이스','빅토리아1번 슬로프','제우스3번 슬로프','제우스3번 중단부','아폴로4번 중단부','아폴로 베이스','제우스3번 하단','밸리 베이스'].map((n,i)=>[n,'l','http://www.high1.com/webcam/pop_webcam.do?ch='+(i+1)])
+};
+const wcLive=id=>(WC[id]||[]).some(c=>c[1]!=='l');
+const W={id:null,cam:-1,hls:null,drawn:false};
+try{const s=localStorage.getItem('skiwc');if(RES[s])W.id=s}catch(e){}
+let hlsP=null;
+function loadHls(){return hlsP||(hlsP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='hls.light.min.js?v=1.7.5';s.onload=()=>ok(window.Hls);s.onerror=()=>{hlsP=null;no()};document.head.appendChild(s)}))}
+function wcStop(){if(W.hls){W.hls.destroy();W.hls=null}const st=document.getElementById('wc-st');if(st){const v=st.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}}W.cam=-1}
+function wcMsg(html){const st=document.getElementById('wc-st');if(st)st.innerHTML=`<div class="wcmsg">${html}</div>`}
+function wcFail(){const L=RES[W.id];wcStop();wcMsg(`<p>지금은 영상을 불러오지 못했어요.<br>스키장 사정으로 잠시 꺼져 있을 수 있어요.</p><a class="btn" href="${esc(L[2])}" target="_blank" rel="noopener">공식 웹캠에서 보기 ↗</a>`);wcChips()}
+async function wcPlay(i){const c=(WC[W.id]||[])[i];if(!c||c[1]==='l')return;wcStop();W.cam=i;wcChips();const st=document.getElementById('wc-st');const live='<span class="wclive">LIVE</span>';
+  if(c[1]==='y'){st.innerHTML=`<iframe src="https://www.youtube.com/embed/${esc(c[2])}?autoplay=1&mute=1&playsinline=1&rel=0" title="${esc(c[0])}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;return}
+  if(c[1]==='i'){st.innerHTML=`<iframe src="${esc(c[2])}" title="${esc(c[0])}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;return}
+  st.innerHTML=`<video muted playsinline autoplay controls aria-label="${esc(c[0])} 실시간 웹캠"></video>${live}`;const v=st.querySelector('video');const my=++W.tok;
+  v.addEventListener('error',()=>{if(W.tok===my)wcFail()});
+  if(window.MediaSource||window.ManagedMediaSource){try{const Hls=await loadHls();if(W.tok!==my)return;if(Hls&&Hls.isSupported()){const h=new Hls({lowLatencyMode:false,maxBufferLength:10});W.hls=h;h.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal&&W.tok===my)wcFail()});h.loadSource(c[2]);h.attachMedia(v);return}}catch(e){}}
+  if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=c[2];return}
+  if(W.tok===my)wcFail()}
+W.tok=0;
+function wcChips(){const el=document.getElementById('wc-cams');if(!el)return;el.innerHTML=(WC[W.id]||[]).map((c,i)=>c[1]==='l'?`<a class="wcc ext" href="${esc(c[2])}" target="_blank" rel="noopener">${esc(c[0])}</a>`:`<button class="wcc" data-cam="${i}" aria-pressed="${i===W.cam}">${esc(c[0])}</button>`).join('')}
+function wcDraw(auto){const g=document.getElementById('wc-grid');if(!g)return;const ids=Object.keys(RES);if(!W.id)W.id=[...FAV.kr].find(x=>RES[x]&&wcLive(x))||'yongpyong';
+  g.innerHTML=ids.map(id=>`<button class="wcr" data-wc="${esc(id)}" aria-pressed="${id===W.id}"><i class="${wcLive(id)?'on':''}"></i>${esc(RES[id][0])}</button>`).join('');
+  const L=RES[W.id],r=(R.kr.list||[]).find(x=>x.id===W.id),cams=WC[W.id]||[];
+  const tp=r&&r.now?`<span class="tp">${esc(Math.round(r.now.bt))}°</span>`:'';
+  let msg;if(!cams.length)msg=`<p>${esc(L[0])} 웹캠은 공식 홈페이지에서만 볼 수 있어요.</p><a class="btn" href="${esc(L[2])}" target="_blank" rel="noopener">공식 웹캠 열기 ↗</a>${L[3]?`<p class="wchint">${esc(L[3])}</p>`:''}`;
+  else if(!wcLive(W.id))msg=`<p>아래 카메라 이름을 누르면<br>${esc(L[0])} 공식 웹캠 창이 열려요.</p>`;
+  else msg=`<button class="pl" data-cam="0" aria-label="${esc(cams[0][0])} 웹캠 보기">▶</button><p>${esc(cams[0][0])}</p>`;
+  document.getElementById('wc-view').innerHTML=`<div class="wch"><h2>${esc(L[0])}</h2>${r&&r.area?`<span class="ar">${esc(r.area)}</span>`:''}${tp}<a href="${esc(L[2])}" target="_blank" rel="noopener">공식 페이지</a></div><div class="wcst" id="wc-st"><div class="wcmsg">${msg}</div></div><div class="wccams" id="wc-cams"></div>${L[3]&&wcLive(W.id)?`<p class="wchint">${esc(L[3])}</p>`:''}`;
+  W.cam=-1;wcChips();W.drawn=true;if(auto&&wcLive(W.id))wcPlay(0)}
+function wcOpen(){if(!W.drawn)wcDraw(false)}
+document.getElementById('v-wc').addEventListener('click',e=>{const b=e.target.closest('[data-wc]');if(b){if(b.dataset.wc===W.id&&W.cam>=0)return;wcStop();W.id=b.dataset.wc;try{localStorage.setItem('skiwc',W.id)}catch(e){}wcDraw(true);document.getElementById('wc-view').scrollIntoView({behavior:smooth(),block:'start'});return}
+  const c=e.target.closest('[data-cam]');if(c)wcPlay(+c.dataset.cam)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&W.cam>=0){const i=W.cam;wcStop();wcChips();wcMsg(`<button class="pl" data-cam="${i}" aria-label="다시 보기">▶</button><p>${esc(WC[W.id][i][0])}</p>`)}});
+function wcRef(){if(W.cam<0){W.drawn=false;if(!document.getElementById('v-wc').hidden)wcDraw(false)}}
+const VIEWS=['fc','sl','wc','jp'].concat(document.getElementById('v-bns')?['bns']:[]);
+function view(v){for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.dataset.v===v);for(const x of VIEWS)document.getElementById('v-'+x).hidden=v!==x;if(v==='wc')wcOpen();else if(W.cam>=0){wcStop();W.drawn=false}for(const k of ['kr','jp'])fitDetail(k);try{localStorage.setItem('skiv',v)}catch(e){}}
 const smooth=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
 function pick(k,id,toggle){const S=R[k];S.sel=toggle&&S.sel===id?null:id;if(S.sel&&((S.f==='fav'&&!FAV[k].has(id))||(/^[sgnhtc]$/.test(S.f)&&regionOf(S.list.find(x=>x.id===id)||{})!==S.f)))S.f='all';drawGrid(k);
   const tr=document.getElementById(S.g).querySelector(`tr[data-id="${CSS.escape(id)}"]`);if(tr)tr.scrollIntoView({behavior:smooth(),block:toggle?'nearest':'start'})}
@@ -849,7 +919,7 @@ async function liveRefresh(){
   window.lastLive=Date.now();
   const n=new Date(),p=v=>String(v).padStart(2,'0');
   fc.updated=`${n.getFullYear()}-${p(n.getMonth()+1)}-${p(n.getDate())} ${p(n.getHours())}:${p(n.getMinutes())} (실시간)`;
-  drawLead();for(const k of ['kr','jp'])drawGrid(k);
+  drawLead();for(const k of ['kr','jp'])drawGrid(k);wcRef();
 }
 {
   const L=document.getElementById('lead');
@@ -859,6 +929,7 @@ async function liveRefresh(){
   try{R.jp.sl=JSON.parse(document.getElementById('sl-jp-data').textContent)}catch(e){}
   if(fc)drawLead();
   for(const k of ['kr','jp']){drawGrid(k);drawCards(k)}
+  wcRef();
   if(LIVE&&fc){liveRefresh().catch(()=>{});setInterval(()=>{if(!document.hidden)liveRefresh().catch(()=>{})},15*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-(window.lastLive||0)>15*60*1000)liveRefresh().catch(()=>{})})}
 }
 }
