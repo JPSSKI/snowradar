@@ -812,8 +812,10 @@ alpensia:[['현장 웹캠','y','mNElgJ0XYTU']],
 welli:[['A2, B1','h',WH+'cam02.stream/playlist.m3u8'],['베이스 광장','h',WH+'cam03.stream/playlist.m3u8'],['B2, D1','h',WH+'cam04.stream/playlist.m3u8'],['정상 광장','h',WH+'cam05.stream/playlist.m3u8'],['D+, S2','h',WH+'cam06.stream/playlist.m3u8']],
 oak:[['스키광장','h',OK+'ch1.stream/playlist.m3u8'],['플라워 정상','h',OK+'ch2.stream/playlist.m3u8'],['I 슬로프 전경','h',OK+'ch5.stream/playlist.m3u8'],['F 슬로프 전경','h',OK+'ch3.stream/playlist.m3u8'],['G 슬로프 전경','h',OK+'ch4.stream/playlist.m3u8']],
 eden:[['LIVE CAM 1','i','https://rtsp.ru/embed/nKGZGiRD/'],['LIVE CAM 2','i','https://rtsp.ru/embed/dh6R7d4k']],
+elysian:['챌린지하우스 광장','래빗 슬로프','드래곤 슬로프','디어 슬로프','페가수스 슬로프','알프하우스 광장','스키하우스 광장','눈썰매장'].map(n=>[n,'l','https://www.elysian.co.kr/about-gangchon/ski?backpath=homeg']),
 high1:['제우스2번 슬로프 입구','헤라2번 슬로프 입구','하이원 탑','아테나1번 슬로프','마운틴 허브 베이스','아테나2번 슬로프','마운틴 베이스','아테나2번 슬로프 하단','빅토리아 상단','제우스 2번','밸리 허브 베이스','빅토리아1번 슬로프','제우스3번 슬로프','제우스3번 중단부','아폴로4번 중단부','아폴로 베이스','제우스3번 하단','밸리 베이스'].map((n,i)=>[n,'l','http://www.high1.com/webcam/pop_webcam.do?ch='+(i+1)])
 };
+const WCN={elysian:'열린 화면의 ‘카메라 목록’에서 같은 이름을 고르세요.'};
 const wcLive=id=>(WC[id]||[]).some(c=>c[1]!=='l');
 const W={id:null,cam:-1,hls:null,drawn:false};
 try{const s=localStorage.getItem('skiwc');if(RES[s])W.id=s}catch(e){}
@@ -837,7 +839,7 @@ function wcDraw(auto){const g=document.getElementById('wc-grid');if(!g)return;co
   const L=RES[W.id],r=(R.kr.list||[]).find(x=>x.id===W.id),cams=WC[W.id]||[];
   const tp=r&&r.now?`<span class="tp">${esc(Math.round(r.now.bt))}°</span>`:'';
   let msg;if(!cams.length)msg=`<p>${esc(L[0])} 웹캠은 공식 홈페이지에서만 볼 수 있어요.</p><a class="btn" href="${esc(L[2])}" target="_blank" rel="noopener">공식 웹캠 열기 ↗</a>${L[3]?`<p class="wchint">${esc(L[3])}</p>`:''}`;
-  else if(!wcLive(W.id))msg=`<p>아래 카메라 이름을 누르면<br>${esc(L[0])} 공식 웹캠 창이 열려요.</p>`;
+  else if(!wcLive(W.id))msg=`<p>아래 카메라 이름을 누르면<br>${esc(L[0])} 공식 웹캠 창이 열려요.</p>${WCN[W.id]?`<p class="wchint">${esc(WCN[W.id])}</p>`:''}`;
   else msg=`<button class="pl" data-cam="0" aria-label="${esc(cams[0][0])} 웹캠 보기">▶</button><p>${esc(cams[0][0])}</p>`;
   document.getElementById('wc-view').innerHTML=`<div class="wch"><h2>${esc(L[0])}</h2>${r&&r.area?`<span class="ar">${esc(r.area)}</span>`:''}${tp}<a href="${esc(L[2])}" target="_blank" rel="noopener">공식 페이지</a></div><div class="wcst" id="wc-st"><div class="wcmsg">${msg}</div></div><div class="wccams" id="wc-cams"></div>${L[3]&&wcLive(W.id)?`<p class="wchint">${esc(L[3])}</p>`:''}`;
   W.cam=-1;wcChips();W.drawn=true;if(auto&&wcLive(W.id))wcPlay(0)}
