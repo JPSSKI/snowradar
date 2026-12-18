@@ -818,7 +818,7 @@ eden:[['LIVE CAM 1','i','https://rtsp.ru/embed/nKGZGiRD/'],['LIVE CAM 2','i','ht
 elysian:[['엘리시안 공식 웹캠','f','https://www.elysian.co.kr/about-gangchon/ski?backpath=homeg']],
 high1:['제우스2번 슬로프 입구','헤라2번 슬로프 입구','하이원 탑','아테나1번 슬로프','마운틴 허브 베이스','아테나2번 슬로프','마운틴 베이스','아테나2번 슬로프 하단','빅토리아 상단','제우스 2번','밸리 허브 베이스','빅토리아1번 슬로프','제우스3번 슬로프','제우스3번 중단부','아폴로4번 중단부','아폴로 베이스','제우스3번 하단','밸리 베이스'].map((n,i)=>[n,'l','http://www.high1.com/webcam/pop_webcam.do?ch='+(i+1)])
 };
-const WCN={elysian:'엘리시안 공식 플레이어의 영상 부분만 잘라 보여 줘요. 영상은 15초씩 나오니 끝나면 화면의 ‘영상 보기’를 누르세요. 다른 카메라는 ‘카메라 바꾸기’를 눌러 열리는 목록에서 고르면 돼요.'};
+const WCN={elysian:'엘리시안 공식 플레이어의 영상 부분만 잘라 보여 줘요. 영상은 15초씩 나오니 끝나면 화면의 ‘영상 보기’를 누르세요. 다른 카메라는 영상 아래 ‘카메라 목록’에서 이름을 누르면 바뀌어요.'};
 const wcLive=id=>(WC[id]||[]).some(c=>c[1]!=='l');
 const W={id:null,cam:-1,hls:null,drawn:false};
 try{const s=localStorage.getItem('skiwc');if(RES[s])W.id=s}catch(e){}
@@ -829,7 +829,7 @@ function wcMsg(html){const st=document.getElementById('wc-st');if(st)st.classLis
 function wcFail(){const L=RES[W.id];wcStop();wcMsg(`<p>지금은 영상을 불러오지 못했어요.<br>스키장 사정으로 잠시 꺼져 있을 수 있어요.</p><a class="btn" href="${esc(L[2])}" target="_blank" rel="noopener">공식 웹캠에서 보기 ↗</a>`);wcChips()}
 async function wcPlay(i){const c=(WC[W.id]||[])[i];if(!c||c[1]==='l')return;wcStop();W.cam=i;wcChips();const st=document.getElementById('wc-st');const live='<span class="wclive">LIVE</span>';
   if(c[1]==='y'){st.innerHTML=`<iframe src="https://www.youtube.com/embed/${esc(c[2])}?autoplay=1&mute=1&playsinline=1&rel=0" title="${esc(c[0])}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;return}
-  if(c[1]==='f'){st.classList.add('fr');st.classList.remove('open');wcScale();st.innerHTML=`<iframe class="crop" src="${esc(c[2])}" title="${esc(c[0])}" allow="autoplay; fullscreen" allowfullscreen scrolling="no"></iframe><div class="wccover">불러오는 중…</div>`;const fr=st.querySelector('iframe'),my=++W.tok;fr.addEventListener('load',()=>setTimeout(()=>{const cv=st.querySelector('.wccover');if(cv&&W.tok===my)cv.remove()},2500));return}
+  if(c[1]==='f'){st.classList.add('fr','open');wcScale();st.innerHTML=`<iframe class="crop" src="${esc(c[2])}" title="${esc(c[0])}" allow="autoplay; fullscreen" allowfullscreen scrolling="no"></iframe><div class="wccover">불러오는 중…</div>`;const fr=st.querySelector('iframe'),my=++W.tok;fr.addEventListener('load',()=>setTimeout(()=>{const cv=st.querySelector('.wccover');if(cv&&W.tok===my)cv.remove()},2500));return}
   if(c[1]==='i'){st.innerHTML=`<iframe src="${esc(c[2])}" title="${esc(c[0])}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;return}
   st.innerHTML=`<video muted playsinline autoplay controls aria-label="${esc(c[0])} 실시간 웹캠"></video>${live}`;const v=st.querySelector('video');const my=++W.tok;
   v.addEventListener('error',()=>{if(W.tok===my)wcFail()});
@@ -839,7 +839,7 @@ async function wcPlay(i){const c=(WC[W.id]||[])[i];if(!c||c[1]==='l')return;wcSt
 W.tok=0;
 function wcScale(){const st=document.getElementById('wc-st');if(st)st.style.setProperty('--s',st.clientWidth/358)}
 addEventListener('resize',wcScale);
-function wcChips(){const el=document.getElementById('wc-cams');if(!el)return;const cs=WC[W.id]||[];if(cs[0]&&cs[0][1]==='f'){const op=document.getElementById('wc-st').classList.contains('open');el.innerHTML=W.cam<0?'':`<button class="wcc" data-fx="list" aria-pressed="${op}">${op?'카메라 목록 닫기 ▴':'카메라 바꾸기 ▾'}</button><button class="wcc" data-fx="reload">처음부터 다시</button>`;return}el.innerHTML=(WC[W.id]||[]).map((c,i)=>c[1]==='l'?`<a class="wcc ext" href="${esc(c[2])}" target="_blank" rel="noopener">${esc(c[0])}</a>`:`<button class="wcc" data-cam="${i}" aria-pressed="${i===W.cam}">${esc(c[0])}</button>`).join('')}
+function wcChips(){const el=document.getElementById('wc-cams');if(!el)return;const cs=WC[W.id]||[];if(cs[0]&&cs[0][1]==='f'){const op=document.getElementById('wc-st').classList.contains('open');el.innerHTML=W.cam<0?'':`<button class="wcc" data-fx="reload">처음부터 다시</button>`;return}el.innerHTML=(WC[W.id]||[]).map((c,i)=>c[1]==='l'?`<a class="wcc ext" href="${esc(c[2])}" target="_blank" rel="noopener">${esc(c[0])}</a>`:`<button class="wcc" data-cam="${i}" aria-pressed="${i===W.cam}">${esc(c[0])}</button>`).join('')}
 function wcDraw(auto){const g=document.getElementById('wc-grid');if(!g)return;const ids=Object.keys(RES);if(!W.id)W.id=[...FAV.kr].find(x=>RES[x]&&wcLive(x))||'yongpyong';
   g.innerHTML=ids.map(id=>`<button class="wcr" data-wc="${esc(id)}" aria-pressed="${id===W.id}"><i class="${wcLive(id)?'on':''}"></i>${esc(RES[id][0])}</button>`).join('');
   const L=RES[W.id],r=(R.kr.list||[]).find(x=>x.id===W.id),cams=WC[W.id]||[];
