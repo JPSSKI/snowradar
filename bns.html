@@ -767,26 +767,30 @@ function verdictJp(x){if(x.pr>=2&&x.btmax>2&&x.sn<x.pr*0.5)return['비 주의','
 function drawGrid(k){
   const S=R[k],g=document.getElementById(S.g);
   if(!S.list.length){g.innerHTML='<tbody><tr><td>아직 예보가 없어요.</td></tr></tbody>';return}
-  const days=S.list[0].days.map(x=>x.d);
-  const prevOf=(r,i)=>i>0?r.days[i-1]:r.yday;
+  // 넣어 둔 예보가 하루 지난 경우: 지난 날은 빼고, 바로 전날은 어제 칸으로
+  const V=r=>{const ds=r.days.filter(x=>dOffset(x.d)>=0);return {yd:r.yday||r.days.find(x=>dOffset(x.d)===-1),ds:ds.length?ds:r.days}};
+  const days=V(S.list[0]).ds.map(x=>x.d);
+  const prevOf=(r,i)=>{const v=V(r);return i>0?v.ds[i-1]:v.yd};
+  // 현재 기온은 오늘 받은 값일 때만
+  const nowOk=r=>r.now&&(window.lastLive||String(fc.updated||'').slice(0,10)===(()=>{const n=new Date(),p=v=>String(v).padStart(2,'0');return `${n.getFullYear()}-${p(n.getMonth()+1)}-${p(n.getDate())}`})());
   const cell=(r,x,i,yd)=>{const t=(x.btmin+x.btmax)/2;const q=sqDay(x,yd?null:prevOf(r,i));const wn=x.wc!=null?wName(x.wc,x.btmax):'';
     const amt=isRain(x)?`비 ${x.pr}mm`:x.sn>=0.5?`눈 ${x.sn}cm`:'';
     const lines=[x.rh!=null?`습도 ${x.rh}%`:'',amt,x.wind>=15?'강풍':''].filter(Boolean);
     const today=!yd&&dOffset(x.d)===0;
-    if(today){const n=r.now;const nh=n?parseInt(n.time,10):12;
+    if(today){const n=nowOk(r)?r.now:null;const nh=n?parseInt(n.time,10):12;
       const ic=n&&n.code!=null?icon(wKey(n.code,n.bt,isNight(nh)),wName(n.code,n.bt)):(x.wc!=null?icon(wKey(x.wc,x.btmax,false),wn):'');
       return `<td class="cell td${tdk(t)?' dk':''}" style="background:${tcol(t)}" title="${esc(r.name)} 오늘 ${esc(wn)} · 설질 ${esc(SQ[q][0])}">${n?`<span class="tnow">${ic}<span class="big">${esc(Math.round(n.bt))}°</span></span>`:ic}<span class="mm">${esc(Math.round(x.btmin))}° / ${esc(Math.round(x.btmax))}°</span>${sqTag(q)}${lines.map(s=>`<span class="sn">${esc(s)}</span>`).join('')}</td>`}
     return `<td class="cell${yd?' yd':''}${tdk(t)?' dk':''}" style="background:${tcol(t)}" title="${esc(r.name)} ${esc(rlab(x.d))} ${esc(wn)} · 설질 ${esc(SQ[q][0])}">${x.wc!=null?icon(wKey(x.wc,x.btmax,false),wn):''}<span class="num">${esc(Math.round(x.btmin))}°<small>/${esc(Math.round(x.btmax))}°</small></span>${sqTag(q)}${lines.map(s=>`<span class="sn">${esc(s)}</span>`).join('')}</td>`};
-  const ydCell=r=>r.yday?cell(r,r.yday,-1,true):'<td class="cell yd" style="background:var(--c0,#e5e7eb)">-</td>';
+  const ydCell=r=>{const y=V(r).yd;return y?cell(r,y,-1,true):'<td class="cell yd" style="background:var(--c0,#e5e7eb)">-</td>'};
   const sub=r=>k==='kr'?`서울 ${esc(KM[r.id]??'-')}km`:esc(r.area);
-  const yd0=S.list.find(r=>r.yday);const ydD=yd0?yd0.yday.d:(()=>{const [y,m,d]=days[0].split('-').map(Number);const t=new Date(y,m-1,d-1),p=v=>String(v).padStart(2,'0');return `${t.getFullYear()}-${p(t.getMonth()+1)}-${p(t.getDate())}`})();
-  const nt=(S.list.find(r=>r.now)||{}).now;const hcell=d=>{const w=relWord(d);return w?`<th${w==='오늘'?' class="tdh"':''}>${esc(w)}<small> ${esc(dlab(d))}${w==='오늘'&&nt?` · 현재 ${esc(nt.time)}`:''}</small></th>`:`<th>${esc(dlab(d))}</th>`};
+  const yd0=S.list.map(r=>V(r).yd).find(Boolean);const ydD=yd0?yd0.d:(()=>{const [y,m,d]=days[0].split('-').map(Number);const t=new Date(y,m-1,d-1),p=v=>String(v).padStart(2,'0');return `${t.getFullYear()}-${p(t.getMonth()+1)}-${p(t.getDate())}`})();
+  const nt=(S.list.find(nowOk)||{}).now;const hcell=d=>{const w=relWord(d);return w?`<th${w==='오늘'?' class="tdh"':''}>${esc(w)}<small> ${esc(dlab(d))}${w==='오늘'&&nt?` · 현재 ${esc(nt.time)}`:''}</small></th>`:`<th>${esc(dlab(d))}</th>`};
   const F=FAV[k];let list=S.list;
   if(S.f==='fav')list=list.filter(r=>F.has(r.id));else{if(S.f!=='all')list=list.filter(r=>regionOf(r)===S.f);if(F.size)list=[...list.filter(r=>F.has(r.id)),...list.filter(r=>!F.has(r.id))]}
   const bar=document.querySelector(`.fbar[data-k="${k}"]`);if(bar){bar.querySelector('.favn').textContent=F.size?`(${F.size})`:'';for(const b of bar.querySelectorAll('[data-f]'))b.setAttribute('aria-pressed',b.dataset.f===S.f)}
   const ncol=days.length+2;
   const star=r=>{const on=F.has(r.id);return `<button class="star${on?' on':''}" data-star="${esc(r.id)}" aria-pressed="${on}" aria-label="${esc(r.name)} 내 스키장 ${on?'빼기':'담기'}">${on?'★':'☆'}</button>`};
-  const rows=list.map(r=>`<tr data-id="${esc(r.id)}" class="${r.id===S.sel?'sel':''}"><td class="r"><div class="rn">${star(r)}<div class="rt"><b>${nm2(r)}</b><span>${sub(r)}</span></div></div></td>${ydCell(r)}${r.days.map((x,i)=>cell(r,x,i)).join('')}</tr>${r.id===S.sel?`<tr class="dtr"><td colspan="${ncol}"><div class="detail">${detailHtml(k,r)}</div></td></tr>`:''}`).join('');
+  const rows=list.map(r=>`<tr data-id="${esc(r.id)}" class="${r.id===S.sel?'sel':''}"><td class="r"><div class="rn">${star(r)}<div class="rt"><b>${nm2(r)}</b><span>${sub(r)}</span></div></div></td>${ydCell(r)}${V(r).ds.map((x,i)=>cell(r,x,i)).join('')}</tr>${r.id===S.sel?`<tr class="dtr"><td colspan="${ncol}"><div class="detail">${detailHtml(k,r)}</div></td></tr>`:''}`).join('');
   const empty=S.f==='fav'&&!list.length?`<tr><td colspan="${ncol}"><div class="empty" style="position:sticky;left:0;width:var(--sw,100%)">아직 내 스키장이 없어요.<br>‘전체’에서 스키장 이름 왼쪽의 ☆을 누르면 여기에 모여요.</div></td></tr>`:'';
   g.innerHTML=`<thead><tr><th class="r">스키장</th>${hcell(ydD)}${days.map(hcell).join('')}</tr></thead><tbody>${rows}${empty}</tbody>`;
   fitDetail(k);
