@@ -152,6 +152,11 @@ table.grid{min-width:0;width:auto;border-spacing:2px}
 .nt{display:inline-block;border-radius:4px;padding:0 7px;font-size:12px;font-weight:800;white-space:nowrap}.nt.on{background:#3b4fd8;color:#fff}.nt.off{background:var(--c0);color:var(--mute)}.nt.q{background:transparent;color:var(--mute);box-shadow:inset 0 0 0 1px var(--line)}
 .gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:6px 16px;margin:14px 0 0;padding:0;list-style:none;font-size:13px;color:var(--mute)}.gl li{display:flex;gap:8px;align-items:baseline}.gl .sq{flex:none;min-width:64px;text-align:center}.q-ice{background:#0b1433;color:#7dd3fc;box-shadow:inset 0 0 0 1.5px #7dd3fc}.q-wet{background:#f59e0b;color:#0b1433}.q-slush{background:#e8452c;color:#fff}
 .cell .sn{font-size:11px;font-weight:500;opacity:.9}
+.cell.yd{opacity:.72}.cell.td{min-width:88px;box-shadow:inset 0 0 0 2px #fff;padding:2px 3px}
+.cell{padding-block:2px;line-height:1.15}.cell .wi{width:20px;height:20px}.cell .num{line-height:1.05}.cell .sq{line-height:1.4}
+.cell.td .tnow{display:flex;align-items:center;justify-content:center;gap:2px}.cell.td .tnow .wi{margin:0}.cell.td .big{font:800 24px/1.05 "Red Hat Display",sans-serif}.cell.td .mm{display:block;font-size:11px;font-weight:700;white-space:nowrap}
+.grid th small{display:block;font-weight:400;font-size:11px}.grid th.tdh{color:var(--ink)}
+@media(max-width:600px){.cell.td{min-width:70px;max-width:78px}.cell.td .big{font-size:20px}.cell.td .mm{font-size:10px;white-space:normal;word-break:keep-all}}
 .sqkey{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;color:var(--mute);font-size:12px;margin:2px 0 4px}.legend.lg-b{margin:14px 0 6px}.lead.sl-note{font-size:13px;color:var(--mute);margin:12px 0 0}.lead.jp-note{font-size:13px;color:var(--mute);margin:8px 0 0}
 .hrs-t{margin:4px 0 6px;font-size:17px}.hrs-t small{font-size:12px;color:var(--mute);font-weight:400}
 .hrs{display:flex;gap:4px;overflow-x:auto;padding:3px 3px 6px;margin-bottom:10px}
@@ -271,7 +276,7 @@ table.grid{min-width:0;width:auto;border-spacing:2px}
 <section id="v-fc">
   <div class="fbar" data-k="kr"><button class="ch" data-f="all" aria-pressed="true">전체</button><button class="ch" data-f="fav" aria-pressed="false">★ 내 스키장 <span class="favn"></span></button><button class="ch" data-f="s" aria-pressed="false">수도권</button><button class="ch" data-f="g" aria-pressed="false">강원</button><button class="ch" data-f="n" aria-pressed="false">남부</button><span class="fhint">☆을 누르면 내 스키장에 담겨요 · 스키장 이름이나 칸을 누르면 바로 아래에 자세한 예보가 펼쳐져요</span></div>
   <div class="scroll"><table class="grid" id="grid"><tbody><tr><td>불러오는 중…</td></tr></tbody></table></div>
-  <div class="legend lg-b"><span>칸 색 = 기온</span><span>-15°</span><div class="bar tbar"></div><span>10°+</span><span>· 추울수록 파랑 · 큰 숫자 = 베이스(스키장 입구) 최저/최고</span></div>
+  <div class="legend lg-b"><span>칸 색 = 기온</span><span>-15°</span><div class="bar tbar"></div><span>10°+</span><span>· 추울수록 파랑 · 큰 숫자 = 베이스(스키장 입구) 최저/최고 · 오늘 칸 큰 숫자 = 현재 기온</span></div>
   <div class="sqkey"><span>설질</span><span class="sq q-pow">파우더</span><span class="sq q-new">신설</span><span class="sq q-dry">건설</span><span class="sq q-pack">압설</span><span class="sq q-corn">콘스노우</span><span class="sq q-hard">강설</span><span class="sq q-wet">습설</span><span class="sq q-ice">아이스반</span><span class="sq q-slush">슬러시</span><span>(좋은 순)</span><span>· 제설 ◎종일 ○야간 △조금 ×어려움</span></div>
   <ul class="gl" aria-label="설질 용어"><li><span class="sq q-pow">파우더</span><span>새 눈 5cm 이상 + 영하. 발목까지 빠지는 가루눈</span></li> <li><span class="sq q-new">신설</span><span>새 눈 1~5cm. 정설 위에 얹힌 부드러운 새 눈</span></li> <li><span class="sq q-dry">건설</span><span>영하 3° 아래의 마른 눈. 엣지가 잘 박히고 뽀득뽀득</span></li> <li><span class="sq q-pack">압설</span><span>영하 0~3°의 잘 다져진 정설면. 무난하게 잘 나감</span></li> <li><span class="sq q-corn">콘스노우</span><span>밤에 얼고 낮에 풀린 봄눈. 오후엔 사각사각 부드러움</span></li> <li><span class="sq q-hard">강설</span><span>살짝 녹았다 다시 언 딱딱한 면. 엣지를 세게 써야 함</span></li> <li><span class="sq q-wet">습설</span><span>영상 기온에 물기 먹은 무거운 눈. 스키가 잘 안 나감</span></li> <li><span class="sq q-ice">아이스반</span><span>비나 큰 해동 뒤 꽁꽁 언 면. 미끄러워 초보 주의</span></li> <li><span class="sq q-slush">슬러시</span><span>비가 와서 질척한 눈. 물웅덩이·셔벗 상태</span></li>
   <p class="note">기온은 스키장 좌표의 베이스(입구) 높이 예보예요. 정상은 보통 몇 도 더 낮아요. 설질은 정상·베이스 기온, 새 눈, 비, 전날 기온으로 추정한 값이에요(정설·인공설 상태는 스키장마다 달라요). 제설 가능 시간 = 정상 습구온도가 -2°C 이하인 시간(-5°C 이하면 고품질 눈). 새 눈·적설은 예보 모델의 자연설 값이라 인공설은 포함되지 않아요. 바람 15m/s 이상이면 곤돌라·상단 리프트가 멈출 수 있어요.</p>
@@ -289,7 +294,7 @@ table.grid{min-width:0;width:auto;border-spacing:2px}
 <section id="v-jp" hidden>
   <div class="fbar" data-k="jp"><button class="ch" data-f="all" aria-pressed="true">전체</button><button class="ch" data-f="fav" aria-pressed="false">★ 내 스키장 <span class="favn"></span></button><button class="ch" data-f="h" aria-pressed="false">홋카이도</button><button class="ch" data-f="t" aria-pressed="false">도호쿠</button><button class="ch" data-f="c" aria-pressed="false">니가타·나가노</button><span class="fhint">☆을 누르면 내 스키장에 담겨요 · 스키장 이름이나 칸을 누르면 바로 아래에 자세한 예보가 펼쳐져요</span></div>
   <div class="scroll"><table class="grid" id="grid-jp"><tbody><tr><td>불러오는 중…</td></tr></tbody></table></div>
-  <div class="legend lg-b"><span>칸 색 = 기온</span><span>-15°</span><div class="bar tbar"></div><span>10°+</span><span>· 큰 숫자 = 베이스(스키장 입구) 최저/최고</span></div>
+  <div class="legend lg-b"><span>칸 색 = 기온</span><span>-15°</span><div class="bar tbar"></div><span>10°+</span><span>· 큰 숫자 = 베이스(스키장 입구) 최저/최고 · 오늘 칸 큰 숫자 = 현재 기온</span></div>
   <div class="sqkey"><span>설질</span><span class="sq q-pow">파우더</span><span class="sq q-new">신설</span><span class="sq q-dry">건설</span><span class="sq q-pack">압설</span><span class="sq q-corn">콘스노우</span><span class="sq q-hard">강설</span><span class="sq q-wet">습설</span><span class="sq q-ice">아이스반</span><span class="sq q-slush">슬러시</span><span>(좋은 순)</span></div>
   <p class="lead jp-note">한국 스키어가 많이 찾는 일본 스키장 13곳의 일주일 날씨와 운영 현황이에요. 칸 색은 기온(추울수록 파랑), 아래는 예상 설질과 새 눈이에요.</p>
   <h2 style="margin:28px 0 8px;font-size:24px">운영 현황</h2>
@@ -705,6 +710,10 @@ const MAPS={yongpyong:['https://www.yongpyong.co.kr/kor/skiNboard/slope/slopeMap
 const okUrl=u=>typeof u==='string'&&u.startsWith('https://')?u:'';
 const WD='일월화수목금토';
 const dlab=d=>{const [y,m,dd]=d.split('-').map(Number);const w=new Date(y,m-1,dd).getDay();return `${m}/${dd}(${WD[w]})`};
+// 어제·오늘·내일 표시 (그 뒤는 날짜). 기준 = 이 기기의 오늘 날짜
+const dOffset=d=>{const [y,m,dd]=d.split('-').map(Number);const n=new Date();return Math.round((new Date(y,m-1,dd)-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)};
+const relWord=d=>({'-1':'어제','0':'오늘','1':'내일'})[dOffset(d)]||'';
+const rlab=d=>relWord(d)||dlab(d);
 const sum=(r,k)=>r.days.reduce((a,x)=>a+x[k],0);
 let fc=null;
 const R={kr:{list:[],sl:{},sel:null,f:'all',g:'grid',c:'cards',l:'sl-lead'},jp:{list:[],sl:{},sel:null,f:'all',g:'grid-jp',c:'cards-jp',l:'jp-lead'}};
@@ -749,21 +758,27 @@ function drawGrid(k){
   const S=R[k],g=document.getElementById(S.g);
   if(!S.list.length){g.innerHTML='<tbody><tr><td>아직 예보가 없어요.</td></tr></tbody>';return}
   const days=S.list[0].days.map(x=>x.d);
-  const nt=S.list[0].now?S.list[0].now.time:'';
-  const nowCell=r=>{if(!r.now)return '<td class="now">-</td>';const d=r.days[0];const nh=parseInt(r.now.time,10);const ic=r.now.code!=null?icon(wKey(r.now.code,r.now.bt,isNight(nh)),wName(r.now.code,r.now.bt)):'';return `<td class="now">${ic}<span class="big">${esc(Math.round(r.now.bt))}°</span><span class="mm">최저 ${esc(Math.round(d.btmin))}° · 최고 ${esc(Math.round(d.btmax))}°</span><span class="mm bs">정상 ${esc(Math.round(r.now.t))}°</span></td>`};
-  const sub=r=>k==='kr'?`서울 ${esc(KM[r.id]??'-')}km`:esc(r.area);
-  const cell=(r,x,i)=>{const t=(x.btmin+x.btmax)/2;const q=sqDay(x,r.days[i-1]);const wn=x.wc!=null?wName(x.wc,x.btmax):'';
+  const prevOf=(r,i)=>i>0?r.days[i-1]:r.yday;
+  const cell=(r,x,i,yd)=>{const t=(x.btmin+x.btmax)/2;const q=sqDay(x,yd?null:prevOf(r,i));const wn=x.wc!=null?wName(x.wc,x.btmax):'';
     const amt=isRain(x)?`비 ${x.pr}mm`:x.sn>=0.5?`눈 ${x.sn}cm`:'';
     const lines=[x.rh!=null?`습도 ${x.rh}%`:'',amt,x.wind>=15?'강풍':''].filter(Boolean);
-    return `<td class="cell${tdk(t)?' dk':''}" style="background:${tcol(t)}" title="${esc(r.name)} ${esc(dlab(x.d))} ${esc(wn)} · 설질 ${esc(SQ[q][0])}">${x.wc!=null?icon(wKey(x.wc,x.btmax,false),wn):''}<span class="num">${esc(Math.round(x.btmin))}°<small>/${esc(Math.round(x.btmax))}°</small></span>${sqTag(q)}${lines.map(s=>`<span class="sn">${esc(s)}</span>`).join('')}</td>`};
+    const today=!yd&&dOffset(x.d)===0;
+    if(today){const n=r.now;const nh=n?parseInt(n.time,10):12;
+      const ic=n&&n.code!=null?icon(wKey(n.code,n.bt,isNight(nh)),wName(n.code,n.bt)):(x.wc!=null?icon(wKey(x.wc,x.btmax,false),wn):'');
+      return `<td class="cell td${tdk(t)?' dk':''}" style="background:${tcol(t)}" title="${esc(r.name)} 오늘 ${esc(wn)} · 설질 ${esc(SQ[q][0])}">${n?`<span class="tnow">${ic}<span class="big">${esc(Math.round(n.bt))}°</span></span>`:ic}<span class="mm">${esc(Math.round(x.btmin))}° / ${esc(Math.round(x.btmax))}°</span>${sqTag(q)}${lines.map(s=>`<span class="sn">${esc(s)}</span>`).join('')}</td>`}
+    return `<td class="cell${yd?' yd':''}${tdk(t)?' dk':''}" style="background:${tcol(t)}" title="${esc(r.name)} ${esc(rlab(x.d))} ${esc(wn)} · 설질 ${esc(SQ[q][0])}">${x.wc!=null?icon(wKey(x.wc,x.btmax,false),wn):''}<span class="num">${esc(Math.round(x.btmin))}°<small>/${esc(Math.round(x.btmax))}°</small></span>${sqTag(q)}${lines.map(s=>`<span class="sn">${esc(s)}</span>`).join('')}</td>`};
+  const ydCell=r=>r.yday?cell(r,r.yday,-1,true):'<td class="cell yd" style="background:var(--c0,#e5e7eb)">-</td>';
+  const sub=r=>k==='kr'?`서울 ${esc(KM[r.id]??'-')}km`:esc(r.area);
+  const yd0=S.list.find(r=>r.yday);const ydD=yd0?yd0.yday.d:(()=>{const [y,m,d]=days[0].split('-').map(Number);const t=new Date(y,m-1,d-1),p=v=>String(v).padStart(2,'0');return `${t.getFullYear()}-${p(t.getMonth()+1)}-${p(t.getDate())}`})();
+  const nt=(S.list.find(r=>r.now)||{}).now;const hcell=d=>{const w=relWord(d);return w?`<th${w==='오늘'?' class="tdh"':''}>${esc(w)}<small> ${esc(dlab(d))}${w==='오늘'&&nt?` · 현재 ${esc(nt.time)}`:''}</small></th>`:`<th>${esc(dlab(d))}</th>`};
   const F=FAV[k];let list=S.list;
   if(S.f==='fav')list=list.filter(r=>F.has(r.id));else{if(S.f!=='all')list=list.filter(r=>regionOf(r)===S.f);if(F.size)list=[...list.filter(r=>F.has(r.id)),...list.filter(r=>!F.has(r.id))]}
   const bar=document.querySelector(`.fbar[data-k="${k}"]`);if(bar){bar.querySelector('.favn').textContent=F.size?`(${F.size})`:'';for(const b of bar.querySelectorAll('[data-f]'))b.setAttribute('aria-pressed',b.dataset.f===S.f)}
   const ncol=days.length+2;
   const star=r=>{const on=F.has(r.id);return `<button class="star${on?' on':''}" data-star="${esc(r.id)}" aria-pressed="${on}" aria-label="${esc(r.name)} 내 스키장 ${on?'빼기':'담기'}">${on?'★':'☆'}</button>`};
-  const rows=list.map(r=>`<tr data-id="${esc(r.id)}" class="${r.id===S.sel?'sel':''}"><td class="r"><div class="rn">${star(r)}<div class="rt"><b>${nm2(r)}</b><span>${sub(r)}</span></div></div></td>${nowCell(r)}${r.days.map((x,i)=>cell(r,x,i)).join('')}</tr>${r.id===S.sel?`<tr class="dtr"><td colspan="${ncol}"><div class="detail">${detailHtml(k,r)}</div></td></tr>`:''}`).join('');
+  const rows=list.map(r=>`<tr data-id="${esc(r.id)}" class="${r.id===S.sel?'sel':''}"><td class="r"><div class="rn">${star(r)}<div class="rt"><b>${nm2(r)}</b><span>${sub(r)}</span></div></div></td>${ydCell(r)}${r.days.map((x,i)=>cell(r,x,i)).join('')}</tr>${r.id===S.sel?`<tr class="dtr"><td colspan="${ncol}"><div class="detail">${detailHtml(k,r)}</div></td></tr>`:''}`).join('');
   const empty=S.f==='fav'&&!list.length?`<tr><td colspan="${ncol}"><div class="empty" style="position:sticky;left:0;width:var(--sw,100%)">아직 내 스키장이 없어요.<br>‘전체’에서 스키장 이름 왼쪽의 ☆을 누르면 여기에 모여요.</div></td></tr>`:'';
-  g.innerHTML=`<thead><tr><th class="r">스키장</th><th class="nowh"><span style="white-space:nowrap">현재<span style="font-weight:400;font-size:12px">(${LIVE?'15분':'6시'})</span></span> <span style="white-space:nowrap">${esc(nt)}</span></th>${days.map(d=>`<th>${esc(dlab(d))}</th>`).join('')}</tr></thead><tbody>${rows}${empty}</tbody>`;
+  g.innerHTML=`<thead><tr><th class="r">스키장</th>${hcell(ydD)}${days.map(hcell).join('')}</tr></thead><tbody>${rows}${empty}</tbody>`;
   fitDetail(k);
 }
 // 펼친 상세는 표가 옆으로 길어도 화면 폭에 맞춤
@@ -774,8 +789,8 @@ function slInfo(k,id){const s=(R[k].sl||{})[id];if(!s)return '';const cl=/개장
   const hrs=s.day?`<b>주간</b> ${esc(s.day)}${s.nightHours?` · <b>야간</b> ${esc(s.nightHours)}`:''}`:cl?'-':'홈페이지 확인';
   return `<div class="dsl"><div class="dsl-t"><b>운영 현황</b><span class="st ${stc(s.status)}">${esc(s.status||'확인 전')}</span>${cl?'':nightTag(s)}</div>${slopeBox(s,k)}<p class="dsl-h"><span class="k">운영시간</span> ${hrs}</p>${s.memo?`<p class="dsl-h">${esc(s.memo)}</p>`:''}${s.asof?`<p class="dsl-s">${esc(s.asof)} 기준${s.src?' · '+esc(s.src.replace(/공식\s*/g,'')):''}</p>`:''}</div>`}
 function detailHtml(k,r){
-  const qs=r.days.map((x,i)=>sqDay(x,r.days[i-1]));
-  const best=r.days.filter((x,i)=>k==='kr'?verdict(x)[1]==='g':qs[i]==='pow').map(x=>dlab(x.d));
+  const qs=r.days.map((x,i)=>sqDay(x,i?r.days[i-1]:r.yday));
+  const best=r.days.filter((x,i)=>k==='kr'?verdict(x)[1]==='g':qs[i]==='pow').map(x=>rlab(x.d));
   let hrsHtml='';
   if(r.hrs&&r.hrs.length){const hq=sqHours(r.hrs);const n=new Date(),p=v=>String(v).padStart(2,'0');
     // 지금 = hrs[0](예보 첫날 0시)에서 몇 번째 시간인지. 3시간 전부터 내일 밤(끝)까지 보여 줌
@@ -790,7 +805,7 @@ function detailHtml(k,r){
   const head=k==='kr'?'<th>제설</th><th>제설 가능</th><th>고품질(≤-5°)</th>':'';
   return `<h2>${esc(r.name)}</h2><p class="sub">${esc(r.area)} · 베이스 ${esc(r.base)}m / 정상 ${esc(r.top)}m · ${best.length?(k==='kr'?'제설 좋은 날: ':'파우더 기대: ')+esc(best.join(', ')):(k==='kr'?'이번 주는 제설 좋은 날이 적어요':'이번 주는 큰 눈 소식이 없어요')}</p>${slInfo(k,r.id)}${cam}${hrsHtml}
   <h3 class="hrs-t">일주일 예보</h3>
-  <div class="scroll"><table class="dt"><thead><tr><th>날짜</th><th>날씨</th><th>설질</th>${head}<th>베이스 최저/최고</th><th>정상 최저/최고</th><th>비·눈(베이스)</th><th>새 눈(정상)</th><th>자연 적설</th><th>최대 바람</th></tr></thead><tbody>${r.days.map((x,i)=>{const wn=x.wc!=null?wName(x.wc,x.tmax):'-';return `<tr><td>${esc(dlab(x.d))}</td><td style="text-align:left">${x.wc!=null?icon(wKey(x.wc,x.tmax,false),wn):''}${esc(wn)}</td><td>${sqTag(qs[i])}</td>${k==='kr'?`<td>${SX(x)}</td><td>${esc(x.h2)}시간</td><td>${esc(x.h5)}시간</td>`:''}<td>${esc(x.btmin)}° / ${esc(x.btmax)}°</td><td>${esc(x.tmin)}° / ${esc(x.tmax)}°</td><td>${esc(x.pr)}mm</td><td>${esc(x.sn)}cm</td><td>${esc(x.depth)}cm</td><td>${esc(x.wind)}m/s${x.wind>=15?' <span class="tag w">강풍</span>':''}</td></tr>`}).join('')}</tbody></table></div>`;
+  <div class="scroll"><table class="dt"><thead><tr><th>날짜</th><th>날씨</th><th>설질</th>${head}<th>베이스 최저/최고</th><th>정상 최저/최고</th><th>비·눈(베이스)</th><th>새 눈(정상)</th><th>자연 적설</th><th>최대 바람</th></tr></thead><tbody>${r.days.map((x,i)=>{const wn=x.wc!=null?wName(x.wc,x.tmax):'-';return `<tr><td>${esc(rlab(x.d))}${relWord(x.d)?` <small>${esc(dlab(x.d))}</small>`:''}</td><td style="text-align:left">${x.wc!=null?icon(wKey(x.wc,x.tmax,false),wn):''}${esc(wn)}</td><td>${sqTag(qs[i])}</td>${k==='kr'?`<td>${SX(x)}</td><td>${esc(x.h2)}시간</td><td>${esc(x.h5)}시간</td>`:''}<td>${esc(x.btmin)}° / ${esc(x.btmax)}°</td><td>${esc(x.tmin)}° / ${esc(x.tmax)}°</td><td>${esc(x.pr)}mm</td><td>${esc(x.sn)}cm</td><td>${esc(x.depth)}cm</td><td>${esc(x.wind)}m/s${x.wind>=15?' <span class="tag w">강풍</span>':''}</td></tr>`}).join('')}</tbody></table></div>`;
 }
 function drawLead(){
   const L=document.getElementById('lead');const kr=R.kr.list;
@@ -971,11 +986,11 @@ async function liveRefresh(){
   if(!all.length)return;
   const lat=[],lon=[],el=[];
   for(const r of all){const p=PT[r.id];lat.push(p[0],p[0]);lon.push(p[1],p[1]);el.push(r.top,r.base)}
-  const u=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&elevation=${el}&hourly=temperature_2m,wet_bulb_temperature_2m,snowfall,precipitation,snow_depth,wind_speed_10m,weather_code,relative_humidity_2m&daily=weather_code&current=temperature_2m,wind_speed_10m,weather_code,relative_humidity_2m&timezone=Asia%2FSeoul&forecast_days=7&wind_speed_unit=ms`;
+  const u=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&elevation=${el}&hourly=temperature_2m,wet_bulb_temperature_2m,snowfall,precipitation,snow_depth,wind_speed_10m,weather_code,relative_humidity_2m&daily=weather_code&current=temperature_2m,wind_speed_10m,weather_code,relative_humidity_2m&timezone=Asia%2FSeoul&past_days=1&forecast_days=7&wind_speed_unit=ms`;
   const res=await fetch(u);if(!res.ok)return;
   const arr=await res.json();if(!Array.isArray(arr)||arr.length!==all.length*2)return;
-  all.forEach((r,i)=>{const top=arr[2*i],base=arr[2*i+1];r.days=digest(top,base);r.now={time:top.current.time.slice(11,16),t:r1(top.current.temperature_2m),bt:r1(base.current.temperature_2m),wind:r1(top.current.wind_speed_10m),code:top.current.weather_code,rh:base.current.relative_humidity_2m};
-    const h=top.hourly,b=base.hourly;r.hrs=[];for(let i=0;i<48&&i<h.time.length;i++)r.hrs.push([r1(h.temperature_2m[i]),r1(b.temperature_2m[i]),h.weather_code[i],r1(h.snowfall[i]||0),r1(b.precipitation[i]||0),r1(h.wind_speed_10m[i]||0),b.relative_humidity_2m?b.relative_humidity_2m[i]:null])});
+  all.forEach((r,i)=>{const top=arr[2*i],base=arr[2*i+1];const dd=digest(top,base);r.yday=dd[0];r.days=dd.slice(1);r.now={time:top.current.time.slice(11,16),t:r1(top.current.temperature_2m),bt:r1(base.current.temperature_2m),wind:r1(top.current.wind_speed_10m),code:top.current.weather_code,rh:base.current.relative_humidity_2m};
+    const h=top.hourly,b=base.hourly;r.hrs=[];for(let i=24;i<72&&i<h.time.length;i++)r.hrs.push([r1(h.temperature_2m[i]),r1(b.temperature_2m[i]),h.weather_code[i],r1(h.snowfall[i]||0),r1(b.precipitation[i]||0),r1(h.wind_speed_10m[i]||0),b.relative_humidity_2m?b.relative_humidity_2m[i]:null])});
   window.lastLive=Date.now();
   const n=new Date(),p=v=>String(v).padStart(2,'0');
   fc.updated=`${n.getFullYear()}-${p(n.getMonth()+1)}-${p(n.getDate())} ${p(n.getHours())}:${p(n.getMinutes())} (실시간)`;
