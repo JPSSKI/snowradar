@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git fetch -q origin main)",
+      "Bash(git fetch origin main)",
+      "Bash(git merge-base --is-ancestor origin/main HEAD)",
+      "Bash(git push origin HEAD:main)"
+    ]
+  }
+}
