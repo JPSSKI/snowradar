@@ -149,6 +149,7 @@ table.grid{min-width:0;width:auto;border-spacing:2px}
 .sq{display:inline-block;border-radius:4px;padding:0 6px;font-size:12px;font-weight:800;line-height:1.55;white-space:nowrap;margin:1px 0 0}
 .q-pow{background:#fff;color:#1d4ed8;box-shadow:inset 0 0 0 1.5px #1d4ed8}.q-new{background:#dbeafe;color:#1e3a8a}.q-dry{background:#15803d;color:#fff}.q-pack{background:#0f766e;color:#fff}.q-corn{background:#fde68a;color:#0b1433}.q-hard{background:#0b1433;color:#bfe3ff}
 .sc{display:grid;gap:3px;background:var(--bg);border-radius:8px;padding:8px 10px;margin:2px 0}.sch{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.sco{font-size:12px;color:var(--mute)}.scn{font:800 30px/1 "Red Hat Display","Noto Sans KR",sans-serif;color:var(--c3)}.scn.zero{color:var(--mute)}.scn small{font-size:15px;color:var(--ink);font-weight:700}.scb{height:6px;border-radius:3px;background:var(--c0);overflow:hidden}.scb i{display:block;height:100%;background:var(--c3)}.scl{font-size:12px;color:var(--mute)}
+.pl{display:grid;gap:4px;margin:2px 0}.pl div{font-size:14px;line-height:1.45;word-break:keep-all}.pl b{display:inline-block;border-radius:4px;padding:0 7px;margin-right:6px;font-size:12px;font-weight:800;background:var(--c0);color:var(--ink)}.slp{display:block;margin-top:2px;white-space:normal;word-break:keep-all}
 .nt{display:inline-block;border-radius:4px;padding:0 7px;font-size:12px;font-weight:800;white-space:nowrap}.nt.on{background:#3b4fd8;color:#fff}.nt.off{background:var(--c0);color:var(--mute)}.nt.q{background:transparent;color:var(--mute);box-shadow:inset 0 0 0 1px var(--line)}
 .gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:6px 16px;margin:14px 0 0;padding:0;list-style:none;font-size:13px;color:var(--mute)}.gl li{display:flex;gap:8px;align-items:baseline}.gl .sq{flex:none;min-width:64px;text-align:center}.q-ice{background:#0b1433;color:#7dd3fc;box-shadow:inset 0 0 0 1.5px #7dd3fc}.q-wet{background:#f59e0b;color:#0b1433}.q-slush{background:#e8452c;color:#fff}
 .cell .sn{font-size:11px;font-weight:500;opacity:.9}
@@ -330,14 +331,20 @@ table.grid{min-width:0;width:auto;border-spacing:2px}
         "slopes": "옐로우·핑크·레드파라다이스·뉴레드·레드 (야간 5면 모두, 발왕산 케이블카 주간 운행)",
         "night": "",
         "opened": "11/22 개장",
-        "memo": "레드파라다이스 추가 오픈",
+        "memo": "야간 2/28까지 매일 운영 · 12/31 카운트다운 행사(23:00~)",
         "asof": "2026-12-22",
-        "src": "공식 홈페이지 슬로프 현황"
+        "src": "공식 홈페이지 슬로프 현황",
+        "plan": [
+            {
+                "d": "2026-12-23",
+                "t": "12/23(수) 08:30 메가그린"
+            }
+        ]
     },
     "phoenix": {
         "status": "운영 중",
         "open": 4,
-        "total": 18,
+        "total": 17,
         "nightOpen": 3,
         "slopes": "스패로우·도도(강습전용)·호크·챔피온 (야간: 스패로우·호크·챔피온, 챔피온은 15:50·21:50까지)",
         "night": "",
@@ -346,7 +353,10 @@ table.grid{min-width:0;width:auto;border-spacing:2px}
         "asof": "2026-12-21",
         "src": "공식 홈페이지 슬로프 오픈 현황",
         "day": "09:00~16:00",
-        "nightHours": "18:00~22:00"
+        "nightHours": "18:00~22:00",
+        "late": {
+            "t": "12/25부터 금·토 ~23:40 예정 (공식 확인 필요)"
+        }
     },
     "alpensia": {
         "status": "운영 중",
@@ -354,8 +364,8 @@ table.grid{min-width:0;width:auto;border-spacing:2px}
         "slopes": "알파",
         "night": "",
         "opened": "11/28 개장",
-        "memo": "알파 주·야간 운영 · 눈썰매장 주간 운영",
-        "asof": "2026-12-20",
+        "memo": "알파-브라보 브릿지 12/21 오픈 · 야간 2/13까지 매일 운영 · 눈썰매장 주간 운영",
+        "asof": "2026-12-22",
         "src": "공식 홈페이지 슬로프 운영현황",
         "open": 1,
         "nightOpen": 1,
@@ -373,10 +383,32 @@ table.grid{min-width:0;width:auto;border-spacing:2px}
         "slopes": "제우스Ⅲ-1·아폴로Ⅵ·아테나Ⅱ·아테나Ⅲ (아폴로Ⅵ는 주간만)",
         "night": "",
         "opened": "11/24 개장",
-        "memo": "12/25(금) 제우스Ⅲ 오픈 예정 · 12월 5주차 아폴로Ⅰ·제우스Ⅱ 예정 · 스노우월드 12/24 부분, 12/31 전체 오픈 예정",
+        "memo": "",
         "asof": "2026-12-22",
         "src": "공식 홈페이지 슬로프 오픈현황",
-        "nightHours": "18:00~22:00"
+        "nightHours": "18:00~22:00",
+        "plan": [
+            {
+                "d": "2026-12-24",
+                "t": "12/24(목) 스노우월드 일부"
+            },
+            {
+                "d": "2026-12-25",
+                "t": "12/25(금) 제우스Ⅲ"
+            },
+            {
+                "d": "2026-12-31",
+                "t": "12월 5주차 아폴로Ⅰ·제우스Ⅱ"
+            },
+            {
+                "d": "2026-12-31",
+                "t": "12/31(목) 스노우월드 전체"
+            },
+            {
+                "d": "2027-01-09",
+                "t": "1월 1주차 빅토리아Ⅱ·제우스Ⅰ·헤라Ⅰ"
+            }
+        ]
     },
     "o2": {
         "status": "운영 중",
@@ -384,8 +416,8 @@ table.grid{min-width:0;width:auto;border-spacing:2px}
         "slopes": "드림1·글로리2 (주간)",
         "night": "",
         "opened": "11/26 개장",
-        "memo": "눈썰매장 주간 운영 · 오늘 야간 슬로프 없음",
-        "asof": "2026-12-21",
+        "memo": "야간 금·토·공휴일 전날 18:00~21:30 (다음 12/24 목) · 글로리2 일부 구간 12/25까지 훈련 사용 · 눈썰매장 주간 운영",
+        "asof": "2026-12-22",
         "src": "공식 홈페이지",
         "open": 2,
         "day": "09:00~16:30",
@@ -398,11 +430,11 @@ table.grid{min-width:0;width:auto;border-spacing:2px}
         "open": 3,
         "total": 18,
         "nightOpen": 3,
-        "slopes": "B2(브라보 리프트)·D1·D+(델타 리프트, D+는 13시부터) (야간: B2·D1·D+)",
+        "slopes": "B2·D1·D+ (D+는 13:30부터) (야간: B2·D1·D+)",
         "night": "",
         "opened": "12/4 개장",
-        "memo": "D+ 추가 오픈 · B2 모글 구간 운영",
-        "asof": "2026-12-21",
+        "memo": "B2 모글 구간 운영 · 심야 날짜는 확인 필요",
+        "asof": "2026-12-22",
         "src": "공식 홈페이지 오픈슬로프",
         "day": "09:00~16:30",
         "nightHours": "18:30~22:00",
@@ -415,9 +447,9 @@ table.grid{min-width:0;width:auto;border-spacing:2px}
         "total": 6,
         "slopes": "-",
         "night": "-",
-        "opened": "12/11 개장 예정이었음",
-        "memo": "오늘 아침 공식 현황 전 슬로프 CLOSE · 야간 연장 12/25~2/6 금·토",
-        "asof": "2026-12-20",
+        "opened": "개장일 미정",
+        "memo": "12/11 개장 예정이 지났고 새 날짜 공지 없음",
+        "asof": "2026-12-22",
         "src": "공식 홈페이지 실시간 현황"
     },
     "vivaldi": {
@@ -429,26 +461,46 @@ table.grid{min-width:0;width:auto;border-spacing:2px}
         "nightLabel": "야간 19:00~23:00",
         "nightCls": "on",
         "opened": "11/27 개장",
-        "memo": "12/22 블루스·테크노 추가 오픈(요금 정상가) · 12/24(목) 재즈 오픈 예정 · 12/23부터 심야(~03:00) 운영(12/28 제외) · 스노위랜드 12/22 오픈",
+        "memo": "스노위랜드 12/22 오픈 · 요금 정상가",
         "asof": "2026-12-22",
         "src": "공식 홈페이지 운영 안내",
         "day": "09:00~17:30",
-        "nightHours": "19:00~23:00"
+        "nightHours": "19:00~23:00",
+        "plan": [
+            {
+                "d": "2026-12-24",
+                "t": "12/24(목) 재즈"
+            }
+        ],
+        "late": {
+            "t": "12/23~27, 12/29~1/1 23:00~03:00 (12/28 월 없음)",
+            "to": "2027-01-01"
+        }
     },
     "elysian": {
         "status": "일부 운영",
         "open": 2,
         "total": 8,
-        "slopes": "팬더·래빗 (주간 09:00~17:00)",
-        "night": "심야 ~03:00 별도",
+        "slopes": "팬더·래빗",
+        "night": "",
         "opened": "11/28 개장",
-        "memo": "팬더 추가 오픈 · 드래곤 슬로프 오픈 전까지 리프트·렌탈 50% 할인",
-        "asof": "2026-12-21",
+        "memo": "드래곤 슬로프 오픈 전까지 리프트·렌탈 50% 할인",
+        "asof": "2026-12-22",
         "src": "공식 홈페이지 슬로프 오픈 현황",
         "day": "09:00~17:00",
-        "nightHours": "18:30~22:00",
+        "nightHours": "18:30~23:00",
         "nightLabel": "오늘 야간 슬로프 없음",
-        "nightCls": "off"
+        "nightCls": "off",
+        "plan": [
+            {
+                "d": "2026-12-24",
+                "t": "12/24(목) 드래곤·야간 시작"
+            }
+        ],
+        "late": {
+            "t": "12/24~26 ~24:00 (이후 일정은 공식 표에 아직 없음)",
+            "to": "2026-12-26"
+        }
     },
     "konjiam": {
         "status": "개장 전",
@@ -456,9 +508,9 @@ table.grid{min-width:0;width:auto;border-spacing:2px}
         "total": 9,
         "slopes": "-",
         "night": "-",
-        "opened": "12월 중 예정",
-        "memo": "공식 현황 전 슬로프 Close",
-        "asof": "2026-12-20",
+        "opened": "개장일 미정",
+        "memo": "따뜻한 날씨로 개장 지연 · 날짜는 추후 공지(12/9 공식 공지)",
+        "asof": "2026-12-22",
         "src": "공식 홈페이지 슬로프 현황"
     },
     "jisan": {
@@ -467,21 +519,40 @@ table.grid{min-width:0;width:auto;border-spacing:2px}
         "total": 7,
         "slopes": "-",
         "night": "-",
-        "opened": "미정",
-        "memo": "공식 홈페이지에 이번 시즌 오픈 현황 아직 없음",
-        "asof": "2026-12-20",
-        "src": "공식 홈페이지 슬로프 오픈 현황"
+        "opened": "12/24(목) 개장 예정",
+        "memo": "개장일 09:00~23:00 · 리프트·렌탈 50% 할인",
+        "asof": "2026-12-22",
+        "src": "공식 홈페이지 공지(12/21)",
+        "plan": [
+            {
+                "d": "2026-12-24",
+                "t": "12/24(목) 09:00 1번·2번·뉴오렌지 (뉴오렌지는 날씨에 따라 변경)"
+            }
+        ]
     },
     "muju": {
-        "status": "임시 휴장",
-        "open": 0,
-        "total": 34,
-        "slopes": "-",
-        "night": "-",
+        "status": "일부 운영",
+        "open": 1,
+        "total": 25,
+        "slopes": "스피츠하단 (야간: 스피츠하단·커넥션)",
+        "night": "",
         "opened": "11/27 개장",
-        "memo": "12/6부터 이상고온으로 임시 휴장 — 재개장일 확인 필요",
-        "asof": "2026-12-08",
-        "src": "언론 보도"
+        "memo": "12/22(화) 12시 재개장",
+        "asof": "2026-12-22",
+        "src": "공식 홈페이지 공지·오픈 슬로프 현황",
+        "nightOpen": 2,
+        "day": "09:00~16:00",
+        "nightHours": "18:00~22:00",
+        "plan": [
+            {
+                "d": "2026-12-23",
+                "t": "12/23(수) 커넥션 주간"
+            }
+        ],
+        "late": {
+            "t": "12/24~26, 12/31 22:00~24:00",
+            "to": "2026-12-31"
+        }
     },
     "eden": {
         "status": "개장 전",
@@ -489,10 +560,10 @@ table.grid{min-width:0;width:auto;border-spacing:2px}
         "total": 6,
         "slopes": "-",
         "night": "-",
-        "opened": "12월 중순 예정 (미확정)",
-        "memo": "",
-        "asof": "2026-12-06",
-        "src": "언론 보도"
+        "opened": "개장일 미정",
+        "memo": "개장 소식 없음 · 공식 확인 필요",
+        "asof": "2026-12-22",
+        "src": "검색 확인"
     }
 }</script>
 <script type="application/json" id="sl-jp-data">{
@@ -501,8 +572,8 @@ table.grid{min-width:0;width:auto;border-spacing:2px}
         "total": 22,
         "slopes": "리프트 9/27 (4구역 합계) · 패밀리·센노·알파인·고원·보죠·제2의벽·국체 등",
         "night": "",
-        "opened": "",
-        "memo": "정상 190cm · 베이스 65cm · 24시간 신설 20cm, 강풍 예보",
+        "opened": "11/28 개장",
+        "memo": "",
         "asof": "2026-12-20",
         "src": "홈페이지 코스 현황",
         "home": "https://www.grand-hirafu.jp/",
@@ -526,8 +597,8 @@ table.grid{min-width:0;width:auto;border-spacing:2px}
         "home": "https://rusutsu.com/",
         "cam": "https://rusutsu.com/live-mountain-cams/",
         "day": "08:50~16:30",
-        "nightLabel": "오늘 야간 없음",
-        "nightCls": "off",
+        "nightLabel": "야간 확인 필요",
+        "nightCls": "q",
         "course": "https://rusutsu.com/lift-and-trail-status/"
     },
     "kiroro": {
@@ -554,7 +625,7 @@ table.grid{min-width:0;width:auto;border-spacing:2px}
         "total": 7,
         "slopes": "리프트 4/5 (우디 페어 운휴)",
         "night": "",
-        "opened": "11/20 개장",
+        "opened": "11/22 개장",
         "memo": "",
         "asof": "2026-12-19",
         "src": "홈페이지 코스 현황",
@@ -585,18 +656,18 @@ table.grid{min-width:0;width:auto;border-spacing:2px}
     },
     "furano": {
         "status": "일부 운영",
-        "open": 5,
+        "open": 7,
         "total": 28,
-        "slopes": "리프트 4/11 · 파크 0/1",
+        "slopes": "리프트 5/11 · 파크 0/1",
         "night": "프린스 로맨스 리프트",
         "opened": "11/28 개장",
-        "memo": "정상 적설 90cm · 압설",
-        "asof": "2026-12-15",
+        "memo": "",
+        "asof": "2026-12-21",
         "src": "홈페이지 코스 현황",
         "home": "https://www.princehotels.co.jp/ski/furano/",
         "cam": "https://www.princehotels.co.jp/ski/furano/livecamera/",
         "day": "08:30~15:10",
-        "nightHours": "~19:30",
+        "nightHours": "평일 ~18:00, 주말·연말연시 ~19:30 (계획)",
         "nightLabel": "야간 운영",
         "nightCls": "on",
         "course": "https://www.princehotels.co.jp/ski/furano/winter/coursemap/"
@@ -620,28 +691,28 @@ table.grid{min-width:0;width:auto;border-spacing:2px}
     "appi": {
         "status": "일부 운영",
         "total": 21,
-        "slopes": "시라카바 겔렌데(약 1,000m)만 · 센트럴 쿼드 리프트 1기 운행",
+        "slopes": "시라카바 겔렌데만 · 센트럴 쿼드·제2리프트 운행 (곤돌라는 관광용)",
         "night": "",
         "opened": "12/12 개장",
-        "memo": "",
-        "asof": "2026-12-15",
+        "memo": "야간은 토·일·공휴일, 12/24~30 계획",
+        "asof": "2026-12-21",
         "src": "홈페이지 코스 현황",
         "home": "https://www.appi.co.jp/",
         "cam": "https://www.appi.co.jp/live_camera/",
         "open": 1,
         "day": "08:30~16:00",
-        "nightLabel": "야간 없음",
+        "nightLabel": "오늘 야간 없음",
         "nightCls": "off",
         "course": "https://www.appi.co.jp/snow-mountain-resort/info/"
     },
     "zao": {
-        "status": "개장 전",
+        "status": "확인 필요",
         "open": 0,
         "total": 24,
         "slopes": "로프웨이 3기만 관광 운행 · 전 코스 활주 불가 (12/11 공지)",
         "night": "-",
         "opened": "",
-        "memo": "개장일 공식 발표 전",
+        "memo": "12/20 공식 안내는 전 코스 닫힘, 자동 수집은 1코스 표시로 서로 달라요. 홈페이지를 확인하세요",
         "asof": "2026-12-15",
         "src": "홈페이지 코스 현황",
         "home": "https://zaomountainresort.com/ski/",
@@ -654,9 +725,9 @@ table.grid{min-width:0;width:auto;border-spacing:2px}
         "total": 16,
         "slopes": "관광 영업만 (곤돌라 등 2기 운행) · 활주 불가",
         "night": "-",
-        "opened": "12/19(토) 개장 예정",
-        "memo": "남쪽 에어리어는 이번 시즌 휴업",
-        "asof": "2026-12-15",
+        "opened": "개장 연기 · 날짜 미정",
+        "memo": "눈 부족으로 12/19 개장 연기 · 남쪽 에어리어는 이번 시즌 휴업",
+        "asof": "2026-12-21",
         "src": "홈페이지 코스 현황",
         "home": "https://gala.co.jp/winter/",
         "cam": "https://gala.co.jp/livecam/",
@@ -667,24 +738,24 @@ table.grid{min-width:0;width:auto;border-spacing:2px}
         "open": 0,
         "total": 24,
         "slopes": "리프트 0/12",
-        "night": "12/18부터 예정",
-        "opened": "12/18(금) 개장 예정 · 야간도 12/18부터 예정",
-        "memo": "",
-        "asof": "2026-12-15",
+        "night": "-",
+        "opened": "개장 연기 · 날짜 미정",
+        "memo": "눈 부족으로 12/18 개장 연기 · 곤돌라 관광만 운영",
+        "asof": "2026-12-21",
         "src": "홈페이지 코스 현황",
         "home": "https://www.princehotels.co.jp/ski/naeba/",
         "cam": "https://www.princehotels.co.jp/ski/naeba/livecamera/",
         "course": "https://www.princehotels.co.jp/ski/naeba/winter/coursemap/"
     },
     "nozawa": {
-        "status": "개장 전",
+        "status": "임시 휴장",
         "open": 0,
         "total": 43,
         "slopes": "관광용 나가사카 곤돌라만 운행 (09:00~15:30)",
         "night": "-",
-        "opened": "",
-        "memo": "눈 부족으로 개장 연기 · 12/22 저녁 다시 안내 예정",
-        "asof": "2026-12-20",
+        "opened": "12/2 개장",
+        "memo": "눈 부족으로 12/6부터 스키 영업 중단 · 재개일 미확인",
+        "asof": "2026-12-21",
         "src": "홈페이지 코스 현황",
         "home": "https://nozawaski.com/",
         "cam": "https://nozawaski.com/winter/course/livecam_map/",
@@ -692,13 +763,13 @@ table.grid{min-width:0;width:auto;border-spacing:2px}
     },
     "hakuba": {
         "status": "일부 운영",
-        "open": 2,
-        "total": 33,
-        "slopes": "구로비시·우사기다이라 일부 규제 운영 (△) · 아담 곤돌라 08:00~, 리프트 4기 운행",
+        "open": 3,
+        "total": 35,
+        "slopes": "구로비시·우사기다이라 일부만 운영",
         "night": "-",
         "opened": "11/22 개장",
-        "memo": "눈 부족, 나머지 31코스 닫힘",
-        "asof": "2026-12-20",
+        "memo": "12/6~18 중단 후 12/19 재개 · 12/22부터 운영 내용이 바뀔 수 있음",
+        "asof": "2026-12-21",
         "src": "홈페이지 코스·리프트 현황",
         "home": "https://www.happo-one.jp/",
         "cam": "https://www.happo-one.jp/gelande/livecamera",
@@ -803,7 +874,7 @@ addEventListener('resize',()=>{for(const k of ['kr','jp'])fitDetail(k)});
 // 상세 안 운영 현황(국내·일본 모두, 2026-12-20): 상태·야간·오픈 코스 수·운영시간
 function slInfo(k,id){const s=(R[k].sl||{})[id];if(!s)return '';const cl=/개장 전|휴장/.test(s.status||'');
   const hrs=s.day?`<b>주간</b> ${esc(s.day)}${s.nightHours?` · <b>야간</b> ${esc(s.nightHours)}`:''}`:cl?'-':'홈페이지 확인';
-  return `<div class="dsl"><div class="dsl-t"><b>운영 현황</b><span class="st ${stc(s.status)}">${esc(s.status||'확인 전')}</span>${cl?'':nightTag(s)}</div>${slopeBox(s,k)}<p class="dsl-h"><span class="k">운영시간</span> ${hrs}</p>${s.memo?`<p class="dsl-h">${esc(s.memo)}</p>`:''}${s.asof?`<p class="dsl-s">${esc(s.asof)} 기준${s.src?' · '+esc(s.src.replace(/공식\s*/g,'')):''}</p>`:''}</div>`}
+  return `<div class="dsl"><div class="dsl-t"><b>운영 현황</b><span class="st ${stc(s.status)}">${esc(s.status||'확인 전')}</span>${cl?'':nightTag(s)}</div>${slopeBox(s,k)}${planBox(s)}<p class="dsl-h"><span class="k">운영시간</span> ${hrs}</p>${s.memo?`<p class="dsl-h">${esc(s.memo)}</p>`:''}${s.asof?`<p class="dsl-s">${esc(s.asof)} 기준${s.src?' · '+esc(s.src.replace(/공식\s*/g,'')):''}</p>`:''}</div>`}
 function detailHtml(k,r){
   const qs=r.days.map((x,i)=>sqDay(x,i?r.days[i-1]:r.yday));
   const best=r.days.filter((x,i)=>k==='kr'?verdict(x)[1]==='g':qs[i]==='pow').map(x=>rlab(x.d));
@@ -838,6 +909,12 @@ function slopeBox(s,k){const u=k==='kr'?'면':'코스';const lab=k==='kr'?'오�
   const pct=tot&&open!=null?Math.min(100,Math.round(open/tot*100)):0;const det=s.slopes&&s.slopes!=='-'?s.slopes:'';
   const opd=s.opened&&s.opened!=='-'?(/개장/.test(s.opened)?s.opened:'개장 '+s.opened):'';
   return `<div class="sc"><span class="sch"><span class="k">${lab}</span>${opd?`<small class="sco">${esc(opd)}</small>`:''}</span><b class="scn${open===0?' zero':''}">${open!=null?esc(open):'-'}<small> / 총 ${tot!=null?esc(tot):'-'}${u}</small></b><span class="scb"><i style="width:${pct}%"></i></span>${open==null?`<span class="scl">오픈 수 확인 중${det?' · '+esc(det):''}</span>`:det?`<span class="scl">${esc(det)}</span>`:''}</div>`}
+// 오픈 예정·심야(2026-12-22): plan=[{d:날짜,t:내용}]은 그 날짜가 지나면 저절로 사라지고, late={t:내용,to:마지막 날짜}도 같다
+const kstDay=()=>new Date(Date.now()+9*36e5).toISOString().slice(0,10);
+const plans=s=>(s.plan||[]).filter(p=>!p.d||p.d>=kstDay());
+const lateOn=s=>s.late&&(!s.late.to||s.late.to>=kstDay())?s.late.t:'';
+function planBox(s){const p=plans(s),l=lateOn(s);return p.length||l?`<div class="pl">${p.length?`<div><b>오픈 예정</b>${p.map(x=>esc(x.t)).join(' · ')}</div>`:''}${l?`<div><b>심야</b>${esc(l)}</div>`:''}</div>`:''}
+function planRow(s){const p=plans(s)[0],l=lateOn(s);return p||l?`<span class="slp">${p?`<b>예정</b> ${esc(p.t)}`:''}${p&&l?' · ':''}${l?`<b>심야</b> ${esc(l)}`:''}</span>`:''}
 function nightTag(s){const n=s.night||'';if(/개장 전|휴장/.test(s.status||''))return '<span class="nt off">-</span>';if(s.nightLabel)return `<span class="nt ${s.nightCls==='on'?'on':s.nightCls==='off'?'off':'q'}">${esc(s.nightLabel)}</span>`;if(Number.isFinite(s.nightOpen))return s.nightOpen>0?`<span class="nt on">야간 운영 ${esc(s.nightOpen)}${'면'}</span>`:'<span class="nt off">야간 없음</span>';
   if(!n||n==='-')return '<span class="nt off">야간 없음</span>';if(/확인/.test(n))return '<span class="nt q">확인 필요</span>';return '<span class="nt on">야간 운영</span>'}
 function drawCards(k){
@@ -852,8 +929,8 @@ function drawCards(k){
     const tag=k==='kr'?`서울 약 ${esc(KM[i])}km`:esc(r?r.area:'');
     const on=F.has(i);
     const op=S.ssel===i;const cl=/개장 전|휴장/.test(s.status||'');const o=Number.isFinite(s.open)?s.open:cl?0:null,t=Number.isFinite(s.total)?s.total:null,pc=t&&o!=null?Math.min(100,Math.round(o/t*100)):0;
-    return `<div class="sli${op?' open':''}"><div class="slrow" data-row="${esc(i)}" role="button" tabindex="0" aria-expanded="${op}"><button class="star${on?' on':''}" data-star="${esc(i)}" aria-pressed="${on}" aria-label="${esc(L.name||i)} 내 스키장 ${on?'빼기':'담기'}">${on?'★':'☆'}</button><span class="sln"><b>${nm2({id:i,name:L.name||i})}</b><small>${k==='kr'?`서울 ${esc(KM[i])}km`:tag}</small></span><span class="slo"><b class="${o===0?'zero':''}">${o!=null?esc(o):'-'}<small>/${t!=null?esc(t):'-'}${k==='kr'?'면':'코스'}</small></b><span class="scb"><i style="width:${pc}%"></i></span></span><span class="sls"><span class="st ${stc(s.status)}">${esc(s.status||'확인 전')}</span>${cl?'':nightTag(s)}</span><span class="chev" aria-hidden="true">${op?'▴':'▾'}</span><span class="slh">${s.day?`<b>주간</b> ${esc(s.day)}${s.nightHours?` · <b>야간</b> ${esc(s.nightHours)}`:''}`:cl?'운영시간 -':'운영시간 홈페이지 확인'}</span></div>${op?`<div class="sld">
-    ${slopeBox(s,k)}<p><span class="k">운영시간</span> ${s.day?`주간 ${esc(s.day)}`:/개장 전|휴장/.test(s.status||'')?'-':'<span class="k">홈페이지 확인 필요</span>'}${s.nightHours?` · 야간 ${esc(s.nightHours)}`:''}</p><p><span class="k">야간</span> ${nightTag(s)} ${esc(s.night&&s.night!=='-'?s.night:'')}</p>${s.memo?`<p>${esc(s.memo)}</p>`:''}
+    return `<div class="sli${op?' open':''}"><div class="slrow" data-row="${esc(i)}" role="button" tabindex="0" aria-expanded="${op}"><button class="star${on?' on':''}" data-star="${esc(i)}" aria-pressed="${on}" aria-label="${esc(L.name||i)} 내 스키장 ${on?'빼기':'담기'}">${on?'★':'☆'}</button><span class="sln"><b>${nm2({id:i,name:L.name||i})}</b><small>${k==='kr'?`서울 ${esc(KM[i])}km`:tag}</small></span><span class="slo"><b class="${o===0?'zero':''}">${o!=null?esc(o):'-'}<small>/${t!=null?esc(t):'-'}${k==='kr'?'면':'코스'}</small></b><span class="scb"><i style="width:${pc}%"></i></span></span><span class="sls"><span class="st ${stc(s.status)}">${esc(s.status||'확인 전')}</span>${cl?'':nightTag(s)}</span><span class="chev" aria-hidden="true">${op?'▴':'▾'}</span><span class="slh">${s.day?`<b>주간</b> ${esc(s.day)}${s.nightHours?` · <b>야간</b> ${esc(s.nightHours)}`:''}`:cl?'운영시간 -':'운영시간 홈페이지 확인'}${planRow(s)}</span></div>${op?`<div class="sld">
+    ${slopeBox(s,k)}${planBox(s)}<p><span class="k">운영시간</span> ${s.day?`주간 ${esc(s.day)}`:/개장 전|휴장/.test(s.status||'')?'-':'<span class="k">홈페이지 확인 필요</span>'}${s.nightHours?` · 야간 ${esc(s.nightHours)}`:''}</p><p><span class="k">야간</span> ${nightTag(s)} ${esc(s.night&&s.night!=='-'?s.night:'')}</p>${s.memo?`<p>${esc(s.memo)}</p>`:''}
     ${r&&r.now?`<p><span style="font:800 28px/1 'Red Hat Display',sans-serif">${esc(Math.round(r.now.bt))}°</span> <span class="k">현재 ${esc(r.now.time)} (${LIVE?'15분':'매일 6시'}) 베이스 ·최저 ${esc(Math.round(r.days[0].btmin))}° 최고 ${esc(Math.round(r.days[0].btmax))}° · 정상 ${esc(Math.round(r.now.t))}°${r.now.rh!=null?` · 습도 ${esc(Math.round(r.now.rh))}%`:''}</span></p>`:''}
     ${r?`<p class="snow7">${k==='kr'?`이번 주 제설 가능 ${esc(h)}시간 · `:''}새 눈 ${esc(sn)}cm</p>`:''}
     <p class="k" style="font-size:12px">${esc(s.asof?s.asof+' 기준':'')}${s.src?' · '+esc(s.src.replace(/공식\s*/g,'')):''}</p>
