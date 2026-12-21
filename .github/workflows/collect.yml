@@ -1,0 +1,51 @@
+# JPS 스노우레이더 운영현황 자동 수집
+# 한국 시간 06시~23시, 매시 정각 무렵에 스키장 공식 현황 페이지를 읽어 live/slopes.json을 고친다.
+# PC가 꺼져 있어도 GitHub에서 돈다(무료). Actions 탭의 "Run workflow"로 바로 돌릴 수도 있다.
+name: 운영현황 자동 수집
+
+on:
+  schedule:
+    - cron: '7 21-23,0-14 * * *'   # UTC 기준 = 한국 06:07~23:07
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: collector/package-lock.json
+
+      - name: 프로그램 설치
+        working-directory: collector
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: 운영현황 읽기
+        run: node collector/collect.mjs live
+
+      - name: 바뀌었으면 올리기
+        run: |
+          git config user.name "snowradar-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add live/slopes.json
+          if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
+          git commit -m "운영현황 자동 수집 $(TZ=Asia/Seoul date '+%m/%d %H:%M')"
+          for i in 1 2 3; do
+            git pull --rebase -q && git push -q && exit 0
+            sleep 5
+          done
+          exit 1

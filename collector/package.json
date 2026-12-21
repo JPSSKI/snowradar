@@ -1,0 +1,8 @@
+﻿{
+  "name": "snowradar-collector",
+  "private": true,
+  "description": "JPS 스노우레이더 스키장 운영현황 자동 수집기",
+  "dependencies": {
+    "playwright": "1.66.1"
+  }
+}
