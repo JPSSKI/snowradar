@@ -149,6 +149,7 @@ table.grid{min-width:0;width:auto;border-spacing:2px}
 .sq{display:inline-block;border-radius:4px;padding:0 6px;font-size:12px;font-weight:800;line-height:1.55;white-space:nowrap;margin:1px 0 0}
 .q-pow{background:#fff;color:#1d4ed8;box-shadow:inset 0 0 0 1.5px #1d4ed8}.q-new{background:#dbeafe;color:#1e3a8a}.q-dry{background:#15803d;color:#fff}.q-pack{background:#0f766e;color:#fff}.q-corn{background:#fde68a;color:#0b1433}.q-hard{background:#0b1433;color:#bfe3ff}
 .sc{display:grid;gap:3px;background:var(--bg);border-radius:8px;padding:8px 10px;margin:2px 0}.sch{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.sco{font-size:12px;color:var(--mute)}.scn{font:800 30px/1 "Red Hat Display","Noto Sans KR",sans-serif;color:var(--c3)}.scn.zero{color:var(--mute)}.scn small{font-size:15px;color:var(--ink);font-weight:700}.scb{height:6px;border-radius:3px;background:var(--c0);overflow:hidden}.scb i{display:block;height:100%;background:var(--c3)}.scl{font-size:12px;color:var(--mute)}
+.chk{margin:0 0 10px;padding:7px 11px;border:1px solid var(--line);border-left:3px solid var(--c3);border-radius:8px;font-size:13px;line-height:1.45;color:var(--ink);word-break:keep-all}
 .pl{display:grid;gap:4px;margin:2px 0}.pl div{font-size:14px;line-height:1.45;word-break:keep-all}.pl b{display:inline-block;border-radius:4px;padding:0 7px;margin-right:6px;font-size:12px;font-weight:800;background:var(--c0);color:var(--ink)}.slp{display:block;margin-top:2px;white-space:normal;word-break:keep-all}
 .nt{display:inline-block;border-radius:4px;padding:0 7px;font-size:12px;font-weight:800;white-space:nowrap}.nt.on{background:#3b4fd8;color:#fff}.nt.off{background:var(--c0);color:var(--mute)}.nt.q{background:transparent;color:var(--mute);box-shadow:inset 0 0 0 1px var(--line)}
 .gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:6px 16px;margin:14px 0 0;padding:0;list-style:none;font-size:13px;color:var(--mute)}.gl li{display:flex;gap:8px;align-items:baseline}.gl .sq{flex:none;min-width:64px;text-align:center}.q-ice{background:#0b1433;color:#7dd3fc;box-shadow:inset 0 0 0 1.5px #7dd3fc}.q-wet{background:#f59e0b;color:#0b1433}.q-slush{background:#e8452c;color:#fff}
@@ -274,6 +275,7 @@ table.grid{min-width:0;width:auto;border-spacing:2px}
   
 </nav>
 <main>
+<p class="chk">날씨와 슬로프 운영은 실제와 다를 수 있어요. 가시기 전에 스키장 홈페이지에서 한 번 더 확인해 주세요.</p>
 <section id="v-fc">
   <div class="fbar" data-k="kr"><button class="ch" data-f="all" aria-pressed="true">전체</button><button class="ch" data-f="fav" aria-pressed="false">★ 내 스키장 <span class="favn"></span></button><button class="ch" data-f="s" aria-pressed="false">수도권</button><button class="ch" data-f="g" aria-pressed="false">강원</button><button class="ch" data-f="n" aria-pressed="false">남부</button><span class="fhint">☆을 누르면 내 스키장에 담겨요 · 스키장 이름이나 칸을 누르면 바로 아래에 자세한 예보가 펼쳐져요</span></div>
   <div class="scroll"><table class="grid" id="grid"><tbody><tr><td>불러오는 중…</td></tr></tbody></table></div>
