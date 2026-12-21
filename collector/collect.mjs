@@ -111,8 +111,136 @@ const SITES = {
         };
       },
     },
+    elysian: {
+      // 페이지가 부르는 슬로프 데이터(브라우저 안에서만 받아짐)를 그대로 읽는다
+      url: 'https://www.elysian.co.kr/about-gangchon/ski',
+      src: '공식 홈페이지 슬로프 오픈 현황',
+      xhr: /resort-Intro\/slope-list/,
+      parse(_, __, j) {
+        const d = (j && j.data) || [];
+        if (d.length < 5 || !d.every(x => x.SLOPE_DATE === NOW.date)) return null;
+        const on = d.filter(x => x.WEEKLY === '1'), night = d.filter(x => x.NIGHT_TIME === '1');
+        return {
+          open: on.length, total: d.length, nightOpen: night.length,
+          slopes: on.map(x => x.SLOPE).join('·') + (night.length ? ` (야간: ${night.map(x => x.SLOPE).join('·')})` : ''),
+          nightLabel: night.length ? '야간 운영' : '오늘 야간 슬로프 없음', nightCls: night.length ? 'on' : 'off',
+        };
+      },
+    },
+    oak: {
+      url: 'https://api.oakvalley.co.kr/api/v1/skis/slopes',
+      src: '공식 홈페이지 슬로프 현황',
+      json: true,
+      parse(_, __, j) {
+        const g = j && j.data && j.data.groups;
+        if (!g) return null;
+        const items = g.flatMap(x => x.items);
+        const t = j.data, slot = n => items.filter(x => x['open' + n]);
+        const on = items.filter(x => [1, 2, 3].some(n => x['open' + n])), night = items.filter(x => x.open4 || x.open5);
+        if (items.length < 4) return null;
+        return {
+          open: on.length, total: items.length, nightOpen: night.length,
+          day: on.length ? `${t.startTime1}~${t.endTime2}` : undefined, nightHours: night.length ? `${t.startTime4}~${t.endTime5 || t.endTime4}` : undefined,
+          slopes: on.length ? on.map(x => x.name).join('·') + (night.length ? ` (야간 ${night.length}면)` : '') : undefined,
+        };
+      },
+    },
+    konjiam: {
+      url: 'https://www.konjiamresort.co.kr/ski/slopeOpenClose.dev',
+      src: '공식 홈페이지 슬로프 현황',
+      parse(t) {
+        const rows = lines(sec(t, '슬로프\t수준\t주간\t야간', '슬로프 상태는')).map(l => l.split('\t')).filter(c => /^(Open|Close)/i.test(c[2] || ''));
+        if (rows.length < 6) return null;
+        const on = rows.filter(c => /^open/i.test(c[2])), night = rows.filter(c => /^open/i.test(c[3]));
+        return { open: on.length, total: rows.length, nightOpen: night.length, slopes: on.length ? on.map(c => c[0]).join('·') : undefined };
+      },
+    },
+    alpensia: {
+      url: 'https://www.alpensia.com/ski/slope-now.do',
+      src: '공식 홈페이지 슬로프 운영현황',
+      parse(t) {
+        const s = sec(t, '슬로프 운영 현황', '· 기상');
+        const dm = s.match(/(\d{4})-(\d\d)-(\d\d)/);
+        if (!dm || !freshDate(+dm[2], +dm[3])) return null;
+        const rows = lines(s).map(l => l.split('\t')).filter(c => c.length >= 4 && /^(OPEN|CLOSE)$/.test(c[2]) && !/눈썰매/.test(c[0]));
+        if (rows.length < 5) return null;
+        const on = rows.filter(c => c[2] === 'OPEN'), night = rows.filter(c => c[3] === 'OPEN');
+        const dh = s.match(/주간\s*\n?\s*\((\d\d:\d\d ~ \d\d:\d\d)\)/), nh = s.match(/야간\s*\n?\s*\((\d\d:\d\d ~ \d\d:\d\d)\)/);
+        return {
+          open: on.length, total: rows.length, nightOpen: night.length,
+          day: dh ? hhmm(dh[1]) : undefined, nightHours: nh && night.length ? hhmm(nh[1]) : undefined,
+          slopes: on.map(c => c[0]).join('·'),
+        };
+      },
+    },
+    jisan: {
+      url: 'https://www.jisanresort.co.kr/w/ski/slopes/info.asp',
+      src: '공식 홈페이지 슬로프 오픈 현황',
+      // 오픈 여부가 그림(slope_open/ready/close.png)이라 그림 이름으로 센다. 첫 표 = 슬로프
+      dom: () => {
+        const tb = document.querySelector('table');
+        if (!tb) return null;
+        const names = [...tb.rows[0].cells].slice(1).map(c => c.textContent.trim());
+        const row = re => { const r = [...tb.rows].find(r => re.test(r.cells[0].textContent)); return r ? [...r.cells].slice(1).map(c => (c.querySelector('img') || {}).src || '') : []; };
+        return { names, day: row(/주간/), night: row(/야간/), title: (document.querySelector('.slope_tab .on') || {}).textContent || '' };
+      },
+      parse(_, __, d) {
+        if (!d || !d.names.length) return null;
+        const m = d.title.match(/(\d{4})년\s*(\d+)월\s*(\d+)일/);
+        if (!m || !freshDate(+m[2], +m[3])) return null; // 오늘 안내가 아니면(지난 시즌 등) 건너뜀
+        const on = d.names.filter((_, i) => /slope_open/.test(d.day[i])), night = d.names.filter((_, i) => /slope_open/.test(d.night[i]));
+        return { open: on.length, total: d.names.length, nightOpen: night.length, slopes: on.length ? on.join('·') : undefined };
+      },
+    },
+    muju: {
+      url: 'https://www.mdysresort.com/index_2026_winter_renew.asp',
+      src: '공식 홈페이지 오픈 슬로프 현황',
+      // 메인 화면 '오픈 슬로프 현황' 오늘 칸: 슬로프마다 새벽·오전·오후·야간·자정 5칸, 오픈이면 칸에 표시가 들어감
+      dom: () => {
+        const con = document.querySelector('.slope_con.on');
+        const day = (document.querySelector('.today .on') || {}).textContent || '';
+        if (!con) return null;
+        return { day, rows: [...con.querySelectorAll('.slope_list > ul > li')].map(li => ({
+          name: (li.querySelector('p') || {}).textContent || '',
+          marks: [...li.querySelectorAll('ul > li')].map(x => !!(x.className.trim() || x.children.length || x.textContent.trim())),
+        })) };
+      },
+      parse(_, __, d) {
+        if (!d || d.rows.length < 10) return null;
+        const m = d.day.match(/(\d\d)\.(\d\d)\.(\d\d)/);
+        if (!m || !freshDate(+m[2], +m[3])) return null;
+        const on = d.rows.filter(r => r.marks.slice(0, 3).some(Boolean)), night = d.rows.filter(r => r.marks.slice(3).some(Boolean));
+        return { open: on.length, total: d.rows.length, nightOpen: night.length, slopes: on.length ? on.map(r => r.name.trim()).join('·') : undefined };
+      },
+    },
   },
   jp: {
+    tomamu: {
+      dom: () => ({
+        courses: [...document.querySelectorAll('.course-map-wrap .tooltip-box')].map(e => e.className),
+        lifts: [...document.querySelectorAll('.lift-map-wrap-sp .lift-name')].map(e => e.className),
+      }),
+      parse(_, __, d) {
+        if (!d || d.courses.length < 20) return null;
+        const lo = d.lifts.filter(c => /is-running/.test(c)).length;
+        return { open: d.courses.filter(c => /is-running/.test(c)).length, total: d.courses.length, lifts: d.lifts.length ? [lo, d.lifts.length] : undefined };
+      },
+    },
+    hakuba: {
+      // 코스 지도(svg)의 색 구역: closed = 滑走不可, partially = 일부, 나머지 = 전면 가능
+      dom: () => ({
+        when: (document.querySelector('#update-time') || {}).textContent || '',
+        cls: [...document.querySelectorAll('#gelande path[id]')].map(p => p.getAttribute('class') || ''),
+      }),
+      parse(_, __, d) {
+        if (!d || d.cls.length < 20) return null;
+        const m = d.when.match(/(\d{4})\.(\d\d)\.(\d\d)/);
+        if (!m) return null;
+        const age = (Date.parse(`${NOW.date}T00:00:00Z`) - Date.parse(`${m[1]}-${m[2]}-${m[3]}T00:00:00Z`)) / 864e5;
+        if (age > 3) return null;
+        return { open: d.cls.filter(c => !/closed/.test(c)).length, total: d.cls.length, pageDate: `${m[1]}-${m[2]}-${m[3]}` };
+      },
+    },
     niseko: {
       parse(t) {
         const L = sec(t, '곤돌라 및 리프트 운행 현황', '코스 개장');
@@ -217,13 +345,16 @@ async function readSite(ctx, area, id, cfg) {
   }
   const page = await ctx.newPage();
   try {
+    // 페이지가 따로 부르는 데이터가 필요한 곳(cfg.xhr)은 그 응답을 기다려 받는다
+    const wait = cfg.xhr ? page.waitForResponse(r => cfg.xhr.test(r.url()), { timeout: 60000 }) : null;
     const res = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
     if (!res || res.status() >= 400) throw new Error('HTTP ' + (res && res.status()));
     await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
     const t = norm(await page.evaluate(all => all ? document.body.innerText + '\n' + document.body.textContent : document.body.innerText, cfg.text === 'all'));
     const dom = cfg.dom ? await page.evaluate(cfg.dom) : null;
     const tables = cfg.tables ? await page.evaluate(() => [...document.querySelectorAll('table')].map(tb => [...tb.rows].map(r => [...r.cells].map(c => c.textContent.replace(/\s+/g, ' ').trim())))) : [];
-    return cfg.parse(t, tables, dom);
+    const data = wait ? await (await wait).json() : dom;
+    return cfg.parse(t, tables, data);
   } finally { await page.close(); }
 }
 
@@ -237,6 +368,8 @@ const JP_URL = {
   zao: 'https://zaomountainresort.com/course-gelande-infomation/',
   gala: 'https://gala.co.jp/winter/gelande/',
   nozawa: 'https://nozawaski.com/winter/course/',
+  tomamu: 'https://www.snowtomamu.jp/winter/ski/ski-slope/condition/',
+  hakuba: 'https://www.happo-one.jp/gelande/condition',
 };
 
 function toFields(area, id, cfg, r) {
@@ -247,10 +380,11 @@ function toFields(area, id, cfg, r) {
     return o;
   }
   // status(운영 중/일부 운영 등)는 보내지 않는다: 화면이 기존 값을 쓰고, 개장 전인데 오픈이 생기면 화면에서 '운영 중'으로 바꾼다
-  if (r.open !== undefined) Object.assign(o, { open: r.open, total: r.total, asof: `${NOW.date} ${NOW.time}`, src: (cfg.src || '공식 홈페이지 코스 현황') + ' (자동)' });
+  if (r.open !== undefined) Object.assign(o, { open: r.open, total: r.total, asof: r.pageDate || `${NOW.date} ${NOW.time}`, src: (cfg.src || '공식 홈페이지 코스 현황') + ' (자동)' });
   if (r.nightOpen !== undefined) o.nightOpen = r.nightOpen;
   if (r.day) o.day = r.day;
   if (r.nightHours) o.nightHours = r.nightHours;
+  if (r.nightLabel) { o.nightLabel = r.nightLabel; o.nightCls = r.nightCls; }
   if (area === 'kr' && r.slopes) o.slopes = r.slopes;
   if (area === 'jp') {
     const parts = [];
