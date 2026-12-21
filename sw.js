@@ -24,6 +24,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin || !url.pathname.startsWith(BASE)) return;
+  if (url.pathname.startsWith(BASE + 'live/')) return; // 자동 수집 결과는 늘 새로 받음(저장하지 않음)
 
   if (req.mode === 'navigate') {
     e.respondWith(

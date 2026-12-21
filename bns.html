@@ -1012,12 +1012,25 @@ async function liveRefresh(){
   fc.updated=`${n.getFullYear()}-${p(n.getMonth()+1)}-${p(n.getDate())} ${p(n.getHours())}:${p(n.getMinutes())} (실시간)`;
   drawLead();for(const k of ['kr','jp'])drawGrid(k);wcRef();
 }
+// 자동 수집기(GitHub에서 1시간마다)가 만든 live/slopes.json을 받아, 페이지에 넣어 둔 정보보다 새 것만 덮어 보여 준다
+async function liveSlopes(){try{
+  const r=await fetch('live/slopes.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
+  const L=await r.json();let ch=0;
+  for(const k of ['kr','jp']){const S=R[k].sl||(R[k].sl={});
+    for(const [id,v] of Object.entries(L[k]||{})){const s=S[id]||(S[id]={});
+      if(v.asof&&String(v.asof)<String(s.asof||''))continue;
+      const o={...v};delete o.at;delete o.auto;
+      if(v.open>0&&/개장 전|임시 휴장/.test(s.status||''))s.status='운영 중';
+      Object.assign(s,o);ch++}}
+  if(ch)for(const k of ['kr','jp']){drawGrid(k);drawCards(k)}
+}catch(e){}}
 {
   const L=document.getElementById('lead');
   try{fc=JSON.parse(document.getElementById('fc-data').textContent);R.kr.list=[...(fc.resorts||[])].sort((a,b)=>byKm(a.id,b.id));R.jp.list=fc.jp||[];}
   catch(e){L.textContent='예보를 불러오지 못했어요.'}
   try{R.kr.sl=JSON.parse(document.getElementById('sl-data').textContent)}catch(e){}
   try{R.jp.sl=JSON.parse(document.getElementById('sl-jp-data').textContent)}catch(e){}
+  liveSlopes();
   if(fc)drawLead();
   for(const k of ['kr','jp']){drawGrid(k);drawCards(k)}
   wcRef();
