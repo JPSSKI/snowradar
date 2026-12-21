@@ -1,4 +1,4 @@
-﻿// JPS 스노우레이더 운영현황 자동 수집기
+// JPS 스노우레이더 운영현황 자동 수집기
 // 스키장 공식 현황 페이지를 열어 오픈 슬로프·리프트 수를 읽고 live/slopes.json에 적는다.
 // 읽지 못한 스키장은 건너뛴다(화면은 페이지에 넣어 둔 기존 정보를 그대로 보여 준다).
 // 사용: node collect.mjs [출력폴더] [스키장id ...]
@@ -210,13 +210,14 @@ async function readSite(ctx, area, id, cfg) {
   const url = cfg.url || JP_URL[id];
   if (!url) throw new Error('주소 없음');
   if (cfg.json) {
-    const r = await fetch(url, { headers: { 'user-agent': UA, accept: 'application/json' } });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
+    // 브라우저와 같은 방식으로 받는다(일반 fetch는 해외 서버에서 막히는 곳이 있음)
+    const r = await ctx.request.get(url, { headers: { accept: 'application/json', referer: new URL(url).origin + '/' }, timeout: 30000 });
+    if (!r.ok()) throw new Error('HTTP ' + r.status());
     return cfg.parse('', [], await r.json());
   }
   const page = await ctx.newPage();
   try {
-    const res = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+    const res = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
     if (!res || res.status() >= 400) throw new Error('HTTP ' + (res && res.status()));
     await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
     const t = norm(await page.evaluate(all => all ? document.body.innerText + '\n' + document.body.textContent : document.body.innerText, cfg.text === 'all'));
@@ -268,7 +269,9 @@ for (const area of ['kr', 'jp']) for (const [id, cfg] of Object.entries(SITES[ar
   if (ONLY.length && !ONLY.includes(id)) continue;
   jobs.push((async () => {
     try {
-      const r = await readSite(ctx, area, id, cfg);
+      let r;
+      try { r = await readSite(ctx, area, id, cfg); }
+      catch (e) { await new Promise(s => setTimeout(s, 5000)); r = await readSite(ctx, area, id, cfg); } // 한 번 더 시도
       if (!r) { out.report.push(`${id}: 페이지는 열렸지만 현황을 읽지 못함`); return; }
       out[area][id] = toFields(area, id, cfg, r);
       out.report.push(`${id}: ${JSON.stringify(r)}`);
