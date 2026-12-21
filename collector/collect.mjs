@@ -2,11 +2,13 @@
 // 스키장 공식 현황 페이지를 열어 오픈 슬로프·리프트 수를 읽고 live/slopes.json에 적는다.
 // 읽지 못한 스키장은 건너뛴다(화면은 페이지에 넣어 둔 기존 정보를 그대로 보여 준다).
 // 사용: node collect.mjs [출력폴더] [스키장id ...]
+//   환경변수 COLLECT_FILE=slopes_pc.json 이면 그 파일에 적는다(PC에서 휘닉스·갈라만 읽을 때)
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
 
 const OUT = process.argv[2] || 'live';
+const FILE = process.env.COLLECT_FILE || 'slopes.json';
 const ONLY = process.argv.slice(3);
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36';
 
@@ -418,7 +420,7 @@ await browser.close();
 // 지난번 결과와 합치기: 이번에 못 읽은 곳은 지난 값을 그대로 두고,
 // 영업이 끝나 오픈이 0으로 바뀐 경우(오늘 이미 오픈을 읽었으면)는 오늘 낮의 값을 유지한다
 let prev = {};
-try { prev = JSON.parse(fs.readFileSync(path.join(OUT, 'slopes.json'), 'utf8')); } catch {}
+try { prev = JSON.parse(fs.readFileSync(path.join(OUT, FILE), 'utf8')); } catch {}
 for (const area of ['kr', 'jp']) {
   for (const [id, p] of Object.entries(prev[area] || {})) {
     const n = out[area][id];
@@ -430,9 +432,18 @@ for (const area of ['kr', 'jp']) {
     }
   }
 }
+// PC에서 따로 읽어 올린 결과(live/slopes_pc.json: 해외 서버에서 막히는 휘닉스·갈라)가 더 새것이면 그것을 쓴다
+if (FILE === 'slopes.json') {
+  let pc = {};
+  try { pc = JSON.parse(fs.readFileSync(path.join(OUT, 'slopes_pc.json'), 'utf8')); } catch {}
+  const stamp = x => String((x && (x.asof || x.at)) || '');
+  for (const area of ['kr', 'jp']) for (const [id, p] of Object.entries(pc[area] || {})) {
+    if (stamp(p) > stamp(out[area][id])) { out[area][id] = p; out.report.push(`${id}: PC에서 읽은 값 사용 (${stamp(p)})`); }
+  }
+}
 out.report.sort();
 fs.mkdirSync(OUT, { recursive: true });
-fs.writeFileSync(path.join(OUT, 'slopes.json'), JSON.stringify(out, null, 1));
+fs.writeFileSync(path.join(OUT, FILE), JSON.stringify(out, null, 1));
 console.log(out.report.join('\n'));
 console.log(`읽음: 국내 ${Object.keys(out.kr).length} · 일본 ${Object.keys(out.jp).length}`);
 
