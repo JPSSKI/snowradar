@@ -426,9 +426,11 @@ for (const area of ['kr', 'jp']) {
     const n = out[area][id];
     if (!n) { out[area][id] = p; continue; }
     const sameDay = p.asof && n.asof && p.asof.slice(0, 10) === n.asof.slice(0, 10);
-    if (sameDay && n.open === 0 && p.open > 0) {
+    // 일본은 15시부터 리프트가 차례로 마감되며 공식 페이지의 코스 수가 줄어든다(키로로 22→2) → 15시 이후 줄어든 값은 버리고 낮 값을 쓴다 (2026-12-22)
+    const closing = area === 'jp' && NOW.time >= '15:00' && n.open < p.open;
+    if (sameDay && p.open > 0 && (n.open === 0 || closing)) {
       out[area][id] = { ...p, at: n.at };
-      out.report.push(`${id}: 오픈 0으로 바뀌어 오늘 낮 값 유지`);
+      out.report.push(`${id}: 마감 뒤 ${n.open}(으)로 줄어 오늘 낮 값 ${p.open} 유지`);
     }
   }
 }
