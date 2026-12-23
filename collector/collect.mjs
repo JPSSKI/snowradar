@@ -86,15 +86,18 @@ const SITES = {
         const names = [...new Set(j.map(x => x.slopeNm))];
         const day = j.filter(x => x.slopeOpenDivNm === '주간' && x.slopeOpenYn === 'Y');
         const night = j.filter(x => x.slopeOpenDivNm === '야간' && x.slopeOpenYn === 'Y');
+        // 같은 슬로프가 운영시간별로 두 줄 이상 올 수 있어(챔피온·환타지) 이름으로 한 번만 센다 (2026-12-23)
+        const uniq = arr => [...new Set(arr.map(x => x.slopeNm))];
+        const dayN = uniq(day), nightN = uniq(night);
         const span = arr => {
           const ts = arr.map(x => (x.slopeOpenTime || '').split('-')).filter(a => a.length === 2);
           if (!ts.length) return undefined;
           return ts.map(a => a[0]).sort()[0] + '~' + ts.map(a => a[1]).sort().at(-1);
         };
         return {
-          open: day.length, total: names.length, nightOpen: night.length,
+          open: dayN.length, total: names.length, nightOpen: nightN.length,
           day: span(day), nightHours: night.length ? span(night) : undefined,
-          slopes: day.map(x => x.slopeNm).join('·') + (night.length ? ` (야간: ${night.map(x => x.slopeNm).join('·')})` : ''),
+          slopes: dayN.join('·') + (nightN.length ? ` (야간: ${nightN.join('·')})` : ''),
         };
       },
     },
@@ -189,7 +192,11 @@ const SITES = {
       parse(_, __, d) {
         if (!d || !d.names.length) return null;
         const m = d.title.match(/(\d{4})년\s*(\d+)월\s*(\d+)일/);
-        if (!m || !freshDate(+m[2], +m[3])) return null; // 오늘 안내가 아니면(지난 시즌 등) 건너뜀
+        if (!m) return null;
+        const when = `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+        // 앞날 안내는 오늘 현황이 아니다. 개장 예고면 지난 값도 지워 화면이 '개장 전'을 보여 주게 한다 (2026-12-23)
+        if (when > NOW.date) return /개장/.test(d.title) ? { drop: `${when} 개장 예고라 쓰지 않음` } : null;
+        if (!freshDate(+m[2], +m[3])) return null; // 지난 안내(지난 시즌 등)는 건너뜀
         const on = d.names.filter((_, i) => /slope_open/.test(d.day[i])), night = d.names.filter((_, i) => /slope_open/.test(d.night[i]));
         return { open: on.length, total: d.names.length, nightOpen: night.length, slopes: on.length ? on.join('·') : undefined };
       },
@@ -229,18 +236,21 @@ const SITES = {
       },
     },
     hakuba: {
-      // 코스 지도(svg)의 색 구역: closed = 滑走不可, partially = 일부, 나머지 = 전면 가능
-      dom: () => ({
-        when: (document.querySelector('#update-time') || {}).textContent || '',
-        cls: [...document.querySelectorAll('#gelande path[id]')].map(p => p.getAttribute('class') || ''),
-      }),
-      parse(_, __, d) {
-        if (!d || d.cls.length < 20) return null;
-        const m = d.when.match(/(\d{4})\.(\d\d)\.(\d\d)/);
-        if (!m) return null;
-        const age = (Date.parse(`${NOW.date}T00:00:00Z`) - Date.parse(`${m[1]}-${m[2]}-${m[3]}T00:00:00Z`)) / 864e5;
-        if (age > 3) return null;
-        return { open: d.cls.filter(c => !/closed/.test(c)).length, total: d.cls.length, pageDate: `${m[1]}-${m[2]}-${m[3]}` };
+      // 공식 '리프트 운행/코스 상황' 페이지에 들어 있는 지도(gelandemap)의 자료를 읽는다 (2026-12-23 공식 페이지 개편)
+      // 오픈 지도(theme_openclose)에 보이는 코스만 센다: closed = 폐쇄, open·partial·groomed·ungroomed = 활주 가능
+      urls: [
+        'https://gelandemap.com/api/public/maps/happo-one',
+        'https://gelandemap.com/api/public/maps/happo-one/library',
+        'https://gelandemap.com/api/public/external/yukiyama?skiarea=229',
+      ],
+      parse(_, __, [map, lib, yuki]) {
+        const hidden = map && map.mapSettings && map.mapSettings.themeHiddenIds && map.mapSettings.themeHiddenIds.theme_openclose;
+        if (!hidden || !lib || !Array.isArray(lib.areas) || !yuki || yuki.stale || !yuki.updatedAt) return null;
+        const areas = lib.areas.filter(x => x.openStatus && !hidden.includes(x.id));
+        if (areas.length < 20) return null;
+        const pageDate = new Date(Date.parse(yuki.updatedAt) + 9 * 3600e3).toISOString().slice(0, 10);
+        if ((Date.parse(NOW.date) - Date.parse(pageDate)) / 864e5 > 3) return null;
+        return { open: areas.filter(x => /^(open|partial|groomed|ungroomed)$/.test(x.openStatus)).length, total: areas.length, pageDate };
       },
     },
     niseko: {
@@ -337,6 +347,15 @@ const SITES = {
 // ---- 실행 ----
 
 async function readSite(ctx, area, id, cfg) {
+  if (cfg.urls) {
+    // 자료 주소가 여러 개인 곳
+    const js = await Promise.all(cfg.urls.map(async u => {
+      const r = await ctx.request.get(u, { headers: { accept: 'application/json' }, timeout: 30000 });
+      if (!r.ok()) throw new Error('HTTP ' + r.status());
+      return r.json();
+    }));
+    return cfg.parse('', [], js);
+  }
   const url = cfg.url || JP_URL[id];
   if (!url) throw new Error('주소 없음');
   if (cfg.json) {
@@ -371,7 +390,6 @@ const JP_URL = {
   gala: 'https://gala.co.jp/winter/gelande/',
   nozawa: 'https://nozawaski.com/winter/course/',
   tomamu: 'https://www.snowtomamu.jp/winter/ski/ski-slope/condition/',
-  hakuba: 'https://www.happo-one.jp/gelande/condition',
 };
 
 function toFields(area, id, cfg, r) {
@@ -400,6 +418,7 @@ function toFields(area, id, cfg, r) {
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ locale: 'ko-KR', userAgent: UA, viewport: { width: 1280, height: 900 } });
 const out = { updated: `${NOW.date} ${NOW.time}`, kr: {}, jp: {}, report: [] };
+const dropped = new Set(); // 지난 값까지 지울 곳
 const jobs = [];
 for (const area of ['kr', 'jp']) for (const [id, cfg] of Object.entries(SITES[area])) {
   if (ONLY.length && !ONLY.includes(id)) continue;
@@ -409,6 +428,7 @@ for (const area of ['kr', 'jp']) for (const [id, cfg] of Object.entries(SITES[ar
       try { r = await readSite(ctx, area, id, cfg); }
       catch (e) { await new Promise(s => setTimeout(s, 5000)); r = await readSite(ctx, area, id, cfg); } // 한 번 더 시도
       if (!r) { out.report.push(`${id}: 페이지는 열렸지만 현황을 읽지 못함`); return; }
+      if (r.drop) { dropped.add(id); out.report.push(`${id}: ${r.drop}`); return; }
       out[area][id] = toFields(area, id, cfg, r);
       out.report.push(`${id}: ${JSON.stringify(r)}`);
     } catch (e) { out.report.push(`${id}: 실패 ${e.message.split('\n')[0]}`); }
@@ -424,7 +444,7 @@ try { prev = JSON.parse(fs.readFileSync(path.join(OUT, FILE), 'utf8')); } catch 
 for (const area of ['kr', 'jp']) {
   for (const [id, p] of Object.entries(prev[area] || {})) {
     const n = out[area][id];
-    if (!n) { out[area][id] = p; continue; }
+    if (!n) { if (!dropped.has(id)) out[area][id] = p; continue; }
     const sameDay = p.asof && n.asof && p.asof.slice(0, 10) === n.asof.slice(0, 10);
     if (sameDay && n.open === 0 && p.open > 0) {
       out[area][id] = { ...p, at: n.at };
