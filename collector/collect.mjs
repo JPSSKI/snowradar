@@ -368,6 +368,7 @@ async function readSite(ctx, area, id, cfg) {
   try {
     // 페이지가 따로 부르는 데이터가 필요한 곳(cfg.xhr)은 그 응답을 기다려 받는다
     const wait = cfg.xhr ? page.waitForResponse(r => cfg.xhr.test(r.url()), { timeout: 60000 }) : null;
+    if (wait) wait.catch(() => {}); // 페이지가 늦게 열려 이 기다림이 먼저 끝나도 프로그램 전체가 꺼지지 않게 (2026-12-23)
     const res = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
     if (!res || res.status() >= 400) throw new Error('HTTP ' + (res && res.status()));
     await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
