@@ -128,6 +128,32 @@ const SITES = {
         };
       },
     },
+    o2: {
+      // 슬로프 이름 표와 오픈 표(그림 icon_slope_open/closed)가 따로 있고 줄 순서가 같다 (2026-12-24 대표님 지시로 추가)
+      url: 'https://www.o2resort.com/SKI/slopeOpen.jsp',
+      src: '공식 홈페이지 슬로프 오픈현황',
+      dom: () => {
+        const tb = [...document.querySelectorAll('table')];
+        const nt = tb.find(t => /슬로프명/.test(t.textContent)), ot = tb.find(t => t !== nt && t.querySelector('img[src*="icon_slope_"]'));
+        if (!nt || !ot) return null;
+        return {
+          names: [...nt.rows].map(r => r.textContent.replace(/\s+/g, ' ').match(/([가-힣]+\d*) ?\(([A-Z]+\d*)\)/)).filter(Boolean).map(m => m[1]),
+          marks: [...ot.rows].map(r => [...r.querySelectorAll('img[src*="icon_slope_"]')].map(i => /icon_slope_open/.test(i.src))).filter(x => x.length === 2),
+        };
+      },
+      parse(t, __, d) {
+        // 이름 12개 뒤에 부대시설 3줄(하프파이프·눈썰매장·익스트림파크). 줄 수가 다르면 표가 바뀐 것이라 쓰지 않는다
+        if (!d || d.names.length !== 12 || d.marks.length !== 15) return null;
+        const on = d.names.filter((_, i) => d.marks[i][0]), night = d.names.filter((_, i) => d.marks[i][1]);
+        const h = t.match(/주간\(오전\) *(\d\d:\d\d)[^\n]*?\(오후\) *\d\d:\d\d~(\d\d:\d\d)[^\n]*?야간 *(\d\d:\d\d~\d\d:\d\d)/);
+        return {
+          open: on.length, total: d.names.length, nightOpen: night.length,
+          day: h ? `${h[1]}~${h[2]}` : undefined, nightHours: h && night.length ? h[3] : undefined,
+          slopes: on.length ? on.join('·') + (night.length ? ` (야간: ${night.join('·')})` : '') : undefined,
+          nightLabel: night.length ? '야간 운영' : '오늘 야간 없음', nightCls: night.length ? 'on' : 'off',
+        };
+      },
+    },
     elysian: {
       // 페이지가 부르는 슬로프 데이터(브라우저 안에서만 받아짐)를 그대로 읽는다
       url: 'https://www.elysian.co.kr/about-gangchon/ski',
