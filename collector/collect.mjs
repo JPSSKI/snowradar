@@ -104,13 +104,25 @@ const SITES = {
     vivaldi: {
       url: 'https://www.sonohotelsresorts.com/skiboard/status',
       src: '공식 홈페이지 운영상황',
-      hoursOnly: true,
+      // 슬로프별 운영 여부는 '운영상황' 버튼을 눌러야 나온다 (2026-12-24: 시간만 읽어 재즈·테크노Ⅱ 추가 오픈을 놓침)
+      act: async page => {
+        await page.locator('main button', { hasText: '운영상황' }).first().click({ timeout: 15000 });
+        await page.getByText('테크노Ⅱ').first().waitFor({ timeout: 15000 });
+      },
       parse(t) {
         const s = sec(t, '오늘의 운영상황', '운영상황\n12월');
         const dm = s.match(/(\d+)월 (\d+)일/);
         if (!dm || !freshDate(+dm[1], +dm[2])) return null;
+        const L = lines(t), rows = [];
+        for (let i = 0; i + 4 < L.length && rows.length < 11; i++) {
+          if (/^(초심|초급|중급|중상급|상급|최상급)$/.test(L[i + 1]) && [2, 3, 4].every(k => /^(운영|운휴)$/.test(L[i + k]))) rows.push([L[i], L[i + 2], L[i + 3], L[i + 4]]);
+        }
+        if (rows.length < 11) return null;
+        const on = rows.filter(r => r[1] === '운영'), night = rows.filter(r => r[2] === '운영'), late = rows.filter(r => r[3] === '운영');
         const d = s.match(/주간\s*\n\s*([\d:~ ]+)\n/), n = s.match(/야간\s*\n\s*([\d:~ ]+)\n/), m = s.match(/심야\s*\n\s*([^\n]+)\n/);
         return {
+          open: on.length, total: rows.length, nightOpen: night.length,
+          slopes: on.length ? on.map(r => r[0]).join('·') + ` (야간 ${night.length}면${late.length ? `, 심야 ${late.length}면` : ''})` : undefined,
           day: d ? hhmm(d[1]) : undefined, nightHours: n ? hhmm(n[1]) : undefined,
           midnight: m && !/미운영/.test(m[1]) ? hhmm(m[1]).replace('익일', '') : '',
         };
@@ -372,6 +384,7 @@ async function readSite(ctx, area, id, cfg) {
     const res = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
     if (!res || res.status() >= 400) throw new Error('HTTP ' + (res && res.status()));
     await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
+    if (cfg.act) await cfg.act(page);
     const t = norm(await page.evaluate(all => all ? document.body.innerText + '\n' + document.body.textContent : document.body.innerText, cfg.text === 'all'));
     const dom = cfg.dom ? await page.evaluate(cfg.dom) : null;
     const tables = cfg.tables ? await page.evaluate(() => [...document.querySelectorAll('table')].map(tb => [...tb.rows].map(r => [...r.cells].map(c => c.textContent.replace(/\s+/g, ' ').trim())))) : [];
