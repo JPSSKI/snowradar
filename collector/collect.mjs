@@ -94,10 +94,13 @@ const SITES = {
           if (!ts.length) return undefined;
           return ts.map(a => a[0]).sort()[0] + '~' + ts.map(a => a[1]).sort().at(-1);
         };
+        // 금·토는 심야 마감(23:40)이 야간 줄에 같이 적혀 온다 → 야간은 22:00까지로 두고 심야 슬로프를 따로 적는다 (2026-12-25)
+        const lateN = uniq(night.filter(x => (x.slopeOpenTime || '').split('-')[1] > '22:00'));
+        const ns = night.length ? span(night) : undefined;
         return {
           open: dayN.length, total: names.length, nightOpen: nightN.length,
-          day: span(day), nightHours: night.length ? span(night) : undefined,
-          slopes: dayN.join('·') + (nightN.length ? ` (야간: ${nightN.join('·')})` : ''),
+          day: span(day), nightHours: ns && lateN.length ? ns.split('~')[0] + '~22:00' : ns,
+          slopes: dayN.join('·') + (nightN.length ? ` (야간: ${nightN.join('·')}${lateN.length ? ` / 심야: ${lateN.join('·')}` : ''})` : ''),
         };
       },
     },
@@ -257,7 +260,7 @@ const SITES = {
         const m = d.day.match(/(\d\d)\.(\d\d)\.(\d\d)/);
         if (!m || !freshDate(+m[2], +m[3])) return null;
         const on = d.rows.filter(r => r.marks.slice(0, 3).some(Boolean)), night = d.rows.filter(r => r.marks.slice(3).some(Boolean));
-        return { open: on.length, total: d.rows.length, nightOpen: night.length, slopes: on.length ? on.map(r => r.name.trim()).join('·') : undefined };
+        return { open: on.length, total: d.rows.length, nightOpen: night.length, slopes: on.length ? on.map(r => r.name.trim()).join('·') + (night.some(r => !on.includes(r)) || on.some(r => !night.includes(r)) ? ` (야간: ${night.map(r => r.name.trim()).join('·') || '없음'})` : '') : undefined };
       },
     },
   },
@@ -343,6 +346,7 @@ const SITES = {
       },
     },
     nozawa: {
+      keepText: true,
       parse(t) {
         const C = sec(t, 'コースNo.', 'エリアマップ') || sec(t, 'コースNo.');
         const cr = lines(C).filter(l => /^\d+\t.+\t[◯○△×]$/.test(l));
@@ -352,8 +356,10 @@ const SITES = {
       },
     },
     gala: {
+      keepText: true,
       parse(t) {
-        const C = sec(t, 'Opening soon', 'CHAIRLIFT OPERATING STATUS');
+        // 남쪽(South) 에어리어는 2026-27 시즌 휴업이라 세지 않는다 → 공식 16코스 (2026-12-25)
+        const C = sec(t, 'Opening soon', 'CHAIRLIFT OPERATING STATUS').replace(/\nSouth\t[\s\S]*?(?=\nDown Hill)/, '');
         const cr = lines(C).filter(l => /[○△×]$/.test(l));
         if (cr.length < 15) return null;
         const L = sec(sec(t, 'CHAIRLIFT OPERATING STATUS'), 'Schedule');
@@ -450,7 +456,8 @@ function toFields(area, id, cfg, r) {
     const parts = [];
     if (r.lifts) parts.push(`리프트 ${r.lifts[0]}/${r.lifts[1]} 운행`);
     if (r.open !== undefined) parts.push(`코스 ${r.open}/${r.total} 오픈`);
-    if (parts.length) o.slopes = parts.join(' · ') + (r.open === undefined ? ` (${NOW.m}/${NOW.day} ${NOW.time} 자동)` : '');
+    // 쉬는 날(오픈 0)에는 '관광 영업만' 같은 안내 글을 숫자로 덮지 않는다 (2026-12-25)
+    if (parts.length && !(cfg.keepText && r.open === 0)) o.slopes = parts.join(' · ') + (r.open === undefined ? ` (${NOW.m}/${NOW.day} ${NOW.time} 자동)` : '');
   }
   return o;
 }
@@ -493,7 +500,7 @@ for (const area of ['kr', 'jp']) {
     }
     // 일본은 15시부터 리프트가 차례로 마감되며 공식 페이지의 코스·리프트 수가 줄어든다(키로로 22→2) → 15시 이후에는 늘어난 경우만 받고 낮 값을 쓴다 (2026-12-22)
     const sameDayAt = p.at && n.at && p.at.slice(0, 10) === n.at.slice(0, 10);
-    if (area === 'jp' && NOW.time >= '15:00' && sameDayAt && !(n.open > p.open)) {
+    if (area === 'jp' && NOW.time >= '15:00' && sameDayAt && !(n.open > p.open) && !(n.open === 0 && p.open === 0)) {
       out[area][id] = { ...p, at: n.at };
       out.report.push(`${id}: 마감 시간대라 오늘 낮 값 유지`);
     }
