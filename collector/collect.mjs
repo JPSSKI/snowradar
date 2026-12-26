@@ -349,9 +349,9 @@ const SITES = {
       keepText: true,
       parse(t) {
         const C = sec(t, 'コースNo.', 'エリアマップ') || sec(t, 'コースNo.');
-        const cr = lines(C).filter(l => /^\d+\t.+\t[◯○△×]$/.test(l));
+        const cr = lines(C).filter(l => /^\d+\t.+\t[◯〇○△×]$/.test(l));
         if (cr.length < 20) return null;
-        const co = cr.filter(l => /[◯○△]$/.test(l)).length;
+        const co = cr.filter(l => /[◯〇○△]$/.test(l)).length;
         return { open: co, total: cr.length };
       },
     },
