@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25 15:03",
+ "updated": "2026-12-26 21:37",
  "kr": {
   "phoenix": {
    "at": "2026-12-25 15:03",
@@ -25,7 +25,7 @@
   }
  },
  "report": [
-  "gala: {\"open\":0,\"total\":16,\"lifts\":[2,11]}",
-  "phoenix: {\"open\":5,\"total\":17,\"nightOpen\":5,\"day\":\"09:00~16:00\",\"nightHours\":\"18:00~22:00\",\"slopes\":\"스패로우·펭귄·호크·챔피온·환타지 (야간: 스패로우·펭귄·호크·챔피온·환타지 / 심야: 펭귄·호크)\"}"
+  "gala: 실패 page.goto: net::ERR_INTERNET_DISCONNECTED at https://gala.co.jp/winter/gelande/",
+  "phoenix: 실패 apiRequestContext.get: getaddrinfo ENOTFOUND phoenixhnr.co.kr"
  ]
 }
