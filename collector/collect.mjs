@@ -182,11 +182,12 @@ const SITES = {
         if (!g) return null;
         const items = g.flatMap(x => x.items);
         const t = j.data, slot = n => items.filter(x => x['open' + n]);
+        // 22~23시(5번 칸)는 끝 시간이 늘 적혀 있어도 슬로프가 켜진 날만 운영 → 켜진 칸까지만 야간 시간으로 (2026-12-27)
         const on = items.filter(x => [1, 2, 3].some(n => x['open' + n])), night = items.filter(x => x.open4 || x.open5);
         if (items.length < 4) return null;
         return {
           open: on.length, total: items.length, nightOpen: night.length,
-          day: on.length ? `${t.startTime1}~${t.endTime2}` : undefined, nightHours: night.length ? `${t.startTime4}~${t.endTime5 || t.endTime4}` : undefined,
+          day: on.length ? `${t.startTime1}~${t.endTime2}` : undefined, nightHours: night.length ? `${t.startTime4}~${night.some(x => x.open5) && t.endTime5 ? t.endTime5 : t.endTime4}` : undefined,
           slopes: on.length ? on.map(x => x.name).join('·') + (night.length ? ` (야간 ${night.length}면)` : '') : undefined,
         };
       },
@@ -358,13 +359,17 @@ const SITES = {
     gala: {
       keepText: true,
       parse(t) {
-        // 남쪽(South) 에어리어는 2026-27 시즌 휴업이라 세지 않는다 → 공식 16코스 (2026-12-25)
-        const C = sec(t, 'Opening soon', 'CHAIRLIFT OPERATING STATUS').replace(/\nSouth\t[\s\S]*?(?=\nDown Hill)/, '');
-        const cr = lines(C).filter(l => /[○△×]$/.test(l));
-        if (cr.length < 15) return null;
+        // 눈놀이공원·스노우파크는 스키 코스가 아니라 빼고, A·B로 나뉜 코스는 하나로 센다 → 공식 안내의 16코스와 같음 (2026-12-27)
+        const C = sec(t, 'Opening soon', 'CHAIRLIFT OPERATING STATUS');
+        const trails = new Map();
+        for (const l of lines(C).filter(l => /[○△×]$/.test(l) && !/Snow (Enjoyment )?Park/i.test(l))) {
+          const name = l.replace(/\s*[○△×]$/, '').split('\t').pop().replace(/\s*\(un-?groomed\)/i, '').replace(/ [AB]$/, '').trim();
+          trails.set(name, trails.get(name) || /[○△]$/.test(l));
+        }
+        if (trails.size < 12) return null;
         const L = sec(sec(t, 'CHAIRLIFT OPERATING STATUS'), 'Schedule');
         const lr = lines(L.split('scrollable')[0] || L).filter(l => /[○×－]$/.test(l));
-        return { open: cr.filter(l => /[○△]$/.test(l)).length, total: cr.length, lifts: lr.length ? [lr.filter(l => /○$/.test(l)).length, lr.length] : undefined };
+        return { open: [...trails.values()].filter(Boolean).length, total: trails.size, lifts: lr.length ? [lr.filter(l => /○$/.test(l)).length, lr.length] : undefined };
       },
     },
     appi: {
