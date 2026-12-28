@@ -162,6 +162,9 @@ table.grid{min-width:0;width:auto;border-spacing:2px}
 .sqkey{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;color:var(--mute);font-size:12px;margin:2px 0 4px}.legend.lg-b{margin:14px 0 6px}.lead.sl-note{font-size:13px;color:var(--mute);margin:12px 0 0}.lead.jp-note{font-size:13px;color:var(--mute);margin:8px 0 0}
 .hrs-t{margin:4px 0 6px;font-size:17px}.hrs-t small{font-size:12px;color:var(--mute);font-weight:400}
 .hrs{display:flex;gap:4px;overflow-x:auto;padding:3px 3px 6px;margin-bottom:10px}
+@media(hover:hover) and (pointer:fine){.hrs{cursor:grab;padding-bottom:8px}.hrs.drag{cursor:grabbing;user-select:none;-webkit-user-select:none}
+.hrs::-webkit-scrollbar{height:18px}.hrs::-webkit-scrollbar-track{background:#0b1433;border-radius:9px}.hrs::-webkit-scrollbar-thumb{background:#7f8fc9;border:2px solid #0b1433;border-radius:9px;min-width:60px}.hrs::-webkit-scrollbar-thumb:hover{background:#a9b3d9}.hrs::-webkit-scrollbar-thumb:active{background:var(--c3)}
+@supports not selector(::-webkit-scrollbar){.hrs{scrollbar-width:auto;scrollbar-color:#7f8fc9 #0b1433}}}
 .hr{flex:0 0 68px;border-radius:8px;text-align:center;padding:3px 2px;color:#0b1433;font-size:11px;line-height:1.15;display:flex;flex-direction:column;align-items:center;gap:0}
 .hr.dk{color:#fff}.hr .hh{font-size:13px;font-weight:800}.hr .wi{width:28px;height:28px;margin:0 auto}
 .hr .wn{font-weight:700;white-space:nowrap}.hr .ht{font:800 20px/1.05 "Red Hat Display",sans-serif}.hr .hb,.hr .hw{opacity:.85}.hr .hp{font-weight:700;min-height:12px}
@@ -1083,6 +1086,17 @@ document.addEventListener('visibilitychange',()=>{if(wcMulti(W.id)&&W.drawn&&!do
 function wcRef(){if(W.cam<0&&!Object.keys(CS).length){W.drawn=false;if(!document.getElementById('v-wc').hidden)wcDraw(false)}}
 const VIEWS=['fc','sl','wc','jp'].concat(document.getElementById('v-bns')?['bns']:[]);
 function view(v){for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.dataset.v===v);for(const x of VIEWS)document.getElementById('v-'+x).hidden=v!==x;if(v==='wc')wcOpen();else if(W.cam>=0||Object.keys(CS).length||wcIO){wcStop();W.drawn=false;const st=document.getElementById('wc-st');if(st)st.innerHTML=''}for(const k of ['kr','jp'])fitDetail(k);try{localStorage.setItem('skiv',v)}catch(e){}}
+// 시간대별 날씨: PC에서 마우스로 끌기·휠로 옆으로 넘기기(2026-12-28 대표님 지시). 휴대폰 손가락 넘기기는 그대로.
+(function(){let d=null,moved=false,ps=0;const max=h=>h.scrollWidth-h.clientWidth;
+ addEventListener('scroll',()=>{ps=Date.now()},{passive:true});
+ document.addEventListener('pointerdown',e=>{moved=false;if(e.pointerType!=='mouse'||e.button)return;const h=e.target.closest&&e.target.closest('.hrs');if(!h||max(h)<2||e.clientY>h.getBoundingClientRect().top+h.clientHeight)return;d={h,x:e.clientX,l:h.scrollLeft}});
+ addEventListener('pointermove',e=>{if(!d)return;if(!(e.buttons&1)){end();return}const g=e.clientX-d.x;if(!moved&&Math.abs(g)<4)return;moved=true;d.h.classList.add('drag');d.h.scrollLeft=d.l-g});
+ function end(){if(d)d.h.classList.remove('drag');d=null}
+ addEventListener('pointerup',end);addEventListener('pointercancel',end);addEventListener('blur',end);
+ document.addEventListener('dragstart',e=>{if(e.target.closest&&e.target.closest('.hrs'))e.preventDefault()});
+ document.addEventListener('click',e=>{if(moved){moved=false;e.preventDefault();e.stopPropagation()}},true);
+ // 휠: 페이지를 내리던 중이거나 끝까지 넘겼으면 평소처럼 페이지가 움직임
+ document.addEventListener('wheel',e=>{if(e.ctrlKey||e.shiftKey||Math.abs(e.deltaX)>=Math.abs(e.deltaY))return;const h=e.target.closest&&e.target.closest('.hrs');if(!h||max(h)<2||Date.now()-ps<350)return;const dy=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?h.clientWidth:1),l=h.scrollLeft;if(dy>0?l>=max(h)-1:l<=0)return;e.preventDefault();h.scrollLeft=l+dy},{passive:false})})();
 const smooth=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
 function pick(k,id,toggle){const S=R[k];S.sel=toggle&&S.sel===id?null:id;if(S.sel&&((S.f==='fav'&&!FAV[k].has(id))||(/^[sgnhtc]$/.test(S.f)&&regionOf(S.list.find(x=>x.id===id)||{})!==S.f)))S.f='all';drawGrid(k);
   const tr=document.getElementById(S.g).querySelector(`tr[data-id="${CSS.escape(id)}"]`);if(tr)tr.scrollIntoView({behavior:smooth(),block:toggle?'nearest':'start'})}
